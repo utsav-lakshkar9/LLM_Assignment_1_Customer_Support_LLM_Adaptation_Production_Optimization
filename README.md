@@ -8,8 +8,6 @@ Source Links
 |Organisation|Description|Link|
 |------------|-----------|----|
 |Cisco|Cisco TCP-IP Support|[CISCO Troubleshooting TCP:IP.pdf](https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1907.pdf)|
-|Cisco|Cisco 8600 Series Secure Routers|[8600-series-secure-routers-ds.pdf](https://www.cisco.com/c/dam/en/us/products/collateral/routers/secure-routers/8600-series-secure-routers-ds.pdf)|
-|Cisco|Regulatory Compliance and Safety Information - Cisco 8500 and 8600 Secure Series Routers|[rcsi-0472-book.pdf](https://www.cisco.com/c/dam/en/us/td/docs/routers/secure-routers/sec-8500-series/rcsi-0472-book.pdf)|
 |Cisco|Troubleshoot Router Interface Issues|[200633-Troubleshooting-interface-down-issues.pdf](https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/200633-Troubleshooting-interface-down-issues.pdf)|
 |Ubuntu|Ubuntu User Support Guide|[canonical-ubuntu-server-documentation-readthedocs-hosted-com-en-latest.pdf](https://ubuntu.com/server/docs/_/downloads/en/latest/pdf/)|
 |AWS|AWS User Support Guide|[AWS support-ug.pdf](https://docs.aws.amazon.com/pdfs/awssupport/latest/user/support-ug.pdf#troubleshooting)|

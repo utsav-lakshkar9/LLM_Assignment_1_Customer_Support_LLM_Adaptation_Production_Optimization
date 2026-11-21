@@ -7,8 +7,7 @@ Source Links
 |------------|----|-----------|----|
 |Cisco|CISCO Troubleshooting TCP:IP.pdf|Cisco TCP-IP Support||
 |Cisco|8600-series-secure-routers-ds.pdf|Cisco 8600 Series Secure Routers||
-|Cisco|rcsi-0472-book.pdf|Regulatory Compliance and Safety Information - Cisco 8500
-and 8600 Secure Series Routers||
+|Cisco|rcsi-0472-book.pdf|Regulatory Compliance and Safety Information - Cisco 8500 and 8600 Secure Series Routers||
 |Ubuntu|canonical-ubuntu-server-documentation-readthedocs-hosted-com-en-latest.pdf|Ubuntu User Support Guide||
 |AWS|AWS support-ug.pdf|AWS User Support Guide||
 |Microsoft|656949ebook.pdf|Microsoft Office 365 Guide||

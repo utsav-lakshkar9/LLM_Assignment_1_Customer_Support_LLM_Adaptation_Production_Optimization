@@ -1,8 +1,8 @@
 # Variant 2 — Troubleshooting Assistant for Customer Support
 
-## Assignment 1B — Domain LLM Adaptation & Production Optimization
+## Assignment 1 — Domain LLM Adaptation & Production Optimization
 
-Completing this pipeline — from domain PDFs to a fine-tuned, quantized, productionbenchmarked domain LLM — gives students direct, hands-on experience with the adaptation and serving workflow used by AI engineering teams building real-world LLM products. 
+Completing this pipeline — from domain PDFs to a fine-tuned, quantized, production-benchmarked domain LLM — gives students direct, hands-on experience with the adaptation and serving workflow used by AI engineering teams building real-world LLM products. 
 
 Source Links
 |Sr No|Organisation|Description|Link|

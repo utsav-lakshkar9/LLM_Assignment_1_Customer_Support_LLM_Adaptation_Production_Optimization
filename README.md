@@ -1,4 +1,4 @@
-# Variant 2 — Troubleshooting Assistant for Customer Support (Telecom / SaaS / Cloud Infrastructure — Support Ticket Deflection)
+# Variant 2 — Troubleshooting Assistant for Customer Support
 
 ## Assignment 1B — Domain LLM Adaptation & Production Optimization
 

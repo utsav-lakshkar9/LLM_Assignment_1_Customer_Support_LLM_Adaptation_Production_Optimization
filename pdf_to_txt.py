@@ -29,7 +29,9 @@ def extract_pdf(pdf_path, output_path, wb_path):
         metadata = doc.metadata or {}
         title = metadata.get("title") or Path(pdf_path).stem
         #print("Title: ", title)
-
+        #for i in metadata.keys():
+        #    print(i)
+        
         wb = load_workbook(wb_path)
         ws = wb.active
 
@@ -40,8 +42,12 @@ def extract_pdf(pdf_path, output_path, wb_path):
             metadata.get("subject"),
             metadata.get("keywords"),
             metadata.get("format"),
+            metadata.get("creator"),
+            metadata.get("producer"),
             metadata.get("creationDate"),
             metadata.get("modDate"),
+            metadata.get("trapped"),
+            metadata.get("encryption"),
             doc.page_count,
             word_count,
             character_count,
@@ -80,8 +86,12 @@ def main():
         "Subject",
         "Keywords",
         "Format",
+        "Creator",
+        "Producer",
         "Creation Date",
         "Modification Date",
+        "Trapped",
+        "Encryption",
         "Page Count",
         "Word Count",
         "Character Count",
@@ -94,7 +104,6 @@ def main():
     for path in os.listdir(root_path):
         if path.lower().endswith('.pdf'):
             extract_pdf(root_path + path,"./domain_corpus", wb_path)
-
 
 if __name__ == "__main__":
     main()

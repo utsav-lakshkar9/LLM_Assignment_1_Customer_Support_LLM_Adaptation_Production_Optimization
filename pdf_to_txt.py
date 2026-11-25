@@ -15,6 +15,7 @@ def extract_pdf(pdf_path, output_path):
                 f"\n--- Page {page_number + 1} ---\n{text}"
             )
 
+        assert doc.metadata is not None
         title = doc.metadata.get("title") or Path(pdf_path).stem
         print("Title: ", title)
 

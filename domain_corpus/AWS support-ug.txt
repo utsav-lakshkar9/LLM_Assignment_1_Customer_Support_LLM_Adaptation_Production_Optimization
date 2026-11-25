@@ -2547,7 +2547,7 @@ Trusted by
 aidevops. 
 amazonaws.com
 with aws:Sourc 
-eAccount  and
+eAccount and
 aws:SourceArn
 conditions that scope 
 the role to agent 
@@ -2565,12 +2565,12 @@ Permissions come
 from the AWS-manag 
 ed AIDevOpsA 
 gentAcces 
-sPolicy  attached 
+sPolicy attached 
 at activation time. 
 For the full list, 
 see AIDevOpsA 
 gentAcces 
-sPolicy  in 
+sPolicy in 
 Resources created
 API Version 2026-11-20 63
 
@@ -25302,9 +25302,9 @@ Trusted Advisor added
 new actions to grant the
 elasticloadbalanci 
 ng:DescribeListene 
-rs,  and elasticlo 
+rs, and elasticlo 
 adbalancing:Descri 
-beRules  permissions.
+beRules permissions.
 October 30, 2024
 AWSTrustedAdvisorServiceRol 
 ePolicy
@@ -25346,7 +25346,7 @@ network-firewall:L
 istFirewalls
  network-
 firewall:DescribeFi 
-rewall  and sqs:GetQu 
+rewall and sqs:GetQu 
 eueAttributes
  permissio 
 ns.
@@ -25356,14 +25356,14 @@ Update to an existing policy.
 Trusted Advisor added 
 new actions to grant the
 cloudtrail:GetTrai 
-l  cloudtrail:ListTra 
-ils  cloudtrai 
+l cloudtrail:ListTra 
+ils cloudtrai 
 l:GetEventSelectors
 outposts:GetOutpost
 ,
 outposts:ListAssets
 and outposts:ListOutpo 
-sts  permissions.
+sts permissions.
 January 18, 2024
 AWSTrustedAdvisorPriorityFu 
 llAccess
@@ -25380,7 +25380,7 @@ Update to an existing policy.
 Trusted Advisor updated the
 AWSTrustedAdvisorP 
 riorityReadOnlyAcc 
-ess  AWS managed policy to 
+ess AWS managed policy to 
 include statement IDs.
 December 6, 2023
 AWS managed policies
@@ -25399,12 +25399,12 @@ existing policy
 Trusted Advisor added 
 new actions to grant the
 ec2:DescribeRegion 
-s  s3:GetLifecycleCon 
+s s3:GetLifecycleCon 
 figuration
  ecs:Descr 
 ibeTaskDefinition
 and ecs:ListTaskDefini 
-tions  permissions.
+tions permissions.
 November 9, 2023
 AWSTrustedAdvisorServiceRol 
 ePolicy – Update to an 
@@ -25421,7 +25421,7 @@ ibeSubnets
 , kafka:Lis 
 tClustersV2
  and
-kafka:ListNodes  to 
+kafka:ListNodes to 
 onboard new resilience 
 checks.
 September 14, 2023
@@ -25431,12 +25431,12 @@ V2 of managed policy
 attached on Trusted Advisor
 AWSServiceRoleForT 
 rustedAdvisorRepor 
-ting  service-linked role
+ting service-linked role
 Upgrade AWS managed policy 
 to V2 for the Trusted Advisor
 AWSServiceRoleForT 
 rustedAdvisorRepor 
-ting  service-linked role. 
+ting service-linked role. 
 The V2 will add one more 
 IAM action organizat 
 ions:ListDelegated 
@@ -25473,7 +25473,7 @@ and GetAccountPublicAc
 cessBlock
  permissions.
 The DescribeTargetGrou 
-p  permission is required 
+p permission is required 
 for the Auto Scaling Group 
 Health Check to retrieve 
 non-Classic Load Balancers 
@@ -25586,7 +25586,7 @@ dOnlyAccess
 policies. Also added service-
 linked role actions to the
 AWSSupportPlansFul 
-lAccess  managed policy.
+lAccess managed policy.
 August 27, 2026
 AWSSupportPlansRea 
 dOnlyAccess - Update to an 
@@ -25594,18 +25594,18 @@ existing policy
 AWSSupportPlansFullAccess - 
 Update to an existing policy
 Add ListSupportPlanMod 
-ifiers  action to
+ifiers action to
 AWSSupportPlansFul 
-lAccess  and AWSSuppor 
+lAccess and AWSSuppor 
 tPlansReadOnlyAcce 
-ss  managed policies.
+ss managed policies.
 September 9, 2024
 AWSSupportPlansFullAccess - 
 Update to an existing policy
 Add CreateSupportPlanS 
-chedule  action to
+chedule action to
 AWSSupportPlansFul 
-lAccess  managed policy.
+lAccess managed policy.
 May 8, 2023
 Change log published
 Change log for the Support 
@@ -35177,9 +35177,9 @@ west-2.amazonaws.com
 endpoint. Your network can 
 access either the *.connect 
 .us-east-1.amazona 
-ws.com  or *.connect 
+ws.com or *.connect 
 .us-west-2.amazona 
-ws.com  endpoint to connect 
+ws.com endpoint to connect 
 to a live chat. For more 
 information, see I can't 
 connect to a live chat.
@@ -35202,7 +35202,7 @@ Center Console API operation
 s
 Added the GetIssueC 
 lassificationPredi 
-ctions  and GetIssueT 
+ctions and GetIssueT 
 extSummary
  operations 
 to the list of Support Center 
@@ -35313,7 +35313,7 @@ Added iam:PassRole
 requirement for the AWS 
 Support App
 Added information about the
-iam:PassRole  permissio 
+iam:PassRole permissio 
 n that you need to create 
 or update a Slack channel 
 conﬁguration for the AWS 
@@ -35375,7 +35375,7 @@ dOnlyAccess
 policies, and added service-
 linked role actions to the
 AWSSupportPlansFul 
-lAccess  managed policy. 
+lAccess managed policy. 
 For more information, see
 AWS managed policies for 
 AWS Support Plans.
@@ -35497,7 +35497,7 @@ June 30, 2026
 Updated CreateContact
 permission description
 Clariﬁed that the CreateCon 
-tact  permission covers 
+tact permission covers 
 contact form submissio 
 ns such as the Request 
 to remove email sending 
@@ -35632,7 +35632,7 @@ AWS Support Plans
 Added documentation 
 for the new AWSServic 
 eRoleForSupportPla 
-ns  service-linked role and 
+ns service-linked role and 
 the AWSSupportPlansSer 
 viceRolePolicy
 managed policy. For more 
@@ -36250,7 +36250,7 @@ Updated documentation for
 AWS Support Plans
 Added a new log example for 
 the ListSupportPlanMod 
-ifiers  operation to the
+ifiers operation to the
 Logging Support Plans API 
 calls with AWS CloudTrai 
 lpage.
@@ -36261,7 +36261,7 @@ erviceRolePolicy
 Added new IAM actions
 elasticloadbalanci 
 ng:DescribeListene 
-rs  and elasticlo 
+rs and elasticlo 
 adbalancing:Descri 
 beRules , to onboard a 
 new security check. For 
@@ -36417,7 +36417,7 @@ network-firewall:L
 istFirewalls
  network-
 firewall:DescribeFi 
-rewall  and sqs:GetQu 
+rewall and sqs:GetQu 
 eueAttributes
  to 
 onboard new checks. For 
@@ -36520,7 +36520,7 @@ outposts:GetOutpost
 ,
 outposts:ListAssets
 and outposts:ListOutpo 
-sts  to onboard new checks. 
+sts to onboard new checks. 
 For more information, 
 see AWS managed policy: 
 AWSTrustedAdvisorServiceRol 
@@ -36618,7 +36618,7 @@ Updated AWS managed
 policies for Trusted Advisor
 Updated the AWSTruste 
 dAdvisorPriorityFu 
-llAccess  and AWSTruste 
+llAccess and AWSTruste 
 dAdvisorPriorityRe 
 adOnlyAccess
  AWS 
@@ -36660,7 +36660,7 @@ figuration
 ibeTaskDefinition
  and
 ecs:ListTaskDefini 
-tions  to onboard new 
+tions to onboard new 
 checks. For more informati 
 on, see AWS managed policy: 
 AWSTrustedAdvisorServiceRol 
@@ -36713,7 +36713,7 @@ ibeSubnets
 , kafka:Lis 
 tClustersV2
  and
-kafka:ListNodes  to 
+kafka:ListNodes to 
 onboard new resilience 
 checks. For more informati 
 on, see AWS managed policy: 
@@ -37056,7 +37056,7 @@ November 9, 2022
 Updated documentation for 
 the AWS Support App in Slack
 Added documentation for
-supportapp  permissions. 
+supportapp permissions. 
 For more information, see
 Permissions required for the 
 AWS Support App to connect 

@@ -4917,7 +4917,7 @@ Region to Region
 Region to Outpost
 --source-region
 --destination-outp 
-ost-arn  (the ARN of the 
+ost-arn (the ARN of the 
 Outpost)
 Region to Local Zone
 --source-region
@@ -7406,7 +7406,7 @@ Scoping option
 (OptionName )
 Purpose
 Default values for
-OptionValue  and 
+OptionValue and 
 console
 EC2 instances
 state-name
@@ -7436,7 +7436,7 @@ Scoping option
 (OptionName )
 Purpose
 Default values for
-OptionValue  and 
+OptionValue and 
 console
 (starting from the 
 most recent version)
@@ -14963,7 +14963,7 @@ rate
 T2 Standard instances get 30 launch 
 credits per vCPU at launch or start.
 If a T2 instance is switched from
-unlimited  to standard, it does 
+unlimited to standard, it does 
 not get launch credits at the time of 
 switching.
 Each T2 instance continuously earns 
@@ -15656,7 +15656,7 @@ Units: Credits (vCPU-minutes)
 CPUCreditBalance
 The number of earned CPU credits that an instance has 
 accrued since it was launched or started. For T2 Standard, the
-CPUCreditBalance  also includes the number of launch 
+CPUCreditBalance also includes the number of launch 
 credits that have been accrued.
 Credits are accrued in the credit balance after they are earned, 
 and removed from the credit balance when they are spent. 
@@ -15664,13 +15664,13 @@ The credit balance has a maximum limit, determined by the
 instance size. After the limit is reached, any new credits that 
 are earned are discarded. For T2 Standard, launch credits do 
 not count towards the limit.
-The credits in the CPUCreditBalance  are available for the 
+The credits in the CPUCreditBalance are available for the 
 instance to spend to burst beyond its baseline CPU utilization.
 When an instance is running, credits in the CPUCredit 
-Balance  do not expire. When a T4g, T3a or T3 instance 
-stops, the CPUCreditBalance  value persists for seven days. 
+Balance do not expire. When a T4g, T3a or T3 instance 
+stops, the CPUCreditBalance value persists for seven days. 
 Thereafter, all accrued credits are lost. When a T2 instance 
-stops, the CPUCreditBalance  value does not persist, and all 
+stops, the CPUCreditBalance value does not persist, and all 
 accrued credits are lost.
 Burstable performance instances
 403
@@ -15687,7 +15687,7 @@ Units: Credits (vCPU-minutes)
 CPUSurplusCreditBa 
 lance
 The number of surplus credits that have been spent by an
-unlimited  instance when its CPUCreditBalance  value is 
+unlimited instance when its CPUCreditBalance value is 
 zero.
 The CPUSurplusCreditBalance
  value is paid down by 
@@ -15707,7 +15707,7 @@ credits that the instance can earn in a 24-hour period. Spent
 surplus credits above the maximum are charged at the end 
 of the hour.
 • The instance is stopped or terminated.
-• The instance is switched from unlimited  to standard.
+• The instance is switched from unlimited to standard.
 Units: Credits (vCPU-minutes)
 Calculate CPU credit usage
 The CPU credit usage of instances is calculated using the instance CloudWatch metrics described in 
@@ -17681,9 +17681,9 @@ Changes
 2026.11.11
 All AMIs
 • Updated awscli to 2.39.6
-• Updated ec2-macos-init  to 1.5.17
+• Updated ec2-macos-init to 1.5.17
 Note
-ec2-macos-init  1.5.17 adds /etc/fstab  entries for the 
+ec2-macos-init 1.5.17 adds /etc/fstab entries for the 
 locked FileVault volumes on the host's internal disk, so macOS no 
 longer asks for a FileVault password for those volumes when the 
 instance starts.
@@ -17713,8 +17713,8 @@ Changes
 2026.09.23
 All AMIs
 • Updated awscli to 2.36.48
-• Updated ec2-macos-init  to 1.5.16
-• Updated ec2-macos-utils  to 1.0.8
+• Updated ec2-macos-init to 1.5.16
+• Updated ec2-macos-utils to 1.0.8
 • Updated Homebrew to 6.0.22
 Release of macOS Sequoia 15.8
 • Security content of macOS Sequoia 15.8
@@ -17760,7 +17760,7 @@ Changes
 All AMIs
 • Updated awscli to 2.36.27
 • Updated Homebrew to 6.0.18
-Release of macOS Sonoma 14.8.9 (Intel, mac1.metal  only)
+Release of macOS Sonoma 14.8.9 (Intel, mac1.metal only)
 • Security content of macOS Sonoma 14.8.9
 • Updated Safari to 26.6.1
 • Security content of Safari 26.6.1
@@ -17783,7 +17783,7 @@ Changes
 All AMIs
 • Updated awscli to 2.36.12
 • Updated Homebrew to 6.0.13
-Release of macOS Sonoma 14.8.8 (Intel, mac1.metal  only)
+Release of macOS Sonoma 14.8.8 (Intel, mac1.metal only)
 • Security content of macOS Sonoma 14.8.8
 • Updated Safari to 26.6
 • Security content of Safari 26.6
@@ -17841,7 +17841,7 @@ Changes
 2026.04.16
 All AMIs
 • Updated awscli to 2.34.27
-• Updated ec2-macos-init  to 1.5.15
+• Updated ec2-macos-init to 1.5.15
 • Updated Homebrew to 5.1.5
 Release of macOS Sonoma 14.8.5
 • Security content of macOS Sonoma 14.8.5
@@ -17895,7 +17895,7 @@ Changes
 2025.12.26
 All AMIs
 • Updated awscli to 2.32.19
-• Updated amazon-ssm-agent  to 3.3.3270.0
+• Updated amazon-ssm-agent to 3.3.3270.0
 • Updated Homebrew to 5.0.6
 Release of macOS Sonoma 14.8.3
 • Security content of macOS Sonoma 14.8.3
@@ -17946,8 +17946,8 @@ Changes
 2025.11.18
 All AMIs
 • Updated awscli to 2.31.35
-• Updated ec2-macos-init  to 1.5.13
-• Updated ec2-macos-utils  to 1.0.7
+• Updated ec2-macos-init to 1.5.13
+• Updated ec2-macos-utils to 1.0.7
 • Updated Homebrew to 5.0.1
 Release of macOS Sonoma 14.8.1
 • Security content of macOS Sonoma 14.8.1
@@ -18044,8 +18044,8 @@ Changes
 2025.05.21
 All AMIs
 • Updated awscli to 2.27.7
-• Updated ec2-macos-init  to 1.5.11
-• Updated ec2-macos-utils  to 1.0.5
+• Updated ec2-macos-init to 1.5.11
+• Updated ec2-macos-utils to 1.0.5
 • Updated Homebrew to 4.5.1
 Release of macOS Ventura 13.7.5
 • Security content of macOS Ventura 13.7.5
@@ -18070,10 +18070,10 @@ Changes
 2025.05.05
 All AMIs
 • Updated awscli to 2.27.1
-• Updated ec2-macos-init  to 1.5.11
+• Updated ec2-macos-init to 1.5.11
 • Updated ec2-macos-system-monitor
  to 1.3.1
-• Updated ec2-macos-utils  to 1.0.5
+• Updated ec2-macos-utils to 1.0.5
 • Updated Homebrew to 4.4.32
 Release of macOS Ventura 13.7.5
 • Security content of macOS Ventura 13.7.5
@@ -18142,7 +18142,7 @@ Changes
 All AMIs
 • Updated Homebrew to 4.4.8
 • Updated aws-cli to 2.22.5
-• Updated amazon-ssm-agent  to 3.3.987.0
+• Updated amazon-ssm-agent to 3.3.987.0
 Release of macOS Sequoia 15.1.1
 • Security content of macOS Sequoia 15.1.1
 Release of macOS Sonoma 14.7.1
@@ -18164,9 +18164,9 @@ Changes
 All AMIs
 • Updated Homebrew to 4.4.2
 • Updated aws-cli to 2.18.13
-• Updated amazon-ssm-agent  to 3.3.987.0
-• Updated ec2-macos-init  to 1.5.10
-• Updated ec2-macos-utils  to 1.0.4
+• Updated amazon-ssm-agent to 3.3.987.0
+• Updated ec2-macos-init to 1.5.10
+• Updated ec2-macos-utils to 1.0.4
 Release of macOS Sequoia 15.0
 • Security content of macOS Sequoia 15
 Release of macOS Sonoma 14.7
@@ -18214,7 +18214,7 @@ Changes
 All AMIs
 • Updated Homebrew to 4.3.1-1
 • Updated aws-cli to 2.15.56
-• Updated amazon-ssm-agent  to 3.3.380.0-1
+• Updated amazon-ssm-agent to 3.3.380.0-1
 Release of macOS Sonoma 14.5
 • Security content of macOS Sonoma 14.5
 Release of macOS Ventura 13.6.7
@@ -53600,7 +53600,7 @@ All instance types, except: m5a.large
 M5ad
 All instance types, except: m5ad.large
 M5d
-All instance types, except: m5d.large  | m5d.metal
+All instance types, except: m5d.large | m5d.metal
 Cryptographic attestation
 965
 
@@ -53612,43 +53612,43 @@ Instance
 family
 Instance types
 M5dn
-All instance types, except: m5dn.large  | m5dn.metal
+All instance types, except: m5dn.large | m5dn.metal
 M5n
-All instance types, except: m5n.large  | m5n.metal
+All instance types, except: m5n.large | m5n.metal
 M5zn
-All instance types, except: m5zn.large  | m5zn.metal
+All instance types, except: m5zn.large | m5zn.metal
 M6a
-All instance types, except: m6a.large  | m6a.metal
+All instance types, except: m6a.large | m6a.metal
 M6g
-All instance types, except: m6g.medium  | m6g.metal
+All instance types, except: m6g.medium | m6g.metal
 M6gd
-All instance types, except: m6gd.medium  | m6gd.metal
+All instance types, except: m6gd.medium | m6gd.metal
 M6i
-All instance types, except: m6i.large  | m6i.metal
+All instance types, except: m6i.large | m6i.metal
 M6id
-All instance types, except: m6id.large  | m6id.metal
+All instance types, except: m6id.large | m6id.metal
 M6idn
-All instance types, except: m6idn.large  | m6idn.metal
+All instance types, except: m6idn.large | m6idn.metal
 M6in
-All instance types, except: m6in.large  | m6in.metal
+All instance types, except: m6in.large | m6in.metal
 M7a
-All instance types, except: m7a.medium  | m7a.large  | m7a.metal 
+All instance types, except: m7a.medium | m7a.large | m7a.metal 
 -48xl
 M7g
-All instance types, except: m7g.medium  | m7g.metal
+All instance types, except: m7g.medium | m7g.metal
 M7gd
-All instance types, except: m7gd.medium  | m7gd.metal
+All instance types, except: m7gd.medium | m7gd.metal
 M7i
-All instance types, except: m7i.large  | m7i.metal-24xl  | m7i.metal 
+All instance types, except: m7i.large | m7i.metal-24xl | m7i.metal 
 -48xl
 M8a
-All instance types, except: m8a.medium  | m8a.metal-24xl  | m8a.metal 
+All instance types, except: m8a.medium | m8a.metal-24xl | m8a.metal 
 -48xl
 M8azn
-All instance types, except: m8azn.medium  | m8azn.metal-12xl  |
+All instance types, except: m8azn.medium | m8azn.metal-12xl |
 m8azn.metal-24xl
 M8g
-All instance types, except: m8g.medium  | m8g.metal-24xl  | m8g.metal 
+All instance types, except: m8g.medium | m8g.metal-24xl | m8g.metal 
 -48xl
 Considerations and limitations
 966
@@ -53661,38 +53661,38 @@ Instance
 family
 Instance types
 M8gb
-All instance types, except: m8gb.medium  | m8gb.metal-24xl  |
+All instance types, except: m8gb.medium | m8gb.metal-24xl |
 m8gb.metal-48xl
 M8gd
-All instance types, except: m8gd.medium  | m8gd.metal-24xl  |
+All instance types, except: m8gd.medium | m8gd.metal-24xl |
 m8gd.metal-48xl
 M8gn
-All instance types, except: m8gn.medium  | m8gn.metal-24xl  |
+All instance types, except: m8gn.medium | m8gn.metal-24xl |
 m8gn.metal-48xl
 M8i
-All instance types, except: m8i.large  | m8i.metal-48xl  | m8i.metal 
+All instance types, except: m8i.large | m8i.metal-48xl | m8i.metal 
 -96xl
 M8id
-All instance types, except: m8id.large  | m8id.metal-48xl  |
+All instance types, except: m8id.large | m8id.metal-48xl |
 m8id.metal-96xl
 M8in
-All instance types, except: m8in.large  | m8in.metal-48xl  |
+All instance types, except: m8in.large | m8in.metal-48xl |
 m8in.metal-96xl
 M8idn
-All instance types, except: m8idn.large  | m8idn.metal-48xl  |
+All instance types, except: m8idn.large | m8idn.metal-48xl |
 m8idn.metal-96xl
 M8ine
 All instance types, except: m8ine.large
 M8ib
-All instance types, except: m8ib.large  | m8ib.metal-48xl  |
+All instance types, except: m8ib.large | m8ib.metal-48xl |
 m8ib.metal-96xl
 M8idb
-All instance types, except: m8idb.large  | m8idb.metal-48xl  |
+All instance types, except: m8idb.large | m8idb.metal-48xl |
 m8idb.metal-96xl
 M9g
-All instance types, except: m9g.medium  | m9g.metal-48xl
+All instance types, except: m9g.medium | m9g.metal-48xl
 M9gd
-All instance types, except: m9gd.medium  | m9gd.metal-48xl
+All instance types, except: m9gd.medium | m9gd.metal-48xl
 Considerations and limitations
 967
 
@@ -53712,32 +53712,32 @@ All instance types, except: c5a.large
 C5ad
 All instance types, except: c5ad.large
 C5d
-All instance types, except: c5d.large  | c5d.metal
+All instance types, except: c5d.large | c5d.metal
 C5n
-All instance types, except: c5n.large  | c5n.metal
+All instance types, except: c5n.large | c5n.metal
 C6a
-All instance types, except: c6a.large  | c6a.metal
+All instance types, except: c6a.large | c6a.metal
 C6g
-All instance types, except: c6g.medium  | c6g.metal
+All instance types, except: c6g.medium | c6g.metal
 C6gd
-All instance types, except: c6gd.medium  | c6gd.metal
+All instance types, except: c6gd.medium | c6gd.metal
 C6gn
 All instance types, except: c6gn.medium
 C6i
-All instance types, except: c6i.large  | c6i.metal
+All instance types, except: c6i.large | c6i.metal
 C6id
-All instance types, except: c6id.large  | c6id.metal
+All instance types, except: c6id.large | c6id.metal
 C6in
-All instance types, except: c6in.large  | c6in.metal
+All instance types, except: c6in.large | c6in.metal
 C7a
-All instance types, except: c7a.medium  | c7a.large  | c7a.metal 
+All instance types, except: c7a.medium | c7a.large | c7a.metal 
 -48xl
 C7g
-All instance types, except: c7g.medium  | c7g.metal
+All instance types, except: c7g.medium | c7g.metal
 C7gd
-All instance types, except: c7gd.medium  | c7gd.metal
+All instance types, except: c7gd.medium | c7gd.metal
 C7i
-All instance types, except: c7i.large  | c7i.metal-24xl  | c7i.metal 
+All instance types, except: c7i.large | c7i.metal-24xl | c7i.metal 
 -48xl
 Considerations and limitations
 968
@@ -53750,38 +53750,38 @@ Instance
 family
 Instance types
 C8a
-All instance types, except: c8a.medium  | c8a.metal-24xl  | c8a.metal 
+All instance types, except: c8a.medium | c8a.metal-24xl | c8a.metal 
 -48xl
 C8g
-All instance types, except: c8g.medium  | c8g.metal-24xl  | c8g.metal 
+All instance types, except: c8g.medium | c8g.metal-24xl | c8g.metal 
 -48xl
 C8gb
-All instance types, except: c8gb.medium  | c8gb.metal-24xl  |
+All instance types, except: c8gb.medium | c8gb.metal-24xl |
 c8gb.metal-48xl
 C8gd
-All instance types, except: c8gd.medium  | c8gd.metal-24xl  |
+All instance types, except: c8gd.medium | c8gd.metal-24xl |
 c8gd.metal-48xl
 C8gn
-All instance types, except: c8gn.medium  | c8gn.metal-24xl  |
+All instance types, except: c8gn.medium | c8gn.metal-24xl |
 c8gn.metal-48xl
 C8i
-All instance types, except: c8i.large  | c8i.metal-48xl  | c8i.metal 
+All instance types, except: c8i.large | c8i.metal-48xl | c8i.metal 
 -96xl
 C8id
-All instance types, except: c8id.large  | c8id.metal-48xl  |
+All instance types, except: c8id.large | c8id.metal-48xl |
 c8id.metal-96xl
 C8in
-All instance types, except: c8in.large  | c8in.metal-48xl  |
+All instance types, except: c8in.large | c8in.metal-48xl |
 c8in.metal-96xl
 C8ine
 All instance types, except: c8ine.large
 C8ib
-All instance types, except: c8ib.large  | c8ib.metal-48xl  |
+All instance types, except: c8ib.large | c8ib.metal-48xl |
 c8ib.metal-96xl
 C9g
-All instance types, except: c9g.medium  | c9g.metal-48xl
+All instance types, except: c9g.medium | c9g.metal-48xl
 C9gd
-All instance types, except: c9gd.medium  | c9gd.metal-48xl
+All instance types, except: c9gd.medium | c9gd.metal-48xl
 Considerations and limitations
 969
 
@@ -53801,34 +53801,34 @@ All instance types, except: r5a.large
 R5ad
 All instance types, except: r5ad.large
 R5b
-All instance types, except: r5b.large  | r5b.metal
+All instance types, except: r5b.large | r5b.metal
 R5d
-All instance types, except: r5d.large  | r5d.metal
+All instance types, except: r5d.large | r5d.metal
 R5dn
-All instance types, except: r5dn.large  | r5dn.metal
+All instance types, except: r5dn.large | r5dn.metal
 R5n
-All instance types, except: r5n.large  | r5n.metal
+All instance types, except: r5n.large | r5n.metal
 R6a
-All instance types, except: r6a.large  | r6a.metal
+All instance types, except: r6a.large | r6a.metal
 R6g
-All instance types, except: r6g.medium  | r6g.metal
+All instance types, except: r6g.medium | r6g.metal
 R6gd
-All instance types, except: r6gd.medium  | r6gd.metal
+All instance types, except: r6gd.medium | r6gd.metal
 R6i
-All instance types, except: r6i.large  | r6i.metal
+All instance types, except: r6i.large | r6i.metal
 R6id
-All instance types, except: r6id.large  | r6id.metal
+All instance types, except: r6id.large | r6id.metal
 R6idn
-All instance types, except: r6idn.large  | r6idn.metal
+All instance types, except: r6idn.large | r6idn.metal
 R6in
-All instance types, except: r6in.large  | r6in.metal
+All instance types, except: r6in.large | r6in.metal
 R7a
-All instance types, except: r7a.medium  | r7a.large  | r7a.metal 
+All instance types, except: r7a.medium | r7a.large | r7a.metal 
 -48xl
 R7g
-All instance types, except: r7g.medium  | r7g.metal
+All instance types, except: r7g.medium | r7g.metal
 R7gd
-All instance types, except: r7gd.medium  | r7gd.metal
+All instance types, except: r7gd.medium | r7gd.metal
 Considerations and limitations
 970
 
@@ -53840,40 +53840,40 @@ Instance
 family
 Instance types
 R7i
-All instance types, except: r7i.large  | r7i.metal-24xl  | r7i.metal 
+All instance types, except: r7i.large | r7i.metal-24xl | r7i.metal 
 -48xl
 R7iz
-All instance types, except: r7iz.large  | r7iz.metal-16xl  |
+All instance types, except: r7iz.large | r7iz.metal-16xl |
 r7iz.metal-32xl
 R8a
-All instance types, except: r8a.medium  | r8a.metal-24xl  | r8a.metal 
+All instance types, except: r8a.medium | r8a.metal-24xl | r8a.metal 
 -48xl
 R8g
-All instance types, except: r8g.medium  | r8g.metal-24xl  | r8g.metal 
+All instance types, except: r8g.medium | r8g.metal-24xl | r8g.metal 
 -48xl
 R8gb
-All instance types, except: r8gb.medium  | r8gb.metal-24xl  |
+All instance types, except: r8gb.medium | r8gb.metal-24xl |
 r8gb.metal-48xl
 R8gd
-All instance types, except: r8gd.medium  | r8gd.metal-24xl  |
+All instance types, except: r8gd.medium | r8gd.metal-24xl |
 r8gd.metal-48xl
 R8gn
-All instance types, except: r8gn.medium  | r8gn.metal-24xl  |
+All instance types, except: r8gn.medium | r8gn.metal-24xl |
 r8gn.metal-48xl
 R8i
-All instance types, except: r8i.large  | r8i.metal-48xl  | r8i.metal 
+All instance types, except: r8i.large | r8i.metal-48xl | r8i.metal 
 -96xl
 R8id
-All instance types, except: r8id.large  | r8id.metal-48xl  |
+All instance types, except: r8id.large | r8id.metal-48xl |
 r8id.metal-96xl
 R8in
-All instance types, except: r8in.large  | r8in.metal-48xl  |
+All instance types, except: r8in.large | r8in.metal-48xl |
 r8in.metal-96xl
 R8idn
-All instance types, except: r8idn.large  | r8idn.metal-48xl  |
+All instance types, except: r8idn.large | r8idn.metal-48xl |
 r8idn.metal-96xl
 R8ib
-All instance types, except: r8ib.large  | r8ib.metal-48xl  |
+All instance types, except: r8ib.large | r8ib.metal-48xl |
 r8ib.metal-96xl
 Considerations and limitations
 971
@@ -53886,14 +53886,14 @@ Instance
 family
 Instance types
 R8idb
-All instance types, except: r8idb.large  | r8idb.metal-48xl  |
+All instance types, except: r8idb.large | r8idb.metal-48xl |
 r8idb.metal-96xl
 R9g
-All instance types, except: r9g.medium  | r9g.metal-48xl
+All instance types, except: r9g.medium | r9g.metal-48xl
 R9gd
-All instance types, except: r9gd.medium  | r9gd.metal-48xl
+All instance types, except: r9gd.medium | r9gd.metal-48xl
 X2gd
-All instance types, except: x2gd.medium  | x2gd.metal
+All instance types, except: x2gd.medium | x2gd.metal
 X2idn
 All instance types, except: x2idn.metal
 X2iedn
@@ -53901,15 +53901,15 @@ All instance types, except: x2iedn.metal
 X2iezn
 All instance types, except: x2iezn.metal
 X8g
-All instance types, except: x8g.medium  | x8g.metal-24xl  | x8g.metal 
+All instance types, except: x8g.medium | x8g.metal-24xl | x8g.metal 
 -48xl
 X8aedz
-All instance types, except: x8aedz.metal-12xl  | x8aedz.metal-24xl
+All instance types, except: x8aedz.metal-12xl | x8aedz.metal-24xl
 X8i
-All instance types, except: x8i.large  | x8i.metal-48xl  | x8i.metal 
+All instance types, except: x8i.large | x8i.metal-48xl | x8i.metal 
 -96xl
 z1d
-All instance types, except: z1d.large  | z1d.metal
+All instance types, except: z1d.large | z1d.metal
 Storage optimized
 Storage optimized instances that support Nitro Sandboxes
 Instance 
@@ -53920,7 +53920,7 @@ All instance types.
 D3en
 All instance types.
 I3en
-All instance types, except: i3en.large  | i3en.metal
+All instance types, except: i3en.large | i3en.metal
 Considerations and limitations
 972
 
@@ -53934,17 +53934,17 @@ Instance types
 I4g
 All instance types.
 I4i
-All instance types, except: i4i.large  | i4i.metal
+All instance types, except: i4i.large | i4i.metal
 I7i
-All instance types, except: i7i.large  | i7i.metal-24xl  | i7i.metal 
+All instance types, except: i7i.large | i7i.metal-24xl | i7i.metal 
 -48xl
 I7ie
-All instance types, except: i7ie.large  | i7ie.metal-24xl  |
+All instance types, except: i7ie.large | i7ie.metal-24xl |
 i7ie.metal-48xl
 I8g
-All instance types, except: i8g.metal-24xl  | i8g.metal-48xl
+All instance types, except: i8g.metal-24xl | i8g.metal-48xl
 I8ge
-All instance types, except: i8ge.metal-24xl  | i8ge.metal-48xl
+All instance types, except: i8ge.metal-24xl | i8ge.metal-48xl
 Accelerated computing
 On accelerated computing instances, a Nitro Sandbox runs CPU workloads only.
 Accelerated computing instances that support Nitro Sandboxes
@@ -53952,19 +53952,19 @@ Instance
 family
 Instance types
 G5
-g5.xlarge  | g5.2xlarge  | g5.4xlarge  | g5.8xlarge  | g5.12xlar 
-ge  | g5.16xlarge  | g5.24xlarge  | g5.48xlarge
+g5.xlarge | g5.2xlarge | g5.4xlarge | g5.8xlarge | g5.12xlar 
+ge | g5.16xlarge | g5.24xlarge | g5.48xlarge
 G5g
-g5g.xlarge  | g5g.2xlarge  | g5g.4xlarge  | g5g.8xlarge  |
+g5g.xlarge | g5g.2xlarge | g5g.4xlarge | g5g.8xlarge |
 g5g.16xlarge
 G6
-g6.xlarge  | g6.2xlarge  | g6.4xlarge  | g6.8xlarge  | g6.12xlar 
-ge  | g6.16xlarge  | g6.24xlarge  | g6.48xlarge
+g6.xlarge | g6.2xlarge | g6.4xlarge | g6.8xlarge | g6.12xlar 
+ge | g6.16xlarge | g6.24xlarge | g6.48xlarge
 G6e
-g6e.xlarge  | g6e.2xlarge  | g6e.4xlarge  | g6e.8xlarge  |
-g6e.12xlarge  | g6e.16xlarge  | g6e.24xlarge  | g6e.48xlarge
+g6e.xlarge | g6e.2xlarge | g6e.4xlarge | g6e.8xlarge |
+g6e.12xlarge | g6e.16xlarge | g6e.24xlarge | g6e.48xlarge
 Gr6
-gr6.4xlarge  | gr6.8xlarge
+gr6.4xlarge | gr6.8xlarge
 Considerations and limitations
 973
 
@@ -53976,11 +53976,11 @@ Instance
 family
 Instance types
 G7
-g7.2xlarge  | g7.4xlarge  | g7.8xlarge  | g7.12xlarge  |
-g7.24xlarge  | g7.48xlarge
+g7.2xlarge | g7.4xlarge | g7.8xlarge | g7.12xlarge |
+g7.24xlarge | g7.48xlarge
 G7e
-g7e.2xlarge  | g7e.4xlarge  | g7e.8xlarge  | g7e.12xlarge  |
-g7e.24xlarge  | g7e.48xlarge
+g7e.2xlarge | g7e.4xlarge | g7e.8xlarge | g7e.12xlarge |
+g7e.24xlarge | g7e.48xlarge
 P3dn
 p3dn.24xlarge
 Number of Nitro Sandboxes and vCPUs
@@ -55797,23 +55797,23 @@ Normalization
 factor
 a1.metal
 32
- m5zn.metal  | x2iezn.metal   z1d.metal  
+ m5zn.metal | x2iezn.metal  z1d.metal 
 96
- c6g.metal  |   c6gd.metal  |   i3.metal |   m6g.metal  |   m6gd.metal
-|   r6g.metal  |   r6gd.metal  |   x2gd.metal  
+ c6g.metal |   c6gd.metal |   i3.metal |   m6g.metal |   m6gd.metal
+|   r6g.metal |   r6gd.metal |   x2gd.metal 
 128
 c5n.metal
 144
- c5.metal |   c5d.metal  |   i3en.metal  |   m5.metal |   m5d.metal  |  
-m5dn.metal  |   m5n.metal  |   r5.metal |   r5b.metal  |   r5d.metal  |  
-  r5dn.metal  |   r5n.metal  
+ c5.metal |   c5d.metal |   i3en.metal |   m5.metal |   m5d.metal |  
+m5dn.metal |   m5n.metal |   r5.metal |   r5b.metal |   r5d.metal |  
+  r5dn.metal |   r5n.metal 
 192
-c6i.metal  | c6id.metal  | m6i.metal  | m6id.metal  | r6d.metal
+c6i.metal | c6id.metal | m6i.metal | m6id.metal | r6d.metal
 | r6id.metal
 256
-u-18tb1.metal  | u-24tb1.metal
+u-18tb1.metal | u-24tb1.metal
 448
-u-6tb1.metal  | u-9tb1.metal  | u-12tb1.metal
+u-6tb1.metal | u-9tb1.metal | u-12tb1.metal
 896
 For example, an i3.metal instance has a normalization factor of 128. If you purchase an
 i3.metal default tenancy Amazon Linux/Unix Reserved Instance in the US East (N. Virginia), the 
@@ -57380,23 +57380,23 @@ Normalization
 factor
 a1.metal
 32
- m5zn.metal  | x2iezn.metal   z1d.metal  
+ m5zn.metal | x2iezn.metal  z1d.metal 
 96
- c6g.metal  |   c6gd.metal  |   i3.metal |   m6g.metal  |   m6gd.metal
-|   r6g.metal  |   r6gd.metal  |   x2gd.metal  
+ c6g.metal |   c6gd.metal |   i3.metal |   m6g.metal |   m6gd.metal
+|   r6g.metal |   r6gd.metal |   x2gd.metal 
 128
 c5n.metal
 144
- c5.metal |   c5d.metal  |   i3en.metal  |   m5.metal |   m5d.metal  |  
-m5dn.metal  |   m5n.metal  |   r5.metal |   r5b.metal  |   r5d.metal  |  
-  r5dn.metal  |   r5n.metal  
+ c5.metal |   c5d.metal |   i3en.metal |   m5.metal |   m5d.metal |  
+m5dn.metal |   m5n.metal |   r5.metal |   r5b.metal |   r5d.metal |  
+  r5dn.metal |   r5n.metal 
 192
-c6i.metal  | c6id.metal  | m6i.metal  | m6id.metal  | r6d.metal
+c6i.metal | c6id.metal | m6i.metal | m6id.metal | r6d.metal
 | r6id.metal
 256
-u-18tb1.metal  | u-24tb1.metal
+u-18tb1.metal | u-24tb1.metal
 448
-u-6tb1.metal  | u-9tb1.metal  | u-12tb1.metal
+u-6tb1.metal | u-9tb1.metal | u-12tb1.metal
 896
 For example, an i3.metal instance has a normalization factor of 128. If you purchase an
 i3.metal default tenancy Amazon Linux/Unix Reserved Instance, you can divide the reservation 
@@ -58273,7 +58273,7 @@ ity  Zone, or subnet.
 The Spot Instance 
 allocation strategy 
 defaults  to lowest-
-price  per unit, but 
+price per unit, but 
 you can change it to  
   price-capacity-
 optimized ,
@@ -59300,7 +59300,7 @@ active
 stopping
 instance-stopped-by-
 user ¹
-disabled or cancelled  ²
+disabled or cancelled ²
 stopped
 ¹ A Spot Instance goes into the instance-stopped-by-user state if you stop the instance or 
 run the shutdown command from the instance. After you've stopped the instance, you can start it 
@@ -59364,7 +59364,7 @@ cancelled
 terminated
 instance-terminated-
 by-user
-closed or cancelled  ¹
+closed or cancelled ¹
 terminated
 instance-terminated-
 no-capacity
@@ -61489,20 +61489,20 @@ The Spot Instance data feed ﬁles are tab-delimited. Each line in the data ﬁl
 clock hour of instance usage and contains the ﬁelds listed in the following table.
 Field
 Description
- Timestamp  
+ Timestamp 
 The timestamp used to determine the price charged for this  instance usage.
- UsageType  
+ UsageType 
 The type of usage and instance type being charged for. For   m1.small Spot 
 Instances, this ﬁeld is set to   SpotUsage . For all other instance types, this  
  ﬁeld is set to   SpotUsage: {instance-type}.  For example, SpotUsage 
 :c1.medium
 .
- Operation  
+ Operation 
 The product being charged for. For Linux Spot Instances, this ﬁeld is  
  set to RunInstances . For Windows Spot Instances, this ﬁeld  is set to
 RunInstances:0002 . Spot usage is grouped  according to Availability 
 Zone.
- InstanceID  
+ InstanceID 
 The ID of the Spot Instance that generated this instance usage.
  MyBidID 
 The ID for the Spot Instance request that generated this instance  usage.
@@ -61515,10 +61515,10 @@ Amazon Elastic Compute Cloud
 User Guide
 Field
 Description
- MyMaxPrice  
+ MyMaxPrice 
 The maximum price speciﬁed for this Spot request.
  MarketPrice
-The Spot price at the time speciﬁed in the   Timestamp  ﬁeld.
+The Spot price at the time speciﬁed in the   Timestamp ﬁeld.
  Charge 
 The price charged for this instance usage.
  Version 
@@ -62043,7 +62043,7 @@ Instance family
 Example instance type combinations
 R5
 •
-Example 1: 4 x r5.4xlarge  + 4 x   r5.2xlarge
+Example 1: 4 x r5.4xlarge + 4 x   r5.2xlarge
 •
 Dedicated Hosts
 1185
@@ -62054,22 +62054,22 @@ Amazon Elastic Compute Cloud
 User Guide
 Instance family
 Example instance type combinations
-Example 2: 1 x r5.12xlarge  + 1 x   r5.4xlarg 
-e  + 1 x   r5.2xlarge  + 5 x r5.xlarge   + 2 x
+Example 2: 1 x r5.12xlarge + 1 x   r5.4xlarg 
+e + 1 x   r5.2xlarge + 5 x r5.xlarge  + 2 x
 r5.large
 C5
 •
-Example 1: 1 x c5.9xlarge  + 2 x   c5.4xlarge  + 1 
+Example 1: 1 x c5.9xlarge + 2 x   c5.4xlarge + 1 
 x   c5.xlarge
 •
-Example 2: 4 x c5.4xlarge  + 1 x   c5.xlarge  + 2 
+Example 2: 4 x c5.4xlarge + 1 x   c5.xlarge + 2 
 x   c5.large
 M5
 •
-Example 1: 4 x m5.4xlarge  + 4 x   m5.2xlarge
+Example 1: 4 x m5.4xlarge + 4 x   m5.2xlarge
 •
-Example 2: 1 x m5.12xlarge  + 1 x   m5.4xlarg 
-e  + 1 x   m5.2xlarge  + 5 x m5.xlarge   + 2 x
+Example 2: 1 x m5.12xlarge + 1 x   m5.4xlarg 
+e + 1 x   m5.2xlarge + 5 x m5.xlarge  + 2 x
 m5.large
 Considerations
 Keep the following in mind when working with Dedicated Hosts that support multiple instance 
@@ -65300,7 +65300,7 @@ cancelling
 (Future-dated Capacity Reservations only) The Capacity Reservation 
 is being  canceled. Capacity has been released but charges continue 
 through the  end of the reduced commitment period. The Capacity 
-Reservation transitions to   cancelled  when the commitment ends. 
+Reservation transitions to   cancelled when the commitment ends. 
 For more  information, see Cancellation charges.
 Launch instances into an existing Capacity Reservation
 You can only launch an instance into a Capacity Reservation that:
@@ -80418,7 +80418,7 @@ on ﬁrst; if  instance fails
 to terminate, then forcibly 
 terminates the  instance.
 When instance is stuck in
-shutting-down  state.
+shutting-down state.
 aws ec2 
  terminate-
 instances \
@@ -81727,7 +81727,7 @@ instance.
 ami-launch-index
 If you launch multiple instances 
 using the same   RunInstan 
-ces  call, this value indicates the 
+ces call, this value indicates the 
 launch  order for each instance. 
 The value of the ﬁrst instance 
 launched is 0.  If you launch 
@@ -81746,7 +81746,7 @@ The AMI IDs of any instances that
 were rebundled to create this 
 AMI.  This value will only exist if 
 the AMI manifest ﬁle contained 
-an   ancestor-amis  key.
+an   ancestor-amis key.
 2007-10-10
 autoscaling/target-
 lifecycle-state
@@ -81770,10 +81770,10 @@ the instance transitions  to
 one of the target lifecycle 
 states after March 10, 2022. 
 Possible  values: Detached
-| InService  |   Standby |
-Terminated  |   Warmed:Hi 
-bernated  | Warmed:Ru 
-nning  |   Warmed:Stopped
+| InService |   Standby |
+Terminated |   Warmed:Hi 
+bernated | Warmed:Ru 
+nning |   Warmed:Stopped
 | Warmed:Terminated .  See
 Retrieve the target lifecycle state 
 through instance  metadata in the
@@ -81926,9 +81926,9 @@ present.
 iam/security-crede 
 ntials/role-name
 If there is an IAM role associated 
-with the instance,  role-name  is 
+with the instance,  role-name is 
 the name of the role, and   role-
-name  contains the temporary 
+name contains the temporary 
 security  credentials associated 
 with the role (for more informati 
 on, see Retrieve security credentia 
@@ -82075,10 +82075,10 @@ The unique device number
 associated with that interface. 
 The device  number corresponds 
 to the device name; for example, 
-a   device-number  of 2 is for 
+a   device-number of 2 is for 
 the eth2 device. This  category 
 corresponds to the DeviceInd 
-ex  and   device-index  ﬁelds 
+ex and   device-index ﬁelds 
 that are used by the Amazon EC2 
 API and  the EC2 commands for 
 the AWS CLI.
@@ -94538,7 +94538,7 @@ on. A fallback earns no credit. This metric is
 vCPU-weighted.
 Percentage
 CapacityTotalFulfi 
-lledVcpu  (with instance 
+lledVcpu (with instance 
 type and Availability Zone 
 dimensions)
 vCPUs delivered to each instance type and 
@@ -94568,7 +94568,7 @@ UnreservedTotalUsa
 geHrsVcpu
  +
 ReservedTotalUsage 
-HrsVcpu  (added 
+HrsVcpu (added 
 together in the console, 
 with SpotTotal 
 UsageHrsVcpu
@@ -99630,7 +99630,7 @@ October
 1.5.1     
 1.5.0
 Fixed the install script to create a folder for the  
-  ebsnvme-id  tool if it is not  present.
+  ebsnvme-id tool if it is not  present.
 November 
 17, 2023
 1.5.0
@@ -99678,13 +99678,13 @@ Added support for IOCTLs that allow applications
 to  interact with NVMe devices. This support allows 
 applications  to get IdentifyController
 ,  
-  IdentifyNamespace , and   NameSpace  list 
+  IdentifyNamespace , and   NameSpace list 
 from the NVMe device. For  more information, see
 Protocol-speciﬁc queries in the Microsoft  documen 
 tation.
 •
 The 1.4.0 driver version and the latest   ebsnvme-
-id  tool  (ebsnvme-id.exe ) are combined in 
+id tool  (ebsnvme-id.exe ) are combined in 
 a single  package. This combination allows you to 
 install both driver  and tool from a single package. 
 For more details, see NVMe drivers.
@@ -101396,7 +101396,7 @@ Introduced
 in
 1.1
 •
-User data tasks run before the   PostReady  stage in the 
+User data tasks run before the   PostReady stage in the 
 agent conﬁg   ﬁle.
 •
 Runs user data before starting the Systems Manager Agent   
@@ -101420,7 +101420,7 @@ in
 •
 Will be deprecated.
 •
-User data tasks run after the   PostReady  stage in the 
+User data tasks run after the   PostReady stage in the 
 agent conﬁg   ﬁle. This is not backwards compatible with  E 
 C2Launch v1.
 •
@@ -102429,37 +102429,37 @@ Amazon Elastic Compute Cloud
 User Guide
 MessageId/Event Id
 Event message
- 6010/7010  
+ 6010/7010 
 PostReadyLocal/UserData - 
 set_wallpaper
- 6020/7020  
+ 6020/7020 
 PostReadyLocal/UserData -  
 set_update_schedule
- 6030/7030  
+ 6030/7030 
 PostReadyLocal/UserData - 
 set_hostname
- 6040/7040  
+ 6040/7040 
 PostReadyLocal/UserData -  
 execute_program
- 6050/7050  
+ 6050/7050 
 PostReadyLocal/UserData - 
 execute_script
- 6060/7060  
+ 6060/7060 
 PostReadyLocal/UserData - 
 manage_package
- 6070/7070  
+ 6070/7070 
 PostReadyLocal/UserData -  
 initialize_volume
- 6080/7080  
+ 6080/7080 
 PostReadyLocal/UserData - 
 write_file
- 6090/7090  
+ 6090/7090 
 PostReadyLocal/UserData - 
 start_ssm
  7100 
 PostReadyUserData - enable_op 
 en_ssh
- 6110/7110  
+ 6110/7110 
 PostReadyLocal/UserData -  
 enable_jumbo_frames
 Windows launch agents
@@ -102726,7 +102726,7 @@ October 3,
 2024
 2.0.1981
 •
-Updated EC2Launch.exe  CLI command  error messages 
+Updated EC2Launch.exe CLI command  error messages 
 for non-Administrator users.
 August 6, 
 2024
@@ -102763,8 +102763,8 @@ for IPv4 or :: for  IPv6).
 •
 Always add both IPv4 and IPv6 routes.
 •
-Fixed an issue where the Administrator   username was 
-added to the   agent-config.yml  ﬁle when it  wasn't 
+Fixed an issue where the Administrator  username was 
+added to the   agent-config.yml ﬁle when it  wasn't 
 speciﬁed.
 •
 Modiﬁed EC2Launch v2 permissions.
@@ -102772,7 +102772,7 @@ June 5, 2024
 2.0.1881
 •
 Added an encrypted password option to   setAdminA 
-ccount  task.
+ccount task.
 •
 Added CLI command to encrypt static password in  agent-
 conﬁg.yml.
@@ -102784,7 +102784,7 @@ Windows instances.
 •
 Adjusted PowerShell arguments for the   executeScript
 task and user data scripts  when they run with LocalSyst 
-em  permissions.  When arguments are empty, the agent 
+em permissions.  When arguments are empty, the agent 
 uses the following  default value: -ExecutionPolicy   
 Unrestricted
 .
@@ -102814,27 +102814,27 @@ sses assigned to the primary network interface.
 Wallpaper and hostname tasks changed to get private IP  
  from IMDS ﬁrst, then fail back to WMI if IMDS is  disabled.
 •
-Fixed an issue with the initializeVolume  task  where
+Fixed an issue with the initializeVolume task  where
 sc1 volumes failed to initialize due to a  transient error.
 March 6, 
 2024
 2.0.1739
 •
 Fixed an issue that prevented exit codes from being  ca 
-ptured by executeScript  tasks that were run  as the 
+ptured by executeScript tasks that were run  as the 
 Windows Administrator user.
 January 17, 
 2024
 2.0.1702
 •
-Restricted Telemetry.log  permissions  to read-exec 
-ute  only for standard users.
+Restricted Telemetry.log permissions  to read-exec 
+ute only for standard users.
 •
 Conﬁgured the EC2Launch Windows service to restart on  
  start-up failure.
 •
-Made add-routes  failures actionable by  logging
-route.exe   stderr output.
+Made add-routes failures actionable by  logging
+route.exe  stderr output.
 •
 Fixed an issue that occurs when route metrics are outside  of 
 the range [1, 9999].
@@ -102857,7 +102857,7 @@ Details
 Release date
 2.0.1643
 •
-Updated the ebsnvme-id.exe  tool to  version 1.1.0.7.
+Updated the ebsnvme-id.exe tool to  version 1.1.0.7.
 •
 Fixed an issue with receive side scaling (RSS) and receive  
  queue depth settings on metal instance types that begin 
@@ -102866,7 +102866,7 @@ with  'metal-*', such as metal-48x1.
 Removed telemetry event that reports on XML userdata   
  commands that block the agent.
 •
-Updated setDnsSuffix  task to limit domain  n 
+Updated setDnsSuffix task to limit domain  n 
 ame devolution based on registry entry:   HKEY_LOCA 
 L_MACHINE\System\CurrentControlSet\S 
 ervices\Dnscache\Parameters\DomainNa 
@@ -102904,13 +102904,13 @@ Details
 Release date
 2.0.1521
 •
-Deprecated the —block ﬂag of the   EC2Launch.exe   reset
+Deprecated the —block ﬂag of the   EC2Launch.exe  reset
 and sysprep  commands.
 •
-Updated EC2Launch.exe  to detect and  handle the reset
+Updated EC2Launch.exe to detect and  handle the reset
 and   sysprep commands that are used in  inline executeSc 
-ript  tasks. Those commands   cause the agent to stop 
-running after the   executeScript  task runs them.
+ript tasks. Those commands   cause the agent to stop 
+running after the   executeScript task runs them.
 •
 Updated XML userdata scripts to run inline by  default.
 •
@@ -102921,10 +102921,10 @@ Made the following changes to the agent log.
 •
 Updated agent log messages.
 •
-Removed executeScript  content and  output from the 
+Removed executeScript content and  output from the 
 agent log.
 •
-Removed executeProgram  arguments and  output from 
+Removed executeProgram arguments and  output from 
 the agent log.
 •
 Made the following changes to the console log.
@@ -102948,10 +102948,10 @@ Release date
 Added additional error handling and log lines when adding  
  network routes.
 •
-Allowed executeScript  and   executeProgram  tasks in 
+Allowed executeScript and   executeProgram tasks in 
 the PreReady   stage.
 •
-Updated executeProgram  task to generate   output ﬁles 
+Updated executeProgram task to generate   output ﬁles 
 similar to the output from the executeScript  task. For more 
 information, see executeProgram.
 •
@@ -103026,7 +103026,7 @@ Release date
 2.0.1082
 •
 Fixes an issue where the setWallpaper :   privateIp 
-Address  ﬁeld is blank when IMDS  is disabled.
+Address ﬁeld is blank when IMDS  is disabled.
 •
 Fixes an issue with setting the hostname to the private  IPv4 
 address when IMDS is disabled.
@@ -103111,7 +103111,7 @@ November
 Adds logic to uninstall legacy agents during EC2Launch v2  
  installation.
 •
-Fixes list-volume  CLI issue when root volume  is not 
+Fixes list-volume CLI issue when root volume  is not 
 listed as volume 0.
 October 7, 
 2021
@@ -103139,7 +103139,7 @@ Release date
 •
 Adds leading zeros for hex IP hostname.
 •
-Fixes ﬁle permissions for enableOpenSsh   task.
+Fixes ﬁle permissions for enableOpenSsh  task.
 •
 Fixes sysprep command crash.
 August 4, 
@@ -103149,14 +103149,14 @@ August 4,
 Fixes bug in network stage to wait for DHCP to assign an  IP 
 to the instance.
 •
-Fixes bug with setDnsSuffix  when   SearchList
+Fixes bug with setDnsSuffix when   SearchList
 registry key does not  exist.
 •
 Fixes bug in DNS devolution logic in   setDnsSuffix .
 •
 Adds network routes after intermediate reboots.
 •
-Allows initializeVolume  to re-letter existing   volumes.
+Allows initializeVolume to re-letter existing   volumes.
 •
 Removes extra information from version subcommand.
 July 20, 2021
@@ -103185,10 +103185,10 @@ Details
 Release date
 2.0.207
 •
-Adds optional hostName ﬁeld to   setHostName  task.
+Adds optional hostName ﬁeld to   setHostName task.
 •
-Fixes reboot bug. Reboot tasks executeScript   and
-executeProgram  will be marked as running.   
+Fixes reboot bug. Reboot tasks executeScript  and
+executeProgram will be marked as running.   
 •
 Adds more return codes to the status command.
 •
@@ -103203,7 +103203,7 @@ February 2,
 •
 Fixes validate command to detect invalid  stage name.
 •
-Adds w32tm resync command in   addroutes  task.
+Adds w32tm resync command in   addroutes task.
 •
 Fixes issue with changing DNS suﬃx search order.
 •
@@ -103644,7 +103644,7 @@ Updated agent log messaging.
 2025
 1.3.2005119
 •
-Fixed an issue where Invoke-Userdata  would  fail when 
+Fixed an issue where Invoke-Userdata would  fail when 
 called without any parameters.
 11 February 
 2025
@@ -103657,7 +103657,7 @@ Fixed an issue where RDP certiﬁcate information was not
 2024
 1.3.2005008
 •
-Updated Set-Wallpaper  to fall back to a solid  color 
+Updated Set-Wallpaper to fall back to a solid  color 
 background if the default wallpaper image is not  found.
 6 August 
 2024
@@ -103668,10 +103668,10 @@ on Windows Server 2025 or later.
 2 July 2024
 1.3.2004891
 •
-Fixed an issue where HandleUserData  was not  set to
+Fixed an issue where HandleUserData was not  set to
 false as expected.
 •
-Added an Encrypted  password option to   LaunchCon 
+Added an Encrypted password option to   LaunchCon 
 fig.json .
 •
 Changed Settings UI behavior to encrypt the  user 
@@ -103679,7 +103679,7 @@ speciﬁed password by default.
 •
 Added SetAdminPasswordConfig.ps1
  to  convert the
-Specify password option to the   Encrypted  password 
+Specify password option to the   Encrypted password 
 option in the agent  conﬁguration ﬁle.
 31 May 2024
 1.3.2004617
@@ -103754,7 +103754,7 @@ trolSet\Services\Dnscache\Parameters
 •
 Limited UserdataExecution.log
   permissions to
-Administrators  only.
+Administrators only.
 •
 Added error messages in the Windows Event Log when log  
  initialization fails.
@@ -103784,7 +103784,7 @@ fails with a non-zero exit code.
 •
 Fixed issue impacting Packer AMI builds where   SysprepIn 
 stance.ps1
- returns a   $LastErrorCode  of 1.
+ returns a   $LastErrorCode of 1.
 24 December 
 2022
 Windows launch agents
@@ -103920,10 +103920,10 @@ user data  to LocalAppData .
 1.3.2003236
 •
 Updated method for setting user password in   Set-Admin 
-Account  and   Randomize-LocalAdminPassword
+Account and   Randomize-LocalAdminPassword
 .
 •
-FixedInitializeDisks  to check whether disk is  set to 
+FixedInitializeDisks to check whether disk is  set to 
 read only before setting it to writable.
 11 February 
 2021
@@ -103932,7 +103932,7 @@ Localization ﬁx for install.ps1 .
 7 January 
 2021
 1.3.2003205
-Security ﬁx for install.ps1  to update permissions 
+Security ﬁx for install.ps1 to update permissions 
 on   %ProgramData%AmazonEC2-WindowsLaunch 
 ModuleScripts
  directory.
@@ -103947,7 +103947,7 @@ Updated instance type information.
 25 August 
 2020
 1.3.2003150
-Added OsCurrentBuild  and OsReleaseId  to  console 
+Added OsCurrentBuild and OsReleaseId to  console 
 output .
 22 April 2020
 1.3.2003040
@@ -104080,7 +104080,7 @@ Details
 Release date
 1.3.580
 •
-Fixed Get-Metadata  to use the default system  proxy 
+Fixed Get-Metadata to use the default system  proxy 
 settings for web requests.
 •
 Added a special case for NVMe in disk  initialization.
@@ -104088,7 +104088,7 @@ Added a special case for NVMe in disk  initialization.
 Fixed minor issues.
  
 1.3.550
-Added a -NoShutdown  option to enable Sysprep with no  
+Added a -NoShutdown option to enable Sysprep with no  
  shutdown.
  
 1.3.540
@@ -104887,7 +104887,7 @@ Updated AWS Core SDK to version 3.7.103.23 .
 •
 Fixed issue where the AWS-UpdateEC2Config
  SSM 
-document fails  to update EC2Config  on instances 
+document fails  to update EC2Config on instances 
 enabled with only IMDSv2.
 •
 New version of SSM Agent 3.1.2144.0 .
@@ -105014,7 +105014,7 @@ Release date
 scheduled task
 • Fixed drive letter mapping issue and incorrect ephemeral 
 disk count
-• Added OsCurrentBuild  and OsReleaseId  to console 
+• Added OsCurrentBuild and OsReleaseId to console 
 output
 • New version of SSM Agent 2.3.871.0
 11 December 
@@ -105269,7 +105269,7 @@ Server 2003
 •
 New version of SSM Agent (2.0.847.0)
 •
-Fixed the issue with important.txt  being  generated in 
+Fixed the issue with important.txt being  generated in 
 EBS volumes.
  
 4.9.1964
@@ -105590,7 +105590,7 @@ Reduced virtual memory usage by setting GC mode to  defau
 lt.
 •
 Support for downloading artifacts from UNC path in  
-  aws:psModule  and aws:application  plugin.
+  aws:psModule and aws:application plugin.
 •
 Improved logging for Windows activation plugin.
  
@@ -105619,9 +105619,9 @@ Change to support domain join when there is a pending
 computer rename.
 •
 Support for optional parameters in the aws:appli 
-cations   plugin.
+cations  plugin.
 •
-Support for command array in aws:psModule  plugin.
+Support for command array in aws:psModule plugin.
  
 3.0.54
 •
@@ -106032,7 +106032,7 @@ Renamed the Disk Settings tab to Storage
 Added a Support tab with common tools for  troubleshooti 
 ng
 •
-Windows Server 2003 sysprep.ini  set to extend OS 
+Windows Server 2003 sysprep.ini set to extend OS 
 partition by  default
 •
 Added the private IP address to the wallpaper
@@ -106079,7 +106079,7 @@ EC2Conﬁg to set the password
 EC2Conﬁg checks activation status prior to running  Sysprep 
 (presents warning if not activated)
 •
-Windows Server 2003 Sysprep.xml  now defaults to UTC 
+Windows Server 2003 Sysprep.xml now defaults to UTC 
 timezone   instead of Paciﬁc
 •
 Randomized Activation Servers
@@ -107427,7 +107427,7 @@ August 23,
 2018
 1.0.1
 1.0.1
-Changed the driver name to EC2WinUtil  due to a 
+Changed the driver name to EC2WinUtil due to a 
 namespace conﬂict with Amazon Inspector. Several 
 bug ﬁxes are included.
 March 1, 
@@ -109736,7 +109736,7 @@ vary by instance type, AMI,
 Availability Zone, or subnet. 
 The Spot Instance allocation 
 strategy defaults to lowest-
-price  per unit, but we 
+price per unit, but we 
 recommend changing it to
 price-capacity-opt 
 imized .
@@ -115072,7 +115072,7 @@ RequestSpotFleet
 AWS STS 
 (AssumeRole )
 Limit the AssumeRol 
-e  capability on  
+e capability on  
   aws-ec2-spot-
 arn:aws:e 
 c2:*: 123456789 
@@ -115089,7 +115089,7 @@ Called service
 Scope
 aws:SourceArn
 fleet-tagging- 
-role  to  spot-f 
+role to  spot-f 
 leet-requests in the 
 speciﬁed account.
 et-request/
@@ -115098,10 +115098,10 @@ RequestSpotFleet
 AWS STS 
 (AssumeRole )
 Limit the AssumeRol 
-e  capability on  
+e capability on  
   aws-ec2-spot-
 fleet-tagging- 
-role  to  spot-f 
+role to  spot-f 
 leet-requests in the 
 speciﬁed account and 
 speciﬁed  Region. 
@@ -115118,7 +115118,7 @@ RequestSpotFleet
 AWS STS 
 (AssumeRole )
 Limit the AssumeRol 
-e  capability 
+e capability 
 on   aws-ec2-s 
 pot-fleet-
 tagging-role
@@ -116621,7 +116621,7 @@ The maximum value of PercentCapacityAllocation
 across all ﬂeet pools speciﬁed in the ﬂeet request.
 Units: Percent
 PendingCapacity
-The diﬀerence between TargetCapacity  and
+The diﬀerence between TargetCapacity and
 FulfilledCapacity .
 Units: Count
 Monitor your ﬂeet using CloudWatch
@@ -118207,12 +118207,12 @@ Parameter
 Description
 DefaultTargetCapac 
 ityType
-Set to reserved-capacity  to indicate that  instances 
+Set to reserved-capacity to indicate that  instances 
 should be launched into reserved capacity.
 ReservedCapacityOp 
 tions
 Speciﬁes the type of reserved capacity. For Interruptible  Capac 
-ity Reservations, set ReservationType  to   ["interru 
+ity Reservations, set ReservationType to   ["interru 
 ptible-capacity-reservation"]
 .
 Type
@@ -120282,7 +120282,7 @@ Quota
 The number of EC2 Fleets and Spot Fleets 
 per Region of type maintain and request
 in the active, deleted_running , and
-cancelled_running  states
+cancelled_running states
 1,000 ¹ ² ³
 The number of EC2 Fleets of type instant
 Unlimited
@@ -133458,7 +133458,7 @@ by this property
 •
 Instance limits 
 (vCPU count)
-•   
+•  
 Hardware 
 generation limits 
 (up to 8 RSS 
@@ -143617,22 +143617,22 @@ Discontinue support for openSUSE Leap.
 NGC install updates and bug ﬁxes:
 •
 Install missing libfabric-aws-bin/dev packages when --
-build-ngc  is used.
+build-ngc is used.
 •
 Remove auto-detect of build-ngc use case, and remove the 
 associated --disable-build-ngc
  option.
 •
---skip-rdma-core  is no longer implied when --
-build-ngc  is speciﬁed.
+--skip-rdma-core is no longer implied when --
+build-ngc is speciﬁed.
 •
-Bug ﬁx: when using --build-ngc  and --skip-rd 
-ma-core  is not speciﬁed, rdma-core is now installed as 
+Bug ﬁx: when using --build-ngc and --skip-rd 
+ma-core is not speciﬁed, rdma-core is now installed as 
 expected.
 •
 Full install is avoided in all NGC install use cases.
 •
---skip-mpi  and --skip-rdma-core  are now global 
+--skip-mpi and --skip-rdma-core are now global 
 choices, not restricted to the NGC use case.
 June 27, 
 2026
@@ -144204,7 +144204,7 @@ Changes
 Release date
 1.36.0
 • Add support for Debian 12
-• Distribute efa_test.sh  as a utility script at /opt/amaz 
+• Distribute efa_test.sh as a utility script at /opt/amaz 
 on/efa/bin
 • Upgrade to efa driver 2.13.0
 • Upgrade to libfabric 1.22.0amzn3.0
@@ -144256,7 +144256,7 @@ Release date
 • Upgrade efa-proﬁle package to 1.7
 • Upgrade to rdma-core 50.0
 • Upgrade to libfabric 1.21.0amzn1.0
-• Enhance efa_test.sh  with fi_pingpong  port selection
+• Enhance efa_test.sh with fi_pingpong port selection
 • Install newer rdma-core from system when required
 April 18, 
 2024
@@ -144271,10 +144271,10 @@ March 7,
 1.30.0
 • Include OpenPMIx 4.2.7, installed at /opt/amazon/pmix
 by default
-• Include PRRTE 3.0.2, installed at /opt/amazon/prrte  by 
+• Include PRRTE 3.0.2, installed at /opt/amazon/prrte by 
 default
 • Include Open MPI 5.0.0, installed at /opt/amazon/
-openmpi5  by default
+openmpi5 by default
 • Update efa-proﬁle to 1.6
 December 
 2023
@@ -144303,7 +144303,7 @@ Version
 Changes
 Release date
 1.27.0
-• Add Libfabric 1.19.0amzn1.0  to installer
+• Add Libfabric 1.19.0amzn1.0 to installer
 • Enable GCC builtin atomics for Open MPI 4
 September 
 2023
@@ -144414,7 +144414,7 @@ Version
 Changes
 Release date
 1.17.0
-• Update rdma-core  to v41.0
+• Update rdma-core to v41.0
 • Update Open MPI to 4.1.4
 • Update libfabric to 1.16.0~amzn1.0 . The ~ indicates it is 
 a pre-release version of libfabric 1.16.0.
@@ -144438,7 +144438,7 @@ reached end of life)
 • Drop Support of CentOS 8 (as CentOS 8 reached end of life)
 • Update libfabric to 1.14.0
 • Update efa kernel driver to 1.16.0
-• Update rdma-core  to v39.0
+• Update rdma-core to v39.0
 • Update Open MPI to version 4.1.2.
 Feburary 
 2022
@@ -144458,7 +144458,7 @@ Changes
 Release date
 1.14.0
 • Ingest efa kernel driver 1.14.2.
-• Make -g, --enable-gdr  in efa_installer.sh  as 
+• Make -g, --enable-gdr in efa_installer.sh as 
 a no-op option as the latest efa kernel driver enables GDR 
 support by default.
 • Ingest rdma-core v37.0.
@@ -144470,8 +144470,8 @@ after EFA driver reload.
 October 
 2021
 1.13.0
-• Update rdma-core  to v35.0.
-• Update libfabric  to v1.13.0amzn1.0.
+• Update rdma-core to v35.0.
+• Update libfabric to v1.13.0amzn1.0.
 • Add EFA support for CentOS/RHEL 8 on Gravition2 platform.
 • Add version comparison logic in installer script to skip the 
 local package installation when there is one installed in 
@@ -144523,7 +144523,7 @@ calculation of huge page reservation for long-lived instances.
 • Update efa-proﬁle package to version 1.5. Remove the open 
 mpi collective tuning ﬁle that worked as a workaround to ﬁx 
 Open MPI 4.1.0 hang on P4d.
-• Update rdma-core  to v32.1.
+• Update rdma-core to v32.1.
 • Drop support for Amazon Linux 1 and Ubuntu 16.04.
 May 2021
 1.11.2
@@ -144557,7 +144557,7 @@ Changes
 Release date
 1.11.0
 • Add support for Gravition2 platform.
-• Update rdma-core  to version 31.2amzn.
+• Update rdma-core to version 31.2amzn.
 • Update Libfabric to version 1.11.1amzn1.0.
 • Update efa-conﬁg to version 1.6.
 • Update efa-proﬁle to version 1.2.
@@ -144571,10 +144571,10 @@ November
 2020
 1.10.0
 • Add GPUDirect RDMA support for P4d platform. Use --
-enable-gdr  installer option to instal GDR-aware kernel 
+enable-gdr installer option to instal GDR-aware kernel 
 module and userspace.
 • Update EFA kernel module to version 1.10.2.
-• Update rdma-core  to version 31.amzn0.
+• Update rdma-core to version 31.amzn0.
 • Update Libfabric to version 1.11.1.
 • Update Open MPI to version 4.0.5.
 • Update efa-conﬁg to version 1.5.
@@ -144590,7 +144590,7 @@ September
 1.9.4
 • Update Open MPI to version 4.0.3.
 • Update Libfabric to version 1.10.1amazon1.1.
-• Update rdma-core  to version 28.amzn0.
+• Update rdma-core to version 28.amzn0.
 July 2020
 Release notes
 3180
@@ -144604,12 +144604,12 @@ Changes
 Release date
 1.9.3
 • Update EFA kernel module to version 1.6.0.
-• Update rdma-core  to version 28.amzn0.
+• Update rdma-core to version 28.amzn0.
 • Update Libfabric to version 1.10.1amzn1.1.
 • Update efa-conﬁg to version 1.3. Adds collectives tuning ﬁle 
 for Open MPI.
 • Skip dkms installation if it is already installed.
-• Fix --skip-kmod  installation mode to actually work.
+• Fix --skip-kmod installation mode to actually work.
 June 2020
 1.8.4
 • Move conﬁguration ﬁles into efa-conﬁg and efa-proﬁle 
@@ -144626,17 +144626,17 @@ built on Amazon Linux 2.
 February 
 2020
 1.8.2
-• Revert rdma-core  to version 25 due to a mismatch in 
+• Revert rdma-core to version 25 due to a mismatch in 
 device naming between kernel module and rdma-core .
 January 2020
 1.8.1
 • Update Libfabric to version 1.9.0amzn1.1.
 January 2020
 1.8.0
-• Update rdma-core  to version 27.0.
+• Update rdma-core to version 27.0.
 • Update EFA kernel module to version 1.5.0.
 • Update Libfabric to version 1.9.0amzn1.0.
-• Add option --minimal  to install just the EFA kernel 
+• Add option --minimal to install just the EFA kernel 
 module and rdma-core .
 December 
 2019
@@ -144666,7 +144666,7 @@ October
 1.6.1
 • Update Libfabric to version 1.8.1amzn1.0.
 • Update Open MPI to version 4.0.1.
-• Update rdma-core  to version 26.0.
+• Update rdma-core to version 26.0.
 October 
 2019
 1.5.4
@@ -144675,7 +144675,7 @@ September
 2019
 1.5.3
 • Update EFA kernel module to version 1.3.1.
-• Avoid installing kernel-devel  or linux-headers
+• Avoid installing kernel-devel or linux-headers
 packages unless installing the kernel driver.
 September 
 2019
@@ -144684,11 +144684,11 @@ September
 August 2019
 1.5.0
 • Update Libfabric to version 1.8.0amzn1.1.
-• Update rmda-core  to version 25.0.
+• Update rmda-core to version 25.0.
 August 2019
 1.4.1
 • Add Libfabric and Open MPI library paths (/opt/amazon/
-efa/lib64  and /opt/amazon/efa/openmpi/lib
+efa/lib64 and /opt/amazon/efa/openmpi/lib
 ) 
 to /etc/ld.so.conf.d/efa.conf
  to ensure the Open 
@@ -150419,10 +150419,10 @@ Updated permissions
 Amazon EC2 updated the
 AWSEC2CapacityRese 
 rvationFleetRolePo 
-licy  managed policy to 
+licy managed policy to 
 use the  ArnLike condition 
 operator instead of the
-StringLike  condition 
+StringLike condition 
 operator.
 March 03, 2025
 AmazonEC2ReadOnlyAccess
@@ -150431,7 +150431,7 @@ Amazon EC2 added a
 permission that allows you to 
 retrieve security groups using 
 the GetSecurityGroupsF 
-orVpc  operation.
+orVpc operation.
 December 27, 2024
 AWS managed policies
 3332
@@ -150459,7 +150459,7 @@ AWSEC2VssSnapshotPolicy –
  New policy
 Amazon EC2 added the
 AWSEC2VssSnapshotP 
-olicy  policy that  contai 
+olicy policy that  contai 
 ns permissions to create 
 and add tags to Amazon 
 Machine Images  (AMIs) and 
@@ -150469,7 +150469,7 @@ Ec2InstanceConnectEndpoint
 – New  policy
 Amazon EC2 added the
 Ec2InstanceConnect 
-Endpoint  policy. This 
+Endpoint policy. This 
 policy is attached  to the
 AWSServiceRoleForE 
 C2InstanceConnect service-l 
@@ -153496,7 +153496,7 @@ Image descripti
 on implement 
 ation
 rony-conf 
-ig  package *
+ig package *
 MOTD
 Removes MOTD package. Eliminates the ability for 
 operators to change messages or functionality on 
@@ -159337,7 +159337,7 @@ October 7,
 Yes
 2.3.3
 Updated the VSS agent to ensure that the
-Ec2VssProvider  is used  during snapshot creation.
+Ec2VssProvider is used  during snapshot creation.
 June 25, 
 2024
 Yes
@@ -159361,7 +159361,7 @@ May 9,
 2024
 Yes
 2.3.1
-Added new default tag AwsVssConfig  to identify 
+Added new default tag AwsVssConfig to identify 
 snapshots and  AMIs created by AWS VSS.
 March 7, 
 2024
@@ -164860,8 +164860,8 @@ The percentage of physical CPU time that
 Amazon EC2 uses to run the EC2 instance, 
 which includes time spent to run both the user 
 code and the Amazon EC2 code.
-At a very high level, CPUUtilization  is 
-the sum of guest CPUUtilization  and 
+At a very high level, CPUUtilization is 
+the sum of guest CPUUtilization and 
 hypervisor CPUUtilization .
 Tools in your operating system can show a 
 diﬀerent percentage than CloudWatch due 
@@ -164958,13 +164958,13 @@ divide this number by 300 to ﬁnd Bytes/
 second. If you have detailed (1-minute) 
 monitoring, divide it by 60. You can also 
 use the CloudWatch metric math function
-DIFF_TIME  to ﬁnd the bytes per second. 
+DIFF_TIME to ﬁnd the bytes per second. 
 For example, if you have graphed DiskReadB 
-ytes  in CloudWatch as m1, the metric math 
+ytes in CloudWatch as m1, the metric math 
 formula m1/(DIFF_TIME(m1))
  returns the 
 metric in bytes/second. For more informati 
-on about DIFF_TIME  and other metric math 
+on about DIFF_TIME and other metric math 
 functions, see Use metric math in the Amazon 
 CloudWatch User Guide.
 If there are no instance store volumes, either 
@@ -165001,13 +165001,13 @@ divide this number by 300 to ﬁnd Bytes/
 second. If you have detailed (1-minute) 
 monitoring, divide it by 60. You can also 
 use the CloudWatch metric math function
-DIFF_TIME  to ﬁnd the bytes per second. 
+DIFF_TIME to ﬁnd the bytes per second. 
 For example, if you have graphed DiskWrite 
-Bytes  in CloudWatch as m1, the metric math 
+Bytes in CloudWatch as m1, the metric math 
 formula m1/(DIFF_TIME(m1))
  returns the 
 metric in bytes/second. For more informati 
-on about DIFF_TIME  and other metric math 
+on about DIFF_TIME and other metric math 
 functions, see Use metric math in the Amazon 
 CloudWatch User Guide.
 If there are no instance store volumes, either 
@@ -165076,13 +165076,13 @@ ImdsV1Ena
 bled
 Indicates whether an instance is conﬁgure 
 d to allow IMDSv1. A value of 1 indicates 
-that IMDSv1 is enabled (httpTokens  is 
+that IMDSv1 is enabled (httpTokens is 
 set to optional); a value of 0 indicates that 
-IMDSv1 is disabled (httpTokens  is set to
+IMDSv1 is disabled (httpTokens is set to
 required).
-The MetadataNoToken  metric emits only 
+The MetadataNoToken metric emits only 
 when IMDSv1 is used. In contrast, Amazon EC2 
-publishes the ImdsV1Enabled  metric based 
+publishes the ImdsV1Enabled metric based 
 on the instance's conﬁguration. As a result, 
 you can identify instances that still allow 
 IMDSv1 even when no IMDSv1 calls are being 
@@ -165589,7 +165589,7 @@ Balance
 The number of earned CPU credits that an 
 instance has accrued since it was launched 
 or started. For T2 Standard, the CPUCredit 
-Balance  also includes the number of launch 
+Balance also includes the number of launch 
 credits that have been accrued.
 Credits are accrued in the credit balance 
 after they are earned, and removed from the 
@@ -165599,11 +165599,11 @@ the instance size. After the limit is reached,
 any new credits that are earned are discarded 
 . For T2 Standard, launch credits do not count 
 towards the limit.
-The credits in the CPUCreditBalance  are 
+The credits in the CPUCreditBalance are 
 available for the instance to spend to burst 
 beyond its baseline CPU utilization.
 When an instance is running, credits in the
-CPUCreditBalance  do not expire. When 
+CPUCreditBalance do not expire. When 
 Credits 
 (vCPU-min 
 utes)
@@ -165624,7 +165624,7 @@ Unit
 Meaningful 
 statistics
 a T3 or T3a instance stops, the CPUCredit 
-Balance  value persists for seven days. 
+Balance value persists for seven days. 
 Thereafter, all accrued credits are lost. When a 
 T2 instance stops, the CPUCreditBalance
 value does not persist, and all accrued credits 
@@ -165635,8 +165635,8 @@ CPUSurplu
 sCreditBa 
 lance
 The number of surplus credits that have been 
-spent by an unlimited  instance when its
-CPUCreditBalance  value is zero.
+spent by an unlimited instance when its
+CPUCreditBalance value is zero.
 The CPUSurplusCreditBalance
  value 
 is paid down by earned CPU credits. If the 
@@ -165767,9 +165767,9 @@ divide this number by 300 to calculate the
 Read IOPS. If you have detailed (1-minute 
 ) monitoring, divide it by 60. You can also 
 use the CloudWatch metric math function
-DIFF_TIME  to ﬁnd the operations per 
+DIFF_TIME to ﬁnd the operations per 
 second. For example, if you have graphed
-EBSReadOps  in CloudWatch as m1, the 
+EBSReadOps in CloudWatch as m1, the 
 metric math formula m1/(DIFF_TIME(m1))
 Count
 • Sum
@@ -165789,7 +165789,7 @@ Unit
 Meaningful 
 statistics
  returns the metric in operations/second. For 
-more information about DIFF_TIME  and 
+more information about DIFF_TIME and 
 other metric math functions, see Use metric 
 math in the Amazon CloudWatch User Guide.
 EBSWriteO 
@@ -165806,12 +165806,12 @@ can divide this number by 300 to calculate
 the Write IOPS. If you have detailed (1-minute 
 ) monitoring, divide it by 60. You can also 
 use the CloudWatch metric math function
-DIFF_TIME  to ﬁnd the operations per 
+DIFF_TIME to ﬁnd the operations per 
 second. For example, if you have graphed
-EBSWriteOps  in CloudWatch as m1, the 
+EBSWriteOps in CloudWatch as m1, the 
 metric math formula m1/(DIFF_TIME(m1))
  returns the metric in operations/second. For 
-more information about DIFF_TIME  and 
+more information about DIFF_TIME and 
 other metric math functions, see Use metric 
 math in the Amazon CloudWatch User Guide.
 Count
@@ -165842,13 +165842,13 @@ this number by 300 to ﬁnd Read Bytes/
 second. If you have detailed (1-minute) 
 monitoring, divide it by 60. You can also 
 use the CloudWatch metric math function
-DIFF_TIME  to ﬁnd the bytes per second. 
+DIFF_TIME to ﬁnd the bytes per second. 
 For example, if you have graphed EBSReadBy 
-tes  in CloudWatch as m1, the metric math 
+tes in CloudWatch as m1, the metric math 
 formula m1/(DIFF_TIME(m1))
  returns the 
 metric in bytes/second. For more informati 
-on about DIFF_TIME  and other metric math 
+on about DIFF_TIME and other metric math 
 functions, see Use metric math in the Amazon 
 CloudWatch User Guide.
 Bytes
@@ -165879,13 +165879,13 @@ this number by 300 to ﬁnd Write Bytes/
 second. If you have detailed (1-minute) 
 monitoring, divide it by 60. You can also 
 use the CloudWatch metric math function
-DIFF_TIME  to ﬁnd the bytes per second. 
+DIFF_TIME to ﬁnd the bytes per second. 
 For example, if you have graphed EBSWriteB 
-ytes  in CloudWatch as m1, the metric math 
+ytes in CloudWatch as m1, the metric math 
 formula m1/(DIFF_TIME(m1))
  returns the 
 metric in bytes/second. For more informati 
-on about DIFF_TIME  and other metric math 
+on about DIFF_TIME and other metric math 
 functions, see Use metric math in the Amazon 
 CloudWatch User Guide.
 Bytes
@@ -165899,7 +165899,7 @@ Provides information about the percentage of
 I/O credits remaining in the burst bucket. This 
 metric is available for basic monitoring only.
 This metric is available only for some
-*.4xlarge  instance sizes and smaller that 
+*.4xlarge instance sizes and smaller that 
 burst to their maximum performance for only 
 30 minutes at least once every 24 hours.
 The Sum statistic is not applicable to this 
@@ -165926,7 +165926,7 @@ e of throughput credits remaining in the
 burst bucket. This metric is available for basic 
 monitoring only.
 This metric is available only for some
-*.4xlarge  instance sizes and smaller that 
+*.4xlarge instance sizes and smaller that 
 burst to their maximum performance for only 
 30 minutes at least once every 24 hours.
 The Sum statistic is not applicable to this 
@@ -166126,11 +166126,11 @@ aws.ec2.instance.id
 Resource
 The ID of the instance that emitted the 
 datapoint. Equivalent to the InstanceI 
-d  dimension in CloudWatch Metrics.
+d dimension in CloudWatch Metrics.
 aws.ec2.instance.type
 Resource
 The instance type. Equivalent to the
-InstanceType  dimension in CloudWatc 
+InstanceType dimension in CloudWatc 
 h Metrics.
 aws.ec2.instance.i 
 mage.id
@@ -166190,9 +166190,9 @@ OnDemand , Inf/OnDemand , P/OnDemand , and X/OnDeman
 d .
 The values for this dimension deﬁne the ﬁrst letter of the 
 instance types that are reported by the metric. For example,
-Standard/OnDemand  returns information about all running 
+Standard/OnDemand returns information about all running 
 instances with types that start with A, C, D, H, I, M, R, T, and 
-Z, and G/OnDemand  returns information about all running 
+Z, and G/OnDemand returns information about all running 
 instances with types that start with G.
 CloudWatch metrics
 3739
@@ -166399,7 +166399,7 @@ Sum
 All values submitted for the matching metric added together. This statistic can 
 be useful for determining the total volume of a metric.
 Average
-The value of Sum / SampleCount  during the speciﬁed period. By comparing 
+The value of Sum / SampleCount during the speciﬁed period. By comparing 
 this statistic with the Minimum and Maximum, you can determine the full scope 
 of a metric and how close the average use is to the Minimum and Maximum. This 
 comparison helps you to know when to increase or decrease your resources as 
@@ -171217,9 +171217,9 @@ Do this
 Note
 On some systems, you disable 
 SELinux by setting SELINUX=d 
-isabled  in the /mount_poi 
+isabled in the /mount_poi 
 nt /etc/sysconfig/selinux
-ﬁle, where mount_point  is the 
+ﬁle, where mount_point is the 
 location that you mounted the 
 volume on your recovery instance.
 6. Unmount and detach the root volume from 
@@ -174120,7 +174120,7 @@ EC2RL_INTERFACES
 An enumerated list of interfaces on the 
 system. The value is a string containing 
 names, such as eth0, eth1, and so on. This is 
-generated by the functions.bash  and is 
+generated by the functions.bash and is 
 only available for modules that have sourced 
 it.
 Use YAML syntax
@@ -174354,7 +174354,7 @@ Collects log ﬁles generated by the Windows
 System Preparation tool.
 Driver Setup Log
 Collects Windows SetupAPI logs (setupapi. 
-dev.log  and setupapi.setup.log
+dev.log and setupapi.setup.log
 ).
 Boot Conﬁguration
 Collects HKEY_LOCAL_MACHINE 
@@ -174584,7 +174584,7 @@ boot-config
 'BCDEDIT Output'
 Collects HKEY_LOCA 
 L_MACHINE\BCD00000 
-000  hive.
+000 hive.
 windows-update
 'Log Files'
 Collects log ﬁles generated by 
@@ -174665,7 +174665,7 @@ System Time
 • RealTimeisUniversal
 ‐ Detects whether the
 RealTimeisUniversa 
-l  registry key is enabled. 
+l registry key is enabled. 
 If disabled, Windows 
 system time drifts when the 
 timezone is set to a value 
@@ -176652,7 +176652,7 @@ that isolate workloads sharing
 an Amazon EC2 instance, 
 including how they expose  
  block devices as virtio-bl 
-k  and proxy Elastic Network 
+k and proxy Elastic Network 
 Adapter  interfaces and 
 Amazon EBS volumes from 
 the parent instance. For more 
@@ -176729,7 +176729,7 @@ metrics, and capacity check
 quotas, including the   --
 instance-require 
 ments-with-metadat 
-a  attribute input. For 
+a attribute input. For 
 more  information, see EC2 
 Capacity  Manager.
 October 28, 2026
@@ -176775,7 +176775,7 @@ October 23, 2026
 Allowed AMIs image criteria
 Updated documentation for 
 the Allowed AMIs ImageCrit 
-eria  conﬁguration example. 
+eria conﬁguration example. 
 For more information, see
 Control the discovery and use 
 of AMIs in Amazon EC2 with 
@@ -176807,7 +176807,7 @@ Added documentation for
 performance status checks, 
 including the StatusChe 
 ckFailed_Performan 
-ce  metric for supported 
+ce metric for supported 
 accelerated computing 
 instances. For more informati 
 on, see Status checks for 
@@ -176942,12 +176942,12 @@ Added information about
 postponing and delaying 
 the start date of a future-
 dated Capacity Reservation 
-in the scheduled  state, 
+in the scheduled state, 
 tracking  progress with the
-AdjustmentStatus  ﬁeld, 
+AdjustmentStatus ﬁeld, 
 and ﬁnding the   PlatformD 
-etails  value with the Get-
-EC2Image  cmdlet. For more 
+etails value with the Get-
+EC2Image cmdlet. For more 
 information, see Reserve 
 compute  capacity with 
 EC2 On-Demand Capacity 
@@ -177038,7 +177038,7 @@ Added information about
 how managed resource 
 visibility aﬀects the EC2  
 Instance State-change 
-Notification  events 
+Notification events 
 that Amazon EC2 emits to A 
 mazon EventBridge. For more 
 information, see Amazon EC2  
@@ -177083,13 +177083,13 @@ Reservation active at zero
 on, see Interruptible Capacity 
 Reservations.
 September 2, 2026
-CreateImage  boot mode 
+CreateImage boot mode 
 override
 Added information about the
-BootModeOverride  option 
+BootModeOverride option 
 for   CreateImage , which 
 overrides an AMI boot mode 
-from   uefi-preferred  to
+from   uefi-preferred to
 uefi. For more information, 
 see   Instance launch behavior 
 with Amazon EC2 boot modes
@@ -177168,7 +177168,7 @@ on types by using a single
 Capacity Reservation R 
 esource Group with the
 ReservedCapacityOp 
-tions  structure. For more  
+tions structure. For more  
  information, see EC2 Fleet 
 and Spot Fleet, Conﬁguration 
 options for your EC2 Fleet or 
@@ -177416,7 +177416,7 @@ Added information about
 including Local Zones in 
 a Spot placement score 
 by setting IncludeLo 
-calZones  to true. For 
+calZones to true. For 
 more  information, see Spot 
 placement score.
 August 7, 2026
@@ -177502,7 +177502,7 @@ Updated documentation for
 viewing Capacity Blocks for 
 ML reservations to use the 
 new describe-capacity- 
-blocks  command and the
+blocks command and the
 Get-EC2CapacityBlock
 cmdlet. For more information, 
 see View Capacity Blocks for 
@@ -177677,7 +177677,7 @@ launches to only AMIs with
 speciﬁed watermark ﬁlters. 
 The new Allowed  AMIs 
 parameter is ImageWate 
-rmarks  with the following 
+rmarks with the following 
 ﬁlters:   MaximumDa 
 ysSinceSourceImage 
 Created , MaximumDa 
@@ -177709,7 +177709,7 @@ Amazon EC2 topology Region
 availability
 Added information about
 DescribeInstanceTo 
-pology  availability in the 
+pology availability in the 
 AWS European Sovereign 
 Cloud (Germany) Region. 
 For more information, see
@@ -178002,7 +178002,7 @@ Added information about
 bring your own IP addresses 
 (BYOIP) support for IPv6  
  in the eu-central-1-
-ist-1  Local Zone, where 
+ist-1 Local Zone, where 
 advertisement and withdrawa 
 l are asynchronous operation 
 s. For more information, see
@@ -178332,7 +178332,7 @@ Added information about
 the s3:PutBucketOwners 
 hipControls
  and  
-  s3:GetBucketAcl  IAM 
+  s3:GetBucketAcl IAM 
 permissions used when 
 copying an Amazon EC2 AMI. 
 For more information, see
@@ -178433,7 +178433,7 @@ ruptionRate
 , and 
 PowerShell cmdlets such as  
 Enable-EC2Capacity 
-Manager  to enable and 
+Manager to enable and 
 verify the service. For  
 more information, see EC2 
 Capacity  Manager.
@@ -178474,7 +178474,7 @@ n tracking timeouts on
 Nitrov6 instances, so you 
 can conﬁgure an appropria 
 te TcpEstablishedTime 
-out  value for long-live 
+out value for long-live 
 d connections. For more 
 information, see Amazon EC2 
 security group connection 
@@ -178484,7 +178484,7 @@ Disable TCP autocorking for
 latency
 Added information 
 about disabling the TCP 
-autocorking  feature to 
+autocorking feature to 
 minimize ENA Express TCP 
 traﬃc latency, which might 
 slightly increase packet  
@@ -178585,10 +178585,10 @@ March 4, 2026
 --- Page 4084 ---
 Amazon Elastic Compute Cloud
 User Guide
-EC2WinUtil  3.1.0 release 
+EC2WinUtil 3.1.0 release 
 notes
 Added information about the
-EC2WinUtil  3.1.0 driver 
+EC2WinUtil 3.1.0 driver 
 release,  which improved 
 power management event 
 handling. For more informati 
@@ -178958,7 +178958,7 @@ Instance topology for P6-
 B300 instances
 You can get the instance 
 topology information for   p6-
-b300.48xlarge  instances.
+b300.48xlarge instances.
 November 18, 2025
 AMI ancestry
 You can now trace the origin 
@@ -179014,7 +179014,7 @@ October 15, 2025
 GPUPowerUtilization
 metric
 New GPUPowerUtilizatio 
-n  metric for accelerated 
+n metric for accelerated 
 computing instances.
 October 13, 2025
 4069
@@ -179149,7 +179149,7 @@ Connect Endpoint. Amazon
 EC2 also updated this policy 
 to replace the   Null condition 
 operator with the StringLik 
-e  condition operator.
+e condition operator.
 July 31, 2025
 Instance topology - additional 
 Region support
@@ -179273,7 +179273,7 @@ Instance topology for P6-
 B200 instances
 You can get the instance 
 topology information for   p6-
-b200.48xlarge  instances.
+b200.48xlarge instances.
 May 15, 2025
 4074
 
@@ -179343,10 +179343,10 @@ licy managed policy
 Amazon EC2 updated the
 AWSEC2CapacityRese 
 rvationFleetRolePo 
-licy  managed policy to 
+licy managed policy to 
 use the ArnLike condition 
 operator instead of the  
-  StringLike  condition 
+  StringLike condition 
 operator.
 March 3, 2025
 Time-based AMI copies
@@ -179361,7 +179361,7 @@ Updated AmazonEC2
 ReadOnlyAccess policy
 Amazon EC2 added the
 GetSecurityGroupsF 
-orVpc  operation to the 
+orVpc operation to the 
 existing  AmazonEC2Read 
 OnlyAccess policy.
 December 27, 2024
@@ -180091,7 +180091,7 @@ allocation strategy for Spot
 Instances
 A Spot Fleet that uses the
 priceCapacityOptim 
-ized  allocation strategy  
+ized allocation strategy  
  looks at both price and 
 capacity to select the Spot 
 Instances pools that are the 
@@ -180104,7 +180104,7 @@ allocation strategy for Spot
 Instances
 An EC2 Fleet that uses the
 price-capacity-opt 
-imized  allocation strategy 
+imized allocation strategy 
 looks at both price and 
 capacity to select the Spot 
 Instances pools that are the  
@@ -181312,7 +181312,7 @@ Modify VPC tenancy
 2016-11-1 
 5
 You can change the instance tenancy attribute 
-of a VPC from   dedicated  to default. For 
+of a VPC from   dedicated to default. For 
 more  information, see Change the instance 
 tenancy of a VPC.
 16 
@@ -181797,9 +181797,9 @@ DescribeVolumes
 pagination support
 2014-09-0 
 1
-The DescribeVolumes  API call now 
+The DescribeVolumes API call now 
 supports the  pagination of results with the
-MaxResults  and   NextToken  parameters. 
+MaxResults and   NextToken parameters. 
 For more information, see   DescribeVolumes in 
 the   Amazon EC2 API Reference.
 23 
@@ -182331,7 +182331,7 @@ the CLI tools
 5
 The VM Import process is simpliﬁed with 
 the enhanced  functionality of ImportIns 
-tance  and   ImportVolume , which now 
+tance and   ImportVolume , which now 
 will perform the upload of  the images into 
 Amazon EC2 after creating the import task. In 
 addition, with the introduction of ResumeImp 

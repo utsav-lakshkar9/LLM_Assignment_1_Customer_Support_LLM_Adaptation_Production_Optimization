@@ -5,8 +5,7 @@ from openpyxl import Workbook, load_workbook
 pymupdf.TOOLS.mupdf_display_errors(False)
 
 def extract_pdf(pdf_path, output_path, wb_path):
-    if pdf_path.lower().endswith('.pdf'):
-        #print("Path: ", pdf_path)
+    if pdf_path.lower().endswith('.pdf'):        
         doc = pymupdf.open(pdf_path)
         extracted_text = []
         word_count = 0
@@ -27,10 +26,7 @@ def extract_pdf(pdf_path, output_path, wb_path):
             )
 
         metadata = doc.metadata or {}
-        title = metadata.get("title") or Path(pdf_path).stem
-        #print("Title: ", title)
-        #for i in metadata.keys():
-        #    print(i)
+        title = metadata.get("title") or Path(pdf_path).stem        
         
         wb = load_workbook(wb_path)
         ws = wb.active
@@ -63,8 +59,7 @@ def extract_pdf(pdf_path, output_path, wb_path):
             title + "\n" + "\n".join(extracted_text),
             encoding="utf-8"
         )
-
-        #document_length = len(doc)
+        
         doc.close()        
 
 

@@ -1,2 +1,6 @@
 openpyxl
 pymupdf
+numpy
+pandas
+langdetect
+scikit-learn

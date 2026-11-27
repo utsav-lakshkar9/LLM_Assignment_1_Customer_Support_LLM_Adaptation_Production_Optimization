@@ -1,8 +1,22 @@
 from pathlib import Path
 from openpyxl import Workbook, load_workbook
 import os
+import re
+import unicodedata
 
 def corpus_cleaning(text_path, output_path, wb_path):
+    with open(text_path, "r") as file:
+        text = file.read()   
+        # Remove control characters and zero-width characters (keep \n and \t if needed)
+        cleaned = "".join(
+            ch for ch in text 
+            if unicodedata.category(ch)[0] != "C" or ch in "\n\t"
+        )
+        # Collapse multiple spaces/tabs into one space and trim ends
+        cleaned = re.sub(r'[ \t]+', ' ', cleaned)
+        # Collapse 3+ newlines into 2 (preserves paragraphs)
+        cleaned = re.sub(r'\n{3,}', '\n\n', cleaned)
+        cleaned_v1=cleaned.strip()
     
     wb = load_workbook(wb_path)
     ws = wb.active    

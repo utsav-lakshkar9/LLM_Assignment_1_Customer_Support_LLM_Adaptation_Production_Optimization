@@ -1,0 +1,46 @@
+[PASS] Required corpus files exist
+[PASS] Cleaned JSON structure
+[PASS] Rejected JSON structure
+[PASS] Original = Cleaned + Rejected chunks
+[PASS] Cleaned chunk count matches Excel
+[PASS] Word count validation
+[PASS] Character count validation
+[PASS] Minimum chunk length validation
+[PASS] No chunks exceed 750 words
+[PASS] Cleaned corpus is not empty
+[PASS] No empty cleaned chunks
+[PASS] No exact duplicate chunks
+[PASS] No duplicate document rows in Excel
+[PASS] Document coverage matches raw corpus
+[PASS] JSON sources exist in Excel
+[PASS] Excel statistics reconciliation
+[PASS] Cleaned TXT file coverage
+[PASS] Cleaned TXT and JSON consistency
+[PASS] No empty cleaned TXT files
+Length Filtering: 5
+Exact Duplication: 0
+Near Duplication: 35
+Language Filtering: 33
+[PASS] Valid rejection categories
+Language rejected chunks requiring review: 33
+
+========== CORPUS SUMMARY ==========
+Total Documents: 9
+Original Chunks: 3658
+Cleaned Chunks: 3585
+Rejected Chunks: 73
+Retention Rate: 98.00%
+Rejection Rate: 2.00%
+Original Words: 1384873
+Cleaned Words: 1347199
+Word Reduction: 2.72%
+Original Characters: 9618702
+Cleaned Characters: 9197084
+Character Reduction: 4.38%
+
+========== FINAL VALIDATION RESULT ==========
+Passed Checks: 20
+Failed Checks: 0
+Warnings: 0
+All automated validation checks passed.
+Manual corpus quality review is still required.

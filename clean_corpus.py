@@ -8,6 +8,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from langdetect import detect, DetectorFactory
 from langdetect.lang_detect_exception import LangDetectException
+import json
+from collections import Counter # Collect rejected chunks
 DetectorFactory.seed = 42
 
 def normalize_text(text):    
@@ -96,15 +98,33 @@ def near_deduplication(chunks, threshold=0.90):
 
 def language_filter(chunks):
     english_chunks = []
+    rejected_chunks = []
     for chunk in chunks:
         try:
             if detect(chunk) == "en":
                 english_chunks.append(chunk)
+            else:
+                rejected_chunks.append(chunk)
         except LangDetectException:
-            continue
-    return english_chunks
+            rejected_chunks.append(chunk)
+    return english_chunks, rejected_chunks
 
-def corpus_cleaning(text_path, output_path, wb_path,seen):
+def create_chunk_records(chunks, source, reason=None):
+    records = []
+    for index, chunk in enumerate(chunks):
+        record = {
+            "source": source,
+            "chunk_id": index + 1,
+            "word_count": len(chunk.split()),
+            "character_count": len(chunk),
+            "text": chunk
+        }
+        if reason is not None:
+            record["rejection_reason"] = reason
+        records.append(record)
+    return records
+
+def corpus_cleaning(text_path, output_path, wb_path, seen, all_cleaned_chunks, all_rejected_chunks):
     with open(text_path, "r", encoding="utf-8") as file:
         text = file.read()
         normalized_text=normalize_text(text)
@@ -117,11 +137,21 @@ def corpus_cleaning(text_path, output_path, wb_path,seen):
                     print("Word Count:", len(chunk.split()))
                     print("Preview:", chunk[:300])
                     print("-" * 50)
-        length_filtered=length_filter(chunks)
-        exact_deduplicated_chunks=exact_deduplication(length_filtered,seen)
-        near_deduplicated_chunks=near_deduplication(exact_deduplicated_chunks)
-        cleaned=language_filter(near_deduplicated_chunks)
-    cleaned_text = "\n\n".join(cleaned)
+        length_filtered = length_filter(chunks)
+        exact_deduplicated_chunks = exact_deduplication(length_filtered, seen)
+        near_deduplicated_chunks = near_deduplication(exact_deduplicated_chunks)
+        cleaned, language_rejected = language_filter(near_deduplicated_chunks)
+        cleaned_text = "\n\n".join(cleaned)
+        
+        source = Path(text_path).name
+        length_rejected = list((Counter(chunks)-Counter(length_filtered)).elements())
+        exact_rejected = list((Counter(length_filtered)-Counter(exact_deduplicated_chunks)).elements())
+        near_rejected = list((Counter(exact_deduplicated_chunks)-Counter(near_deduplicated_chunks)).elements())        
+        all_cleaned_chunks.extend(create_chunk_records(cleaned, source)) # Collect cleaned chunks    
+        all_rejected_chunks.extend(create_chunk_records(length_rejected, source, "Length Filtering")) # Collect length-rejected chunks        
+        all_rejected_chunks.extend(create_chunk_records(exact_rejected, source, "Exact Duplication")) # Collect exact duplicates        
+        all_rejected_chunks.extend(create_chunk_records(near_rejected, source, "Near Duplication")) # Collect near duplicates        
+        all_rejected_chunks.extend(create_chunk_records(language_rejected, source, "Language Filtering")) # Collect language-rejected chunks
     wb = load_workbook(wb_path)
     ws = wb.active
 
@@ -135,6 +165,7 @@ def corpus_cleaning(text_path, output_path, wb_path,seen):
     len(exact_deduplicated_chunks),
     len(near_deduplicated_chunks),
     len(cleaned),
+    len(all_rejected_chunks),
     len(cleaned_text.split()),
     len(text),
     len(cleaned_text),
@@ -164,6 +195,7 @@ def main():
     "Exact Deduplicated Chunks",
     "Near Deduplicated Chunks",
     "English Chunks",
+    "Rejected Chunks",
     "Cleaned Word Count",
     "Original Character Count",
     "Cleaned Character Count",
@@ -172,10 +204,27 @@ def main():
     wb.save(wb_path)
     wb.close()
     seen = set()
-    for path in os.listdir(files_path):
-        if path.lower().endswith(".txt"):
-            corpus_cleaning(files_path + path,"./cleaned_corpus",wb_path,seen)
 
+    all_cleaned_chunks = []
+    all_rejected_chunks = []
+
+    for path in sorted(os.listdir(files_path)):
+        if path.lower().endswith(".txt"):
+            corpus_cleaning(files_path+path,"./cleaned_corpus",wb_path,seen,all_cleaned_chunks,all_rejected_chunks)
+
+    # Generate cleaned chunks JSON
+    with open("./cleaned_corpus/cleaned_chunks.json","w",encoding="utf-8") as file:
+        json.dump(all_cleaned_chunks,file,indent=4,ensure_ascii=False)
+
+    # Generate rejected chunks JSON
+    with open("./cleaned_corpus/rejected_chunks.json","w",encoding="utf-8") as file:
+        json.dump(all_rejected_chunks,file,indent=4,ensure_ascii=False)
+
+    print("\nFinal Corpus Statistics")
+    print("Total Cleaned Chunks:", len(all_cleaned_chunks))
+    print("Total Rejected Chunks:", len(all_rejected_chunks))
+    print("Total Original Chunks:",len(all_cleaned_chunks) + len(all_rejected_chunks))
+    print("\nJSON files generated successfully.")
 
 if __name__ == "__main__":
     main()

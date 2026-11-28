@@ -31,7 +31,9 @@ Conventions
 Refer to Cisco Technical Tips Conventions for more information on document conventions.
 Background Information
 The link issues are quite common when the network is brought up for the first time, or with interconnections
-which involve different Cisco/vendor devices.--- Page 2 ---
+which involve different Cisco/vendor devices.
+
+--- Page 2 ---
 Troubleshoot Methodology
 There are many reasons why an interface does not come up on a Cisco router. Troubleshootingcan be
 tedious and painful when the failure happens in the field with too many variables - the problem could be due
@@ -68,7 +70,9 @@ devices.
 Troubleshoot Examples
 These examples are pulled for an ethernet link on  ASR1000 router. However, the same concept can be used
 for other Cisco routers and Layer1 technologies.
-Interface Link Parameters must Match at Both Ends of the Link<#root>
+Interface Link Parameters must Match at Both Ends of the Link
+
+<#root>
 GigabitEthernet0/0/0 is up, line protocol is up
 Hardware is SPA-10X1GE-V2, address is 0023.33ee.7c00 (bia 0023.33ee.7c00)
 MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
@@ -230,7 +234,9 @@ Sending 5, 100-byte ICMP Echos to 10.1.1.2, timeout is 2 seconds:
 !!!!!
 
 --- Page 7 ---
-Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 msRouter#
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+
+Router#
 ping vrf BLUE 10.1.1.1
 
 Type escape sequence to abort.

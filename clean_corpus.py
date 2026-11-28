@@ -19,10 +19,12 @@ def normalize_text(text):
 
 def remove_noise(text):
     patterns = [
-        r"(?im)^\s*Skip to content\s*$",
-        r"(?im)^\s*Search\s*$",
-        r"(?im)^\s*Go\s*$",
-        r"(?im)^\s*Was this information helpful\?\s*$"
+    r"(?im)^[ \t]*Skip to content[ \t]*$",
+    r"(?im)^[ \t]*Search[ \t]*$",
+    r"(?im)^[ \t]*Go[ \t]*$",
+    r"(?im)^[ \t]*Was this information helpful\?[ \t]*$",
+    r"(?im)^[ \t]*Ubuntu Server documentation[ \t]*$",
+    r"(?im)^[ \t]*Ubuntu documentation[ \t]*$"
     ]
     for pattern in patterns:
         text = re.sub(pattern, "", text)
@@ -44,13 +46,15 @@ def chunk_text(text, chunk_size=500):
         current_size += size
     if current_chunk:
         chunks.append("\n\n".join(current_chunk))
+    print("Total Chunks:", len(chunks))
+    print("Maximum Chunk Size:",max((len(chunk.split()) for chunk in chunks),default=0))
+    print("Oversized Chunks:",sum(len(chunk.split()) > 500 for chunk in chunks))
     return chunks
 
 def length_filter(chunks, min_words=50):
     return [chunk for chunk in chunks if len(chunk.split()) >= min_words]
 
-def exact_deduplication(chunks):
-    seen = set()
+def exact_deduplication(chunks, seen):
     unique_chunks = []
     for chunk in chunks:
         normalized = " ".join(chunk.split())
@@ -87,74 +91,77 @@ def language_filter(chunks):
             continue
     return english_chunks
 
-def corpus_cleaning(text_path, output_path, wb_path):
+def corpus_cleaning(text_path, output_path, wb_path,seen):
     with open(text_path, "r", encoding="utf-8") as file:
         text = file.read()
         normalized_text=normalize_text(text)
         pure_text=remove_noise(normalized_text)
         chunks=chunk_text(pure_text)
+        for index, chunk in enumerate(chunks):
+                if len(chunk.split()) > 500:
+                    print("Document:", Path(text_path).name)
+                    print("Chunk Number:", index + 1)
+                    print("Word Count:", len(chunk.split()))
+                    print("Preview:", chunk[:300])
+                    print("-" * 50)
         length_filtered=length_filter(chunks)
-        exact_deduplicated_chunks=exact_deduplication(length_filtered)
+        exact_deduplicated_chunks=exact_deduplication(length_filtered,seen)
         near_deduplicated_chunks=near_deduplication(exact_deduplicated_chunks)
         cleaned=language_filter(near_deduplicated_chunks)
-    cleaned_text="".join(i for i in cleaned)
+    cleaned_text = "\n\n".join(cleaned)
     wb = load_workbook(wb_path)
     ws = wb.active
 
     ws.append([
-        Path(text_path).name,
-        len(text.split()),
-        len(cleaned),
-        len(text),
-        len(cleaned_text),
-        len(text) - len(cleaned_text)
+    Path(text_path).name,
+    len(text.split()),
+    len(normalized_text.split()),
+    len(pure_text.split()),
+    len(chunks),
+    len(length_filtered),
+    len(exact_deduplicated_chunks),
+    len(near_deduplicated_chunks),
+    len(cleaned),
+    len(cleaned_text.split()),
+    len(text),
+    len(cleaned_text),
+    len(text) - len(cleaned_text)
     ])
 
     wb.save(wb_path)
     wb.close()
-
     Path(output_path).mkdir(parents=True, exist_ok=True)
-
-    Path(output_path, Path(text_path).name).write_text(
-        cleaned_text,
-        encoding="utf-8"
-    )
-
+    Path(output_path, Path(text_path).name).write_text(cleaned_text,encoding="utf-8")
     print("Cleaned:", Path(text_path).name)
-
 
 def main():
     files_path = "./domain_corpus/"
-
-    Path("./cleaned_corpus").mkdir(
-        parents=True, exist_ok=True
-    )
-
+    Path("./cleaned_corpus").mkdir(parents=True, exist_ok=True)
     wb = Workbook()
     wb_path = "./cleaned_corpus/corpus_statistics.xlsx"
-
     ws = wb.active
     ws.title = "Corpus Statistics"
-
     ws.append([
-        "Document Name",
-        "Original Word Count",
-        "Cleaned Word Count",
-        "Original Character Count",
-        "Cleaned Character Count",
-        "Character Reduction"
+    "Document Name",
+    "Original Word Count",
+    "Normalized Word Count",
+    "Noise Removed Word Count",
+    "Original Chunks",
+    "Length Filtered Chunks",
+    "Exact Deduplicated Chunks",
+    "Near Deduplicated Chunks",
+    "English Chunks",
+    "Cleaned Word Count",
+    "Original Character Count",
+    "Cleaned Character Count",
+    "Character Reduction"
     ])
-
     wb.save(wb_path)
     wb.close()
-
+    seen = set()
     for path in os.listdir(files_path):
         if path.lower().endswith(".txt"):
-            corpus_cleaning(
-                files_path + path,
-                "./cleaned_corpus",
-                wb_path
-            )
+            corpus_cleaning(files_path + path,"./cleaned_corpus",wb_path,seen)
 
 
 if __name__ == "__main__":

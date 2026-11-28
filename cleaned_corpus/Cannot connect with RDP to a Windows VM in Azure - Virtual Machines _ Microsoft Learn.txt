@@ -55,7 +55,9 @@ Remote Connections are disabled or Windows Firewall rules are blocking RDP, for 
 Select your VM in the Azure portal. Scroll down the settings pane to the Help section near
 bottom of the list. Click the Reset password button. Set the Mode to Reset configuration
 only and then click the Update button:
-Troubleshoot using the Azure portal--- Page 4 ---
+Troubleshoot using the Azure portal
+
+--- Page 4 ---
 2. Verify Network Security Group rules. Use IP flow verify to confirm if a rule in a Network
 Security Group is blocking traffic to or from a virtual machine. You can also review effective
 security group rules to ensure inbound "Allow" NSG rule exists and is prioritized for RDP
@@ -101,7 +103,9 @@ associated with the VM are updated.
 9. Verify routing. Use Network Watcher's Next hop capability to confirm that a route isn't
 preventing traffic from being routed to or from a virtual machine. You can also review
 effective routes to see all effective routes for a network interface. For more information, see
-Using effective routes to troubleshoot VM traffic flow.--- Page 9 ---
+Using effective routes to troubleshoot VM traffic flow.
+
+--- Page 9 ---
 10. Ensure that any on-premises firewall, or firewall on your computer, allows outbound TCP
 3389 traffic to Azure.
 If you are still encountering RDP issues, you can open a support request
@@ -144,7 +148,9 @@ Set-AzVMAccessExtension -ResourceGroupName "myResourceGroup" `
     -VMName "myVM" -Location Westus -Name "myVMAccessExtension"
 $rules = Get-AzNetworkSecurityGroup -ResourceGroupName "myResourceGroup" `
     -Name "myNetworkSecurityGroup"
-$rules.SecurityRules--- Page 11 ---
+$rules.SecurityRules
+
+--- Page 11 ---
 PowerShell
 If you do not have a rule that allows RDP traffic, create a Network Security Group rule. Allow
 TCP port 3389.
@@ -216,7 +222,9 @@ credentials: "no Azure roles assigned", "unauthorized client", or "two-factor au
 method required". Refer to the following articles to fix these issues:
 Troubleshoot specific RDP errors
 Troubleshoot sign-in issues when users RDP
-with Microsoft Entra credentials--- Page 14 ---
+with Microsoft Entra credentials
+
+--- Page 14 ---
 Your account is configured to prevent you from using this device. For more info, contact
 your system administrator.
 Windows Security error: Your credentials did not work. Unauthorized client.

@@ -42,7 +42,9 @@ Internet protocols can be used to communicate across any set of interconnected n
 equally well suited for local-area network (LAN) and wide-area network (WAN) communications. The
 Internet suite includes not only lower-layer specifications (such as TCP and IP), but also specifications
 for such common applications as e-mail, terminal emulation, and file transfer. Figure 7-1 shows some of
-the most important Internet protocols and their relationships to the OSI reference model.--- Page 2 ---
+the most important Internet protocols and their relationships to the OSI reference model.
+
+--- Page 2 ---
 7-2
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -90,7 +92,9 @@ Routing protocols
 ARP, RARP
 Not specified
 1
-ICMP--- Page 3 ---
+ICMP
+
+--- Page 3 ---
 7-3
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -151,7 +155,9 @@ Options (+ padding)
 Data (variable)
 Type-of-service
 Total length
-IHL--- Page 4 ---
+IHL
+
+--- Page 4 ---
 7-4
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -209,7 +215,9 @@ Class C
 Network
 1
 0
-Host--- Page 5 ---
+Host
+
+--- Page 5 ---
 7-5
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -261,7 +269,9 @@ Class B
 Network
 0
 Subnet
-Host--- Page 6 ---
+Host
+
+--- Page 6 ---
 7-6
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -312,7 +322,9 @@ hop
 54.34.23.12
 54.34.23.12
 54.32.12.10
-54.32.12.10--- Page 7 ---
+54.32.12.10
+
+--- Page 7 ---
 7-7
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -364,7 +376,9 @@ Urgent pointer
 Options (+ padding)
 Data (variable)
 Source port
-Destination port--- Page 8 ---
+Destination port
+
+--- Page 8 ---
 7-8
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -420,7 +434,9 @@ NFS, XDR, RPC (UDP port 111), X Windows (UDP ports
 X Windows is a popular protocol that permits intelligent terminals to communicate
 with remote computers as if they were directly attached. Network file system (NFS),
 external data representation (XDR), and remote-procedure call (RPC) combine to
-allow transparent access to remote network resources.--- Page 9 ---
+allow transparent access to remote network resources.
+
+--- Page 9 ---
 7-9
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -463,7 +479,9 @@ whether the source can reach the destination (and, by inference, vice versa), an
 reference because it can depend greatly on the software implementation and hardware of the system on
 which ping is run. If ping fails or returns an unusual RTT, traceroute can be used to help narrow down
 the problem. It is also possible to vary the size of the ICMP echo payload to test problems related to
-maximum transmission unit (MTU).--- Page 10 ---
+maximum transmission unit (MTU).
+
+--- Page 10 ---
 7-10
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -491,7 +509,9 @@ CiscoRtr1
 CiscoRtr5
 CiscoRtr6
 10.3.6.1/24
-CiscoRtr4--- Page 11 ---
+CiscoRtr4
+
+--- Page 11 ---
 7-11
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -557,7 +577,9 @@ much traffic; check input queues.
 An ICMP time exceeded message was
 received.
 A routing loop may have
-occurred.--- Page 12 ---
+occurred.
+
+--- Page 12 ---
 7-12
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -620,7 +642,9 @@ Tracing the route to 10.3.1.6
     CiscoRtr3 (10.1.1.3) 0 msec
     CiscoRtr4 (10.1.1.4) 4 msec
   2 CiscoRtr5 (10.2.1.6) 4 msec 4 msec 0 msec
-  3 CiscoRtr6 (10.3.1.6) 4 msec 4 msec 4 msec--- Page 13 ---
+  3 CiscoRtr6 (10.3.1.6) 4 msec 4 msec 4 msec
+
+--- Page 13 ---
 7-13
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -673,7 +697,9 @@ CPU utilization for five seconds: 2%/0%; one minute: 0%; five minutes: 0%
    1        2075    308386      6   0.00%  0.00%  0.00%   0 Load Meter
    2         273        55   4963   1.55%  0.18%  0.06%   0 Exec
 [snip]
-CiscoRtr#--- Page 14 ---
+CiscoRtr#
+
+--- Page 14 ---
 7-14
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -741,7 +767,9 @@ sending
 *Mar 16 18:00:10.530:     UDP src=67, dst=67
 *Mar 16 18:00:10.530: IP: s=10.1.1.1 (local), d=10.1.1.10 (Ethernet0), len 328,
 sending
-*Mar 16 18:00:10.530:     UDP src=67, dst=68--- Page 15 ---
+*Mar 16 18:00:10.530:     UDP src=67, dst=68
+
+--- Page 15 ---
 7-15
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -794,7 +822,9 @@ problems moving packets on the local LAN segment or to the next-hop router. If t
 determined to be past the local LAN segment, then you will be referred to the section “Troubleshooting
 IP Connectivity and Routing Problems,” later in this chapter. If the source device is connected via a
 modem, then you should consult Chapter 16, “Troubleshooting Dialup Connections.”
-Possible problems include these:--- Page 16 ---
+Possible problems include these:
+
+--- Page 16 ---
 7-16
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -842,7 +872,9 @@ device on the local LAN segment. If you cannot ping the next-hop address, and if
 is an HSRP virtual address, try pinging one of the next-hop router’s actual IP addresses. If the actual
 address works but the virtual address does not, you may be experiencing an HSRP issue. Failure to
 communicate with some or all devices on the LAN segment could indicate a physical connectivity
-problem, a switch or bridge misconfiguration, or a duplicate IP address.--- Page 17 ---
+problem, a switch or bridge misconfiguration, or a duplicate IP address.
+
+--- Page 17 ---
 7-17
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -888,7 +920,9 @@ the connection is good, reseat the cable and ensure that the connection is secur
 with a known working cable. If this cable connects to a wall jack, use a cable tester to ensure that the
 jack is properly wired. Also check any transceiver in use to ensure that it is the correct type, is properly
 connected, and is properly configured. If replacing the cable does not resolve the problem, try replacing
-the transceiver if one is being used.--- Page 18 ---
+the transceiver if one is being used.
+
+--- Page 18 ---
 7-18
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -936,7 +970,9 @@ the way. You would then test basic IP connectivity and possibly protocol connect
 forward. Although in some cases this method is the only one available, the process can generally be
 shortened by first performing a traceroute from the source to the destination to determine the first
 problematic hop. If the traceroute method does not provide an answer, you will have to fall back to the
-longer method.--- Page 19 ---
+longer method.
+
+--- Page 19 ---
 7-19
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -988,7 +1024,9 @@ can be symptomatic of a routing loop or physical problem somewhere along the pat
 test whether a path is failing is to go to all the next hops and test connectivity from there.
 Pings with less than 100 percent success rate can also indicate problematic links or links with high
 utilization. Look at the interface statistics using show interface for outgoing interfaces to see if any have
-problems. When reviewing statistics, keep in mind that the router may have been collecting information--- Page 20 ---
+problems. When reviewing statistics, keep in mind that the router may have been collecting information
+
+--- Page 20 ---
 7-20
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -1036,7 +1074,9 @@ To troubleshoot an upper-layer protocol connectivity problem, you must understan
 can generally find this information in the latest RFC for the protocol or on the developer’s web page.
 Questions that you should answer to make certain that you understand the protocol include these:
 •
-What IP protocols does the protocol use (TCP, UDP, ICMP, IGMP, or other)?--- Page 21 ---
+What IP protocols does the protocol use (TCP, UDP, ICMP, IGMP, or other)?
+
+--- Page 21 ---
 7-21
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -1092,7 +1132,9 @@ appropriate user.
 Multiuser traditional (or active)—The FTP client instructs the FTP server to open a connection
 on some random port in the range 1024 through 65535. This method creates a rather large security
 hole because it requires system administrators to permit inbound TCP connections to all ports
-greater than 1023. Although firewalls that monitor FTP traffic and dynamically allow inbound--- Page 22 ---
+greater than 1023. Although firewalls that monitor FTP traffic and dynamically allow inbound
+
+--- Page 22 ---
 7-22
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -1144,7 +1186,9 @@ When verifying the configuration of a mail client, both the mail relay (SMTP) se
 IMAP) servers should be verified. The SMTP protocol does not offer much in the way of security and
 does not require any sort of authentication, so to prevent unauthorized users from bouncing mail
 messages off their servers, administrators don’t often allow hosts that are not part of their network to use
-their SMTP server to send (or relay) mail.--- Page 23 ---
+their SMTP server to send (or relay) mail.
+
+--- Page 23 ---
 7-23
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6
@@ -1200,7 +1244,9 @@ On a Cisco router, type show run and look for the name-server.
 –
 On Windows 95 or 98, use winipcfg.exe.
 –
-On Windows 2000 or NT, use ipconfig.exe.--- Page 24 ---
+On Windows 2000 or NT, use ipconfig.exe.
+
+--- Page 24 ---
 7-24
 Internetworking Troubleshooting Handbook, Second Edition
 1-58705-005-6

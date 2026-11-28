@@ -20,7 +20,7 @@ configured to use Ubuntu’s debuginfod service. For previous Ubuntu releases, y
 enable the service by setting the DEBUGINFOD_URLS environment variable in your shell. If you use
 Bash, you can do that by adding the following snippet to your ~/.bashrc :
 Ubuntu Server
-Ubuntu documentation
+
 export DEBUGINFOD_URLS="https://debuginfod.ubuntu.com"
 Ubuntu Server
 documentation
@@ -63,7 +63,9 @@ About debuginfod
 Debug symbol packages
 Kernel crash dump
 eBPF
-R f--- Page 3 ---
+R f
+
+--- Page 3 ---
 Opting out of the service
 If, for some reason, you prefer not to use the service, you can opt-out of it by un-setting the
 DEBUGINFOD_URLS environment variable. This can be done by putting the following snippet inside

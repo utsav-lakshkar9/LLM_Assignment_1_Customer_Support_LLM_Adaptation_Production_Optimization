@@ -55,7 +55,9 @@ Plan eligibility and credits ...................................................
 Enabling AWS DevOps Agent .................................................................................................................. 62
 Resources created ....................................................................................................................................... 63
 Removing AWS DevOps Agent ................................................................................................................ 65
-API Version 2026-11-20 iii--- Page 4 ---
+API Version 2026-11-20 iii
+
+--- Page 4 ---
 AWS Support
 User Guide
 Security ......................................................................................................................................................... 66
@@ -94,7 +96,9 @@ AWS Trusted Advisor ............................................................
 Get started with Trusted Advisor Recommendations ....................................................................... 107
 Sign in to the Trusted Advisor console .......................................................................................... 108
 View check categories ....................................................................................................................... 109
-API Version 2026-11-20 iv--- Page 5 ---
+API Version 2026-11-20 iv
+
+--- Page 5 ---
 AWS Support
 User Guide
 View speciﬁc checks ........................................................................................................................... 111
@@ -174,7 +178,9 @@ Removed 5 checks and added 1 check .............................................
 Removed fault tolerance checks ..................................................................................................... 536
 New fault tolerance check ................................................................................................................ 536
 Updated fault tolerance and security checks ............................................................................... 536
-API Version 2026-11-20 vi--- Page 7 ---
+API Version 2026-11-20 vi
+
+--- Page 7 ---
 AWS Support
 User Guide
 New fault tolerance check ................................................................................................................ 536
@@ -213,7 +219,9 @@ Added checks for AWS Lambda ....................................................
 Trusted Advisor check removal ........................................................................................................ 548
 Updated checks for Amazon Elastic Block Store ......................................................................... 549
 Trusted Advisor check removal ........................................................................................................ 550
-API Version 2026-11-20 vii--- Page 8 ---
+API Version 2026-11-20 vii
+
+--- Page 8 ---
 AWS Support
 User Guide
 Trusted Advisor check removal ........................................................................................................ 551
@@ -293,7 +301,9 @@ Creating event patterns ........................................................
 Support Case Update event ............................................................................................................. 917
 Logging AWS Support API calls with AWS CloudTrail ...................................................................... 921
 AWS Support information in CloudTrail ........................................................................................ 921
-API Version 2026-11-20 ix--- Page 10 ---
+API Version 2026-11-20 ix
+
+--- Page 10 ---
 AWS Support
 User Guide
 AWS Trusted Advisor information in CloudTrail logging ............................................................ 922
@@ -319,7 +329,9 @@ Troubleshooting resources ......................................................
 Service-speciﬁc troubleshooting ........................................................................................................... 967
 Document history ........................................................................................................................ 972
 Earlier updates ....................................................................................................................................... 1021
-API Version 2026-11-20 x--- Page 11 ---
+API Version 2026-11-20 x
+
+--- Page 11 ---
 AWS Support
 User Guide
 Getting started with AWS Support
@@ -352,7 +364,9 @@ details.
 For more information, see Developer, Business, and Enterprise On-Ramp end of support.
 Developer Support, Business Support, and Enterprise On-Ramp will remain available in the
 AWS GovCloud (US) Region.
-API Version 2026-11-20 1--- Page 12 ---
+API Version 2026-11-20 1
+
+--- Page 12 ---
 AWS Support
 User Guide
 Notes
@@ -384,7 +398,9 @@ Regions:
 • US East (N. Virginia) Region
 • US East (Ohio) Region
 AI-enhanced troubleshooting in Support Center Console
-API Version 2026-11-20 2--- Page 13 ---
+API Version 2026-11-20 2
+
+--- Page 13 ---
 AWS Support
 User Guide
 • Europe (Ireland) Region
@@ -418,7 +434,9 @@ degradation, elevated error rates, or post-deployment regressions, you can invok
 Agent to autonomously query observability services in your account, identify the root cause,
 and generate a mitigation plan, streaming progress directly in your support interaction. If your
 AI-enhanced troubleshooting in Support Center Console
-API Version 2026-11-20 3--- Page 14 ---
+API Version 2026-11-20 3
+
+--- Page 14 ---
 AWS Support
 User Guide
 account doesn't already have DevOps Agent conﬁgured, then you're prompted to create the
@@ -449,7 +467,9 @@ be a slight delay in posting incidents. If you're uncertain if there is an activ
 a support case.
 Topics
 AI-enhanced troubleshooting in Support Center Console
-API Version 2026-11-20 4--- Page 15 ---
+API Version 2026-11-20 4
+
+--- Page 15 ---
 AWS Support
 User Guide
 • Set up permissions to use AI-enhanced troubleshooting
@@ -542,7 +562,9 @@ User Guide
       "Resource": "*"
     }
   ]
-}For AWS DevOps Agent permissions required by your IAM identity, attach the following AWS
+}
+
+For AWS DevOps Agent permissions required by your IAM identity, attach the following AWS
 managed policies:
 • AIDevOpsAgentFullAccess. Provides full access to DevOps Agent management actions.
 • AIDevOpsAgentAccessPolicy. Required to create the agent space.
@@ -599,7 +621,9 @@ Choose Create policy.
 7.
 Attach the policy to your IAM users, groups, or roles that need access to the Support Center.
 Set up permissions to use AI-enhanced troubleshooting
-API Version 2026-11-20 8--- Page 19 ---
+API Version 2026-11-20 8
+
+--- Page 19 ---
 AWS Support
 User Guide
 If you have existing AWSSupportAccess managed policy attachments, then attach the
@@ -670,7 +694,9 @@ Support interactions diﬀer from support cases in that support cases include en
 Cloud Support Engineer. You can choose to automatically generate a support case based on a prior
 support interaction. The support case maintains all context from the initial support interaction and
 Create a support interaction
-API Version 2026-11-20 10--- Page 21 ---
+API Version 2026-11-20 10
+
+--- Page 21 ---
 AWS Support
 User Guide
 includes additional AI-generated insights to assist the Cloud Support Engineer with resolving your
@@ -705,7 +731,9 @@ the text ﬁeld to see a list of recent AWS assistant conversations. The ﬁve m
 conversations from the AWS GovCloud (US-East) AWS Region are shown. Or, choose from a
 recent AWS assistant interaction shown in the Describe your issue or continue with. When
 Create a support interaction
-API Version 2026-11-20 11--- Page 22 ---
+API Version 2026-11-20 11
+
+--- Page 22 ---
 AWS Support
 User Guide
 you select a conversation, a summary of that conversation is generated and added to the
@@ -746,7 +774,9 @@ support interaction, including details of any resolution steps provided, are add
 support case. For details on how to create a support case, see Create a support case from a
 support interaction.
 Create a support interaction
-API Version 2026-11-20 12--- Page 23 ---
+API Version 2026-11-20 12
+
+--- Page 23 ---
 AWS Support
 User Guide
 At any time throughout the support interaction, you can use the Thumbs up and Thumbs down
@@ -781,7 +811,9 @@ permissions. For more information, see Required permissions for large attachment
 For Case type, choose one of the following options:
 • Account and billing
 Create a support case from a support interaction
-API Version 2026-11-20 13--- Page 24 ---
+API Version 2026-11-20 13
+
+--- Page 24 ---
 AWS Support
 User Guide
 • Technical
@@ -816,7 +848,9 @@ However, the Operations contact speciﬁed in the Alternate Contacts section of 
 My Account page receives copies of the case correspondence, but only for the speciﬁc
 case types of account and billing.
 Create a support case from a support interaction
-API Version 2026-11-20 14--- Page 25 ---
+API Version 2026-11-20 14
+
+--- Page 25 ---
 AWS Support
 User Guide
 7.
@@ -868,7 +902,9 @@ levels.
 Enterprise Support case best practices
 Submit your support case at the appropriate severity level.
 Create a support case from a support interaction
-API Version 2026-11-20 16--- Page 27 ---
+API Version 2026-11-20 16
+
+--- Page 27 ---
 AWS Support
 User Guide
 • The appropriate severity level helps make sure that your case is visible across AWS and allows the
@@ -899,7 +935,9 @@ means faster diagnosis.
 • Provide a conference bridge. When opening a Business-critical system down issue, provide a
 conference bridge for the support teams to join to help troubleshoot the problem. As Business-
 Create a support case from a support interaction
-API Version 2026-11-20 17--- Page 28 ---
+API Version 2026-11-20 17
+
+--- Page 28 ---
 AWS Support
 User Guide
 critical system down issues are production down, it's best to get everyone on the phone and
@@ -935,7 +973,9 @@ see Set up permissions to use AI-enhanced troubleshooting. To turn oﬀ this fea
 AI-enhanced troubleshooting operations. For more information, see Denying AI-enhanced
 troubleshooting operations.
 Troubleshoot while you wait for an agent
-API Version 2026-11-20 18--- Page 29 ---
+API Version 2026-11-20 18
+
+--- Page 29 ---
 AWS Support
 User Guide
 To troubleshoot with AI while you wait for a support agent
@@ -970,7 +1010,9 @@ any. Choose the ID to view the case.
 Support interactions and the support cases that you create from them appear together in the
 History table.
 View support interactions
-API Version 2026-11-20 19--- Page 30 ---
+API Version 2026-11-20 19
+
+--- Page 30 ---
 AWS Support
 User Guide
 You can add additional details to the interaction to generate a new response. Or, you can choose
@@ -1053,7 +1095,9 @@ User Guide
       "Resource": "*"
     }
   ]
-}Note
+}
+
+Note
 If you have the AWSSupportAccess managed policy attached to your IAM identity, no
 additional permissions are required. The managed policy includes all actions needed for
 large attachments.
@@ -1080,7 +1124,9 @@ choose Submit.
 After you submit the case, uploaded attachments appear as clickable links in the case
 correspondence on the Case details page.
 Managing attachments
-API Version 2026-11-20 22--- Page 33 ---
+API Version 2026-11-20 22
+
+--- Page 33 ---
 AWS Support
 User Guide
 AWS Support API
@@ -1152,7 +1198,9 @@ To cancel an upload
 While a ﬁle is uploading, the Status column shows a progress bar and the Action column
 shows Cancel.
 Managing attachments
-API Version 2026-11-20 24--- Page 35 ---
+API Version 2026-11-20 24
+
+--- Page 35 ---
 AWS Support
 User Guide
 2.
@@ -1218,7 +1266,9 @@ If you chose the Chat option but you can't connect to the chat window, ﬁrst pe
 checks:
 • Ensure that you've conﬁgured your browser to allow pop-up windows in Support Center.
 Troubleshooting
-API Version 2026-11-20 26--- Page 37 ---
+API Version 2026-11-20 26
+
+--- Page 37 ---
 AWS Support
 User Guide
 Note
@@ -1280,7 +1330,9 @@ appropriate IAM permissions to join virtual meetings.
 • Audit logging: All meeting activities are logged in AWS CloudTrail for compliance and auditing
 purposes.
 Join a virtual meeting
-API Version 2026-11-20 28--- Page 39 ---
+API Version 2026-11-20 28
+
+--- Page 39 ---
 AWS Support
 User Guide
 Important
@@ -1343,7 +1395,9 @@ issues. AWS Support can't assist with non-technical issues for Resold Support, s
 billing and account management. For more information, see the following topics:
 • How AWS Partners can determine AWS Support plans in an organization
 Case management
-API Version 2026-11-20 30--- Page 41 ---
+API Version 2026-11-20 30
+
+--- Page 41 ---
 AWS Support
 User Guide
 • AWS Partner-Led Support
@@ -1436,7 +1490,9 @@ Support:
 Your business is at risk. Critical functions of
 your application aren't available.
 Choosing an initial severity level
-API Version 2026-11-20 32--- Page 43 ---
+API Version 2026-11-20 32
+
+--- Page 43 ---
 AWS Support
 User Guide
 Severity
@@ -1507,7 +1563,9 @@ If you have a AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Ope
 you can reassign your support case severity level to reﬂect changes to urgency and business
 impact. For example, you can change your support case from System impaired to Production
 Changing a support case severity level
-API Version 2026-11-20 34--- Page 45 ---
+API Version 2026-11-20 34
+
+--- Page 45 ---
 AWS Support
 User Guide
 system impaired. When you change the case severity, AWS Support receives notiﬁcation and
@@ -1560,7 +1618,9 @@ Note
 critical system down, you must wait 60 minutes before you can change the severity
 again.
 Changing a support case severity level
-API Version 2026-11-20 36--- Page 47 ---
+API Version 2026-11-20 36
+
+--- Page 47 ---
 AWS Support
 User Guide
 • If your support case is currently set to Business-critical system down, you're prompted
@@ -1593,7 +1653,9 @@ and then choose Support Center.
 On the Support interactions page, enter details about this service limit increase. When
 prompted, choose Create a case. Many of the Support case ﬁelds will be pre-populated with
 Request a service quota increase
-API Version 2026-11-20 37--- Page 48 ---
+API Version 2026-11-20 37
+
+--- Page 48 ---
 AWS Support
 User Guide
 the text that you entered during your interaction. You can edit these ﬁelds as needed. For
@@ -1633,7 +1695,9 @@ following information:
 details page where you can see your case details, the support interaction, and the case
 correspondences.
 Request a service quota increase
-API Version 2026-11-20 38--- Page 49 ---
+API Version 2026-11-20 38
+
+--- Page 49 ---
 AWS Support
 User Guide
 Select Case details to view the information about your case, such as attachments, or severity
@@ -1701,7 +1765,9 @@ On the Additional information page, for Subject, enter a title about your issue.
 For Description, follow the prompts to describe your case, such as the following:
 • Error messages that you received
 Creating a support case
-API Version 2026-11-20 40--- Page 51 ---
+API Version 2026-11-20 40
+
+--- Page 51 ---
 AWS Support
 User Guide
 • Troubleshooting steps that you followed
@@ -1736,7 +1802,9 @@ people to notify when the status of the case changes. If you're signed in as an 
 your email address. If you're signed in with your root account email address and password, you
 don't need to include your email address
 Creating a support case
-API Version 2026-11-20 41--- Page 52 ---
+API Version 2026-11-20 41
+
+--- Page 52 ---
 AWS Support
 User Guide
 Note
@@ -1766,7 +1834,9 @@ support case severity level to reﬂect changes to urgency and business impact. 
 example, you can change your support case from System impaired to Production
 system impaired. When you change the case severity, AWS Support receives notiﬁcation
 Describing your problem
-API Version 2026-11-20 42--- Page 53 ---
+API Version 2026-11-20 42
+
+--- Page 53 ---
 AWS Support
 User Guide
 and routes the case according to the new severity level. For more information, see
@@ -1823,7 +1893,9 @@ minutes
 Your business is at risk. Critical functions of
 your application aren't available (Enterprise
 Choosing an initial severity level
-API Version 2026-11-20 43--- Page 54 ---
+API Version 2026-11-20 43
+
+--- Page 54 ---
 AWS Support
 User Guide
 Severity
@@ -1860,7 +1932,9 @@ Chinese may be available as follows:
 • If you need customer service for non-technical support cases, support in Chinese is
 available 09:00 AM to 06:00 PM (GMT+8), excluding holidays and weekends.
 Understanding AWS Support response times
-API Version 2026-11-20 44--- Page 55 ---
+API Version 2026-11-20 44
+
+--- Page 55 ---
 AWS Support
 User Guide
 • If you have a Developer Support plan, technical support in Chinese is available during
@@ -1891,7 +1965,9 @@ Japanese (JP) account or billing, Service Quota Increase Request (SQIR), and Tur
 account or billing cases created in these languages have a default severity and can't be
 changed.
 Changing a support case severity level
-API Version 2026-11-20 45--- Page 56 ---
+API Version 2026-11-20 45
+
+--- Page 56 ---
 AWS Support
 User Guide
 To change the severity of a support case, complete the following steps:
@@ -1955,7 +2031,9 @@ User Guide
 Example: Create a support case for account and billing
 The following example is a support case for a billing and account issue.
 Example: Create a support case for account and billing
-API Version 2026-11-20 48--- Page 59 ---
+API Version 2026-11-20 48
+
+--- Page 59 ---
 AWS Support
 User Guide
 1. Create case – Choose the type of case to create. In this example, the case type is Account and
@@ -2008,7 +2086,9 @@ support plan.
 • Choose Chat or Phone. If you choose Phone, you're prompted for a callback number.
 3. Choose Submit when your information is complete and you're ready to create the case.
 Example: Create a support case for account and billing
-API Version 2026-11-20 51--- Page 62 ---
+API Version 2026-11-20 51
+
+--- Page 62 ---
 AWS Support
 User Guide
 Note
@@ -2040,7 +2120,9 @@ business hours generally deﬁned as 8:00 AM to 6:00 PM in your country as set i
 Account, excluding holidays and weekends. These times may vary in countries with
 multiple time zones.
 Example: Create a support case for account and billing
-API Version 2026-11-20 52--- Page 63 ---
+API Version 2026-11-20 52
+
+--- Page 63 ---
 AWS Support
 User Guide
 • If you have a AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed
@@ -2071,7 +2153,9 @@ Topics
 • Creating a related case
 • Case history
 Legacy experience: Update, resolve, and reopen your cases
-API Version 2026-11-20 53--- Page 64 ---
+API Version 2026-11-20 53
+
+--- Page 64 ---
 AWS Support
 User Guide
 Updating an existing support case
@@ -2136,7 +2220,9 @@ Note
 If AWS Support resolved your case for you, you can use the feedback link to provide more
 information about your experience with AWS Support.
 Legacy experience: Update, resolve, and reopen your cases
-API Version 2026-11-20 55--- Page 66 ---
+API Version 2026-11-20 55
+
+--- Page 66 ---
 AWS Support
 User Guide
 Example: Feedback links
@@ -2208,7 +2294,9 @@ you want to reopen.
 3.
 Choose Reopen case.
 Legacy experience: Update, resolve, and reopen your cases
-API Version 2026-11-20 57--- Page 68 ---
+API Version 2026-11-20 57
+
+--- Page 68 ---
 AWS Support
 User Guide
 4.
@@ -2278,7 +2366,9 @@ Example availability
 Can't ﬁnd what you need? Request a code example by using the Provide feedback link at
 the bottom of this page.
 Working with AWS SDKs
-API Version 2026-11-20 60--- Page 71 ---
+API Version 2026-11-20 60
+
+--- Page 71 ---
 AWS Support
 User Guide
 Using AWS DevOps Agent with your AWS Support plan
@@ -2337,7 +2427,9 @@ access it has, see About AWS DevOps Agent in the AWS DevOps Agent User Guide. Fo
 of the agent's security posture, see AWS DevOps Agent Security in the AWS DevOps Agent User
 Guide.
 Enabling AWS DevOps Agent
-API Version 2026-11-20 62--- Page 73 ---
+API Version 2026-11-20 62
+
+--- Page 73 ---
 AWS Support
 User Guide
 Resources created for AWS DevOps Agent activated from AWS
@@ -2529,7 +2621,9 @@ Removing AWS DevOps Agent
 To remove the resources that were created when you enabled AWS DevOps Agent from the
 Support Center Console, see Deleting an agent space in the AWS DevOps Agent User Guide. The
 Removing AWS DevOps Agent
-API Version 2026-11-20 65--- Page 76 ---
+API Version 2026-11-20 65
+
+--- Page 76 ---
 AWS Support
 User Guide
 procedures cover deleting the agent space, the two IAM roles, and any customer-managed policies
@@ -2557,7 +2651,9 @@ For questions about your Support plan, your AWS DevOps Agent usage credits, or t
 with activation or removal that you cannot resolve through the AWS DevOps Agent User Guide,
 contact AWS Support.
 Security
-API Version 2026-11-20 66--- Page 77 ---
+API Version 2026-11-20 66
+
+--- Page 77 ---
 AWS Support
 User Guide
 About the Support Center Console API
@@ -2658,7 +2754,9 @@ console to show dynamic help
 resources for the selected
 service and category.
 Adding IAM policies for the Support Center Console API operations
-API Version 2026-11-20 69--- Page 80 ---
+API Version 2026-11-20 69
+
+--- Page 80 ---
 AWS Support
 User Guide
 Operation
@@ -2722,7 +2820,9 @@ support-console.support.aws
 .dev
 US West (Oregon)
 Adding IAM policies for the Support Center Console API operations
-API Version 2026-11-20 71--- Page 82 ---
+API Version 2026-11-20 71
+
+--- Page 82 ---
 AWS Support
 User Guide
 Support Center Console API endpoint
@@ -2759,7 +2859,9 @@ API operations.
 To verify the ﬁx, revisit the AWS Support Center Console to generate new API calls, then repeat
 steps 1–6. Make sure that the new events no longer contain an additionalEventData ﬁeld.
 Testing Support Center Console API calls
-API Version 2026-11-20 72--- Page 83 ---
+API Version 2026-11-20 72
+
+--- Page 83 ---
 AWS Support
 User Guide
 About the AWS Support API
@@ -2792,7 +2894,9 @@ The API provides two diﬀerent groups of operations:
 • Support case management operations to manage the entire life cycle of your AWS support cases,
 from creating a case to resolving it
 • AWS Trusted Advisor operations to access AWS Trusted Advisor checks
-API Version 2026-11-20 73--- Page 84 ---
+API Version 2026-11-20 73
+
+--- Page 84 ---
 AWS Support
 User Guide
 Note
@@ -2851,7 +2955,9 @@ EventBridge.
 For example Java code that demonstrates how to use the Trusted Advisor operations, see Using
 Trusted Advisor as a web service.
 Support case management
-API Version 2026-11-20 75--- Page 86 ---
+API Version 2026-11-20 75
+
+--- Page 86 ---
 AWS Support
 User Guide
 Endpoints
@@ -2878,7 +2984,9 @@ include support for the Support API.
 For a list of languages that support the AWS Support API, choose an operation name, such as
 CreateCase, and in the See Also section, choose your preferred language.
 Endpoints
-API Version 2026-11-20 76--- Page 88 ---
+API Version 2026-11-20 76
+
+--- Page 88 ---
 AWS Support
 User Guide
 Topics
@@ -2910,7 +3018,9 @@ party software components on AWS.
 • Supports an unlimited number of support cases that can be opened by any user with
 permissions.
 Features of AWS Support Plans
-API Version 2026-11-20 78--- Page 89 ---
+API Version 2026-11-20 78
+
+--- Page 89 ---
 AWS Support
 User Guide
 Customers with an Enterprise Support plan have all of the beneﬁts available with the AWS Business
@@ -2942,7 +3052,9 @@ Note
 If you work with an AWS partner and want to learn more about Partner-led Support, see
 AWS Partner-Led Support
 Features of AWS Support Plans
-API Version 2026-11-20 79--- Page 90 ---
+API Version 2026-11-20 79
+
+--- Page 90 ---
 AWS Support
 User Guide
 What is AWS Uniﬁed Operations
@@ -2976,7 +3088,9 @@ Contents
 • Uniﬁed Operations Post Go-live or event
 • Uniﬁed Operations Workload incident management
 What is AWS Uniﬁed Operations
-API Version 2026-11-20 80--- Page 91 ---
+API Version 2026-11-20 80
+
+--- Page 91 ---
 AWS Support
 User Guide
 • Uniﬁed Operations Post incident
@@ -3010,7 +3124,9 @@ mitigation with your team.
 Receive proactive support from Incident Management Engineers within 5 minutes of alarms,
 workload alerts, or business-critical system down issues.
 Beneﬁts of Uniﬁed Operations
-API Version 2026-11-20 81--- Page 92 ---
+API Version 2026-11-20 81
+
+--- Page 92 ---
 AWS Support
 User Guide
 • Context-speciﬁc case response: Access to context-aware support engineers to drive incident
@@ -3041,7 +3157,9 @@ business reviews, provide resiliency guidance, and coordinate across specialized
 your cloud initiatives succeed. They serve as your primary point of contact for escalations and
 strategic decisions.
 Uniﬁed Operations Team
-API Version 2026-11-20 82--- Page 93 ---
+API Version 2026-11-20 82
+
+--- Page 93 ---
 AWS Support
 User Guide
 Domain Specialist Engineer
@@ -3105,7 +3223,9 @@ Environment discovery and technical validation
 • Pre-requisites, such as a list of your AWS accounts and AWS Regions.
 • Your speciﬁc business needs.
 Uniﬁed Operations life cycle
-API Version 2026-11-20 84--- Page 95 ---
+API Version 2026-11-20 84
+
+--- Page 95 ---
 AWS Support
 User Guide
 Uniﬁed Operations onboarding
@@ -3165,7 +3285,9 @@ cause analysis to identify any gaps in processes or tooling. The DSE transforms 
 actionable improvements by updating response playbooks, recommending preventive measures,
 and suggesting architectural enhancements to help prevent similar incidents in the future.
 Uniﬁed Operations life cycle
-API Version 2026-11-20 86--- Page 97 ---
+API Version 2026-11-20 86
+
+--- Page 97 ---
 AWS Support
 User Guide
 Uniﬁed Operations Continuous improvement
@@ -3195,7 +3317,9 @@ A signed AWS Uniﬁed Operations contract. For more information, contact your AW
 representative.
 • Identiﬁed business needs, such as migration, modernization, events, target uptime, and so on.
 Getting started with Uniﬁed Operations
-API Version 2026-11-20 87--- Page 98 ---
+API Version 2026-11-20 87
+
+--- Page 98 ---
 AWS Support
 User Guide
 • A list of your workloads.
@@ -3236,7 +3360,9 @@ CloudFormation template to install these resources.
 Provide workload architecture details, point of contact information and runbook information
 on mitigation actions for critical alarms. To do this, complete the following steps:
 Getting started with Uniﬁed Operations
-API Version 2026-11-20 88--- Page 99 ---
+API Version 2026-11-20 88
+
+--- Page 99 ---
 AWS Support
 User Guide
 •
@@ -3278,7 +3404,9 @@ support.
 b.
 For Service select Incident Detection and Response.
 Getting started with Uniﬁed Operations
-API Version 2026-11-20 89--- Page 100 ---
+API Version 2026-11-20 89
+
+--- Page 100 ---
 AWS Support
 User Guide
 c.
@@ -3345,7 +3473,9 @@ This information, combined with guidance from your Technical Account Manager, en
 alignment of domain expertise with your speciﬁc organizational needs, helping you maintain
 optimal support for mission-critical workloads.
 Getting started with Uniﬁed Operations
-API Version 2026-11-20 91--- Page 102 ---
+API Version 2026-11-20 91
+
+--- Page 102 ---
 AWS Support
 User Guide
 Uniﬁed Operations Getting started: Onboard your account to proactive security
@@ -3384,7 +3514,9 @@ Choose how you want to associate accounts with AWS Organizations. For instructio
 on associating accounts with AWS Organizations, see Account association to AWS
 Organizations in the AWS Security Incident Response User Guide.
 Getting started with Uniﬁed Operations
-API Version 2026-11-20 92--- Page 103 ---
+API Version 2026-11-20 92
+
+--- Page 103 ---
 AWS Support
 User Guide
 c.
@@ -3454,7 +3586,9 @@ each month, and then choose Calculate.
 To downgrade your Enterprise Support plan, reach out to your Technical Account Manager
 (TAM).
 Change AWS Support Plans
-API Version 2026-11-20 94--- Page 105 ---
+API Version 2026-11-20 94
+
+--- Page 105 ---
 AWS Support
 User Guide
 To downgrade your Business Support+ plan, on the Manage Support Plans page, choose
@@ -3487,7 +3621,9 @@ Note
 If you sign up for a paid support plan, you’re responsible for a minimum one month
 subscription of AWS Support. For more information, see the AWS Support FAQs.
 Change AWS Support Plans
-API Version 2026-11-20 95--- Page 106 ---
+API Version 2026-11-20 95
+
+--- Page 106 ---
 AWS Support
 User Guide
 Related information
@@ -3552,7 +3688,9 @@ After the activation request completes, the console displays the Enterprise Supp
 with a banner conﬁrming that your enrollment is complete. You also receive a subscription
 conﬁrmation email.
 Subscribe to AWS Enterprise Support
-API Version 2026-11-20 98--- Page 109 ---
+API Version 2026-11-20 98
+
+--- Page 109 ---
 AWS Support
 User Guide
 Understanding post-enrollment steps
@@ -3599,7 +3737,9 @@ An Enterprise Support activation is already in progress for your organization. W
 ﬂight request to complete. To check its status or cancel it, contact your account manager or
 create a case in Support Center.
 Troubleshooting AWS Enterprise Support sign-up
-API Version 2026-11-20 100--- Page 111 ---
+API Version 2026-11-20 100
+
+--- Page 111 ---
 AWS Support
 User Guide
 You don't have the necessary IAM permissions
@@ -3629,7 +3769,9 @@ Changing or canceling your plan
 To change or cancel your AWS Enterprise Support plan, contact your designated TAM or your AWS
 sales representative.
 Changing or canceling your plan
-API Version 2026-11-20 101--- Page 112 ---
+API Version 2026-11-20 101
+
+--- Page 112 ---
 AWS Support
 User Guide
 Conﬁgure promotional plan expiration notiﬁcations
@@ -3667,7 +3809,9 @@ Console navigation bar.
 For detailed instructions on creating user-conﬁgured notiﬁcations, see Step 1: creating a
 notiﬁcation conﬁguration in the AWS User Notiﬁcations User Guide.
 Conﬁgure promotional plan expiration notiﬁcations
-API Version 2026-11-20 102--- Page 113 ---
+API Version 2026-11-20 102
+
+--- Page 113 ---
 AWS Support
 User Guide
 View promotional plan notiﬁcations
@@ -3709,7 +3853,9 @@ TAM assignment, 15-minute response times, and AWS Security Incident Response ava
 additional cost, all at a lower $5,000 minimum (reduced from $15,000). For more information, see
 AWS Enterprise Support plan details.
 Enterprise On-Ramp end of support
-API Version 2026-11-20 104--- Page 115 ---
+API Version 2026-11-20 104
+
+--- Page 115 ---
 AWS Support
 User Guide
 AWS Trusted Advisor
@@ -3743,7 +3889,9 @@ when opportunities exist to save money, improve system availability and performa
 close security gaps.
 AWS Trusted Advisor checks are available to customers with an AWS Business Support+, AWS
 Enterprise Support, or AWS Uniﬁed Operations plan.
-API Version 2026-11-20 105--- Page 116 ---
+API Version 2026-11-20 105
+
+--- Page 116 ---
 AWS Support
 User Guide
 If you have a Basic Support plan, you can use the Trusted Advisor console to access all checks in
@@ -3774,7 +3922,9 @@ Topics
 • Get started with AWS Trusted Advisor Priority
 • AWS Trusted Advisor check reference
 • Change log for AWS Trusted Advisor
-API Version 2026-11-20 106--- Page 117 ---
+API Version 2026-11-20 106
+
+--- Page 117 ---
 AWS Support
 User Guide
 Get started with Trusted Advisor Recommendations
@@ -3809,7 +3959,9 @@ monthly bill, such as an Amazon Elastic Compute Cloud (Amazon EC2) instance.
 You can also use the AWS Trusted Advisor API to perform operations on your Trusted Advisor
 checks. For more information, see the AWS Trusted Advisor API Reference
 Get started with Trusted Advisor Recommendations
-API Version 2026-11-20 107--- Page 118 ---
+API Version 2026-11-20 107
+
+--- Page 118 ---
 AWS Support
 User Guide
 Topics
@@ -3874,7 +4026,9 @@ applications.
 • Fault tolerance – Recommendations that help increase the resiliency of your AWS solution.
 These checks highlight redundancy shortfalls and overused resources.
 View check categories
-API Version 2026-11-20 109--- Page 120 ---
+API Version 2026-11-20 109
+
+--- Page 120 ---
 AWS Support
 User Guide
 • Service limits – Checks the usage for your account and whether your account approaches or
@@ -3938,7 +4092,9 @@ To view all excluded items, choose Excluded items.
 5.
 (Optional) To include items so that the check evaluates them again:
 View speciﬁc checks
-API Version 2026-11-20 111--- Page 122 ---
+API Version 2026-11-20 111
+
+--- Page 122 ---
 AWS Support
 User Guide
 a.
@@ -4002,7 +4158,9 @@ For more information about tagging for Trusted Advisor, see the following topics
 • AWS Support enables tagging capabilities for Trusted Advisor
 • Tagging AWS resources in the AWS General Reference
 Filter your checks
-API Version 2026-11-20 113--- Page 124 ---
+API Version 2026-11-20 113
+
+--- Page 124 ---
 AWS Support
 User Guide
 Refresh check results
@@ -4073,7 +4231,9 @@ Specify who can receive the weekly Trusted Advisor email messages for check resu
 language. You receive an email notiﬁcation about your check summary for Trusted Advisor
 Recommendations once a week.
 Download check results
-API Version 2026-11-20 115--- Page 126 ---
+API Version 2026-11-20 115
+
+--- Page 126 ---
 AWS Support
 User Guide
 The email notiﬁcations for Trusted Advisor Recommendations don't include results for Trusted
@@ -4113,7 +4273,9 @@ more information, see Deleting a service-linked role for Trusted Advisor.
 Related information
 For more information about Trusted Advisor, see the following topics:
 Preferences
-API Version 2026-11-20 116--- Page 127 ---
+API Version 2026-11-20 116
+
+--- Page 127 ---
 AWS Support
 User Guide
 • How do I start using Trusted Advisor?
@@ -4148,7 +4310,9 @@ information about the Trusted Advisor API operations and data types. This API pr
 to Trusted Advisor recommendations for your account or all the accounts within your AWS
 Organization. The Trusted Advisor API uses HTTP methods that returns results in JSON format.
 Get started with the Trusted Advisor API
-API Version 2026-11-20 117--- Page 128 ---
+API Version 2026-11-20 117
+
+--- Page 128 ---
 AWS Support
 User Guide
 Note
@@ -4178,7 +4342,9 @@ Priority isn't activated, then you receive an Access Denied exception when you m
 For more information, see AWS Trusted Advisor in the AWS Support User Guide.
 For authentication of requests, see the Signature Version 4 Signing Process.
 Get started with the Trusted Advisor API
-API Version 2026-11-20 118--- Page 129 ---
+API Version 2026-11-20 118
+
+--- Page 129 ---
 AWS Support
 User Guide
 Using Trusted Advisor as a web service
@@ -4215,7 +4381,9 @@ public static void getTAChecks() {
         System.out.println(description.getId());
         System.out.println(description.getName());
 Using Trusted Advisor as a web service
-API Version 2026-11-20 119--- Page 130 ---
+API Version 2026-11-20 119
+
+--- Page 130 ---
 AWS Support
 User Guide
     }
@@ -4252,7 +4420,9 @@ returned to test whether you want your code to proceed with refreshing the check
 3. Using the status returned, you can continue to poll for status changes; the code snippet
 sets the polling interval to a recommended ten seconds. If the status is either enqueued or
 Refresh the list of available Trusted Advisor checks
-API Version 2026-11-20 120--- Page 131 ---
+API Version 2026-11-20 120
+
+--- Page 131 ---
 AWS Support
 User Guide
 in_progress, the loop returns and requests another status. If the call returns successful,
@@ -4337,7 +4507,9 @@ use the DescribeTrustedAdvisorChecks API operation to get the check ID.
 The following Java code snippet uses the DescribeTrustedAdvisorChecksResult instance
 referenced by the variable result, which was obtained in the preceding code snippet. Rather
 Request a Trusted Advisor check result
-API Version 2026-11-20 122--- Page 133 ---
+API Version 2026-11-20 122
+
+--- Page 133 ---
 AWS Support
 User Guide
 than deﬁning a check interactively through a user interface, After you submit the request to
@@ -4372,7 +4544,9 @@ for (TrustedAdvisorResourceDetail flaggedResource :
         flaggedResource.getResourceId());
 }
 Show details of a Trusted Advisor check
-API Version 2026-11-20 123--- Page 134 ---
+API Version 2026-11-20 123
+
+--- Page 134 ---
 AWS Support
 User Guide
 Organizational view for AWS Trusted Advisor
@@ -4408,7 +4582,9 @@ identify which accounts in your organization are using AWS Identity and Access M
 with the IAM Use check or whether you have recommended actions for Amazon Simple Storage
 Service (Amazon S3) buckets with the Amazon S3 Bucket Permissions check.
 Organizational view for AWS Trusted Advisor
-API Version 2026-11-20 124--- Page 135 ---
+API Version 2026-11-20 124
+
+--- Page 135 ---
 AWS Support
 User Guide
 Topics
@@ -4440,7 +4616,9 @@ Enabling trusted access with other AWS services in the AWS Organizations User Gu
 • The AWSServiceRoleForTrustedAdvisorReporting service-linked-role is created for you
 in the management account in your organization. This role includes the permissions that Trusted
 Prerequisites
-API Version 2026-11-20 125--- Page 136 ---
+API Version 2026-11-20 125
+
+--- Page 136 ---
 AWS Support
 User Guide
 Advisor needs to call Organizations on your behalf. This service-linked role is locked, and you
@@ -4470,7 +4648,9 @@ If you have accounts in your organization that have a Developer or Basic support
 user for those accounts must sign in to the Trusted Advisor console to refresh the checks.
 You can't refresh checks for all accounts from the organization's management account.
 Refresh Trusted Advisor checks
-API Version 2026-11-20 126--- Page 137 ---
+API Version 2026-11-20 126
+
+--- Page 137 ---
 AWS Support
 User Guide
 To refresh Trusted Advisor checks
@@ -4546,7 +4726,9 @@ User Guide
 In the following example, the report includes the support-team organizational unit and one AWS
 account that are part of the organization.
 Create organizational view reports
-API Version 2026-11-20 129--- Page 140 ---
+API Version 2026-11-20 129
+
+--- Page 140 ---
 AWS Support
 User Guide
 Notes
@@ -4616,7 +4798,9 @@ The summary.json ﬁle shows the number of accounts in the organization and the 
 checks in each category.
 Trusted Advisor uses the following color code for check results:
 Download an organizational view report
-API Version 2026-11-20 133--- Page 144 ---
+API Version 2026-11-20 133
+
+--- Page 144 ---
 AWS Support
 User Guide
 • Green – Trusted Advisor doesn't detect an issue for the check.
@@ -4733,7 +4917,9 @@ shows some of the data columns that appear in the report, such as the following:
 The resources ﬁle only contains entries if a check result exists at the resource level. You might not
 see checks in the report for the following reasons:
 Download an organizational view report
-API Version 2026-11-20 136--- Page 147 ---
+API Version 2026-11-20 136
+
+--- Page 147 ---
 AWS Support
 User Guide
 • Some checks, such as MFA on Root Account, don't have resources and won't appear in the
@@ -4767,7 +4953,9 @@ can't disable this feature from another account in the organization.
 After you disable this feature, the following happens:
 • Trusted Advisor is removed as a trusted service in Organizations.
 Disable organizational view
-API Version 2026-11-20 137--- Page 148 ---
+API Version 2026-11-20 137
+
+--- Page 148 ---
 AWS Support
 User Guide
 • The AWSServiceRoleForTrustedAdvisorReporting service-linked role is unlocked in the
@@ -4877,7 +5065,9 @@ JSON
 {
     "Version":"2012-10-17",
 Using IAM policies to allow access to organizational view
-API Version 2026-11-20 140--- Page 151 ---
+API Version 2026-11-20 140
+
+--- Page 151 ---
 AWS Support
 User Guide
     "Statement": [
@@ -4949,7 +5139,9 @@ Open the Amazon S3 console at https://console.aws.amazon.com/s3/.
 From the list of buckets, choose an S3 bucket, and then copy the name. You use the name in
 the next procedure.
 Using other AWS services to view Trusted Advisor reports
-API Version 2026-11-20 142--- Page 153 ---
+API Version 2026-11-20 142
+
+--- Page 153 ---
 AWS Support
 User Guide
 5.
@@ -5016,7 +5208,9 @@ organization.
 Notes
 • Use the US East (N. Virginia) Region.
 Using other AWS services to view Trusted Advisor reports
-API Version 2026-11-20 144--- Page 155 ---
+API Version 2026-11-20 144
+
+--- Page 155 ---
 AWS Support
 User Guide
 • If you're new to Athena, you must specify a query result location before you can run a
@@ -5088,7 +5282,9 @@ following:
 • Check statuses
 • Number of entries in the report for each account
 Using other AWS services to view Trusted Advisor reports
-API Version 2026-11-20 148--- Page 159 ---
+API Version 2026-11-20 148
+
+--- Page 159 ---
 AWS Support
 User Guide
 Note
@@ -5119,7 +5315,9 @@ To ﬁnd duplicate columns
 1.
 Open the AWS Glue console at https://console.aws.amazon.com/glue/.
 Using other AWS services to view Trusted Advisor reports
-API Version 2026-11-20 149--- Page 160 ---
+API Version 2026-11-20 149
+
+--- Page 160 ---
 AWS Support
 User Guide
 2.
@@ -5162,7 +5360,9 @@ Note
 If you still have issues with this tutorial, you can create a technical support case in the AWS
 Support Center.
 Using other AWS services to view Trusted Advisor reports
-API Version 2026-11-20 150--- Page 161 ---
+API Version 2026-11-20 150
+
+--- Page 161 ---
 AWS Support
 User Guide
 View AWS Trusted Advisor checks powered by AWS Conﬁg
@@ -5198,7 +5398,9 @@ The AWS Conﬁg console guides you through the conﬁguration and activation of 
 You can also use the AWS Command Line Interface (AWS CLI) or AWS Conﬁg API to pass the JSON
 code that deﬁnes your conﬁguration of a managed rule. You can customize the behavior of a
 View Trusted Advisor checks powered by AWS Conﬁg
-API Version 2026-11-20 151--- Page 162 ---
+API Version 2026-11-20 151
+
+--- Page 162 ---
 AWS Support
 User Guide
 managed rule to suit your needs. You can customize the rule's parameters to deﬁne attributes that
@@ -5229,7 +5431,9 @@ After the AWS Conﬁg rule generates evalution results, you see the results in T
 real-time. If you have issues with this feature, create a technical support case in the AWS Support
 Center.
 Troubleshooting
-API Version 2026-11-20 152--- Page 163 ---
+API Version 2026-11-20 152
+
+--- Page 163 ---
 AWS Support
 User Guide
 I deployed the same AWS Conﬁg managed rule twice, what will I see in Trusted
@@ -5261,7 +5465,9 @@ For more information about the Security Hub CSPM categories, see Control categor
 released after July 8, 2026 are not yet onboarded to Trusted Advisor. You can ﬁnd
 controls released after that date in the Security Hub CSPM log.
 View your Security Hub CSPM controls in Trusted Advisor
-API Version 2026-11-20 153--- Page 164 ---
+API Version 2026-11-20 153
+
+--- Page 164 ---
 AWS Support
 User Guide
 Topics
@@ -5292,7 +5498,9 @@ must enable Security Hub CSPM if they want to see their ﬁndings in Trusted Adv
 If you want to disable this integration for a speciﬁc member account, see Disable this feature for
 AWS Organizations accounts.
 Prerequisites
-API Version 2026-11-20 154--- Page 165 ---
+API Version 2026-11-20 154
+
+--- Page 165 ---
 AWS Support
 User Guide
 View your Security Hub CSPM ﬁndings
@@ -5345,7 +5553,9 @@ Note
 • The refresh schedule for each Security Hub CSPM control is periodic or change triggered.
 Currently, you can't use the Trusted Advisor console or the AWS Support API to refresh
 Refresh your Security Hub CSPM ﬁndings
-API Version 2026-11-20 156--- Page 167 ---
+API Version 2026-11-20 156
+
+--- Page 167 ---
 AWS Support
 User Guide
 your Security Hub CSPM controls. For more information, see Schedule for running
@@ -5378,7 +5588,9 @@ from only your account.
 Troubleshooting
 If you're having issues with this integration, see the following troubleshooting information.
 Disable Security Hub CSPM from Trusted Advisor
-API Version 2026-11-20 157--- Page 168 ---
+API Version 2026-11-20 157
+
+--- Page 168 ---
 AWS Support
 User Guide
 Contents
@@ -5407,7 +5619,9 @@ It can take up to two hours for Security Hub CSPM to have ﬁndings for your res
 take up to 24 hours for that data to appear in the Trusted Advisor console. Check the Trusted
 Advisor console again later.
 Troubleshooting
-API Version 2026-11-20 158--- Page 169 ---
+API Version 2026-11-20 158
+
+--- Page 169 ---
 AWS Support
 User Guide
 Notes
@@ -5438,7 +5652,9 @@ in Trusted Advisor. You can't suppress Security Hub CSPM resources from the Trus
 console. To do so, use the Security Hub CSPM console. For more information, see Setting the
 workﬂow status for ﬁndings.
 Troubleshooting
-API Version 2026-11-20 159--- Page 170 ---
+API Version 2026-11-20 159
+
+--- Page 170 ---
 AWS Support
 User Guide
 I want to enable or disable this feature for a member account that belongs to an
@@ -5471,7 +5687,9 @@ When the RecordState status changes to ARCHIVED for a ﬁnding, Trusted Advisor 
 in Trusted Advisor for up to 7-9 days before it's deleted. This time frame is best eﬀort and isn't
 guaranteed.
 Troubleshooting
-API Version 2026-11-20 160--- Page 171 ---
+API Version 2026-11-20 160
+
+--- Page 171 ---
 AWS Support
 User Guide
 I still can't view my Security Hub CSPM ﬁndings
@@ -5502,7 +5720,9 @@ use the Trusted Advisor console to exclude resources from checks that automatica
 refresh. You can use the BatchUpdateRecommendationResourceExclusion API to exclude
 resources from any check except Trusted Advisor Priority recommendation resources.
 Opt in AWS Compute Optimizer for Trusted Advisor checks
-API Version 2026-11-20 161--- Page 172 ---
+API Version 2026-11-20 161
+
+--- Page 172 ---
 AWS Support
 User Guide
 • Trusted Advisor already has the Underutilized Amazon EBS Volumes and the Overutilized
@@ -5531,7 +5751,9 @@ Architected automatically create recommendations. Your account team shares these
 recommendations with you so that those recommendations appear in Trusted Advisor Priority.
 • Your account team – Your account team can create manual recommendations.
 Related information
-API Version 2026-11-20 162--- Page 173 ---
+API Version 2026-11-20 162
+
+--- Page 173 ---
 AWS Support
 User Guide
 Trusted Advisor Priority helps you focus on the most important recommendations. You and your
@@ -5564,7 +5786,9 @@ console.
 • You must be signed in to your AWS account to view Trusted Advisor Priority recommendations
 for your account.
 Prerequisites
-API Version 2026-11-20 163--- Page 174 ---
+API Version 2026-11-20 163
+
+--- Page 174 ---
 AWS Support
 User Guide
 • You must be signed in to the organization's management account or a delegated administrator
@@ -5598,7 +5822,9 @@ progress.
 • Recommendations without an update in over 30 days
 • Average time to resolve recommendations
 Enable Trusted Advisor Priority
-API Version 2026-11-20 164--- Page 175 ---
+API Version 2026-11-20 164
+
+--- Page 175 ---
 AWS Support
 User Guide
 3.
@@ -5635,7 +5861,9 @@ On the My Organization tab, you can view the following items:
 • Actions needed: The number of recommendations across your organization that are
 pending a response or are in progress.
 View prioritized recommendations
-API Version 2026-11-20 165--- Page 176 ---
+API Version 2026-11-20 165
+
+--- Page 176 ---
 AWS Support
 User Guide
 • Overview: Shows the following items:
@@ -5697,7 +5925,9 @@ a response appear in the Active tab on the Trusted Advisor Priority page.
 Follow the recommended actions to resolve the recommendation. For more information, see
 Resolve a recommendation.
 Acknowledge a recommendation
-API Version 2026-11-20 167--- Page 178 ---
+API Version 2026-11-20 167
+
+--- Page 178 ---
 AWS Support
 User Guide
 Example: Manual recommendation from Trusted Advisor Priority
@@ -5744,7 +5974,9 @@ The following image shows the Low Utilization Amazon EC2 Instances recommendatio
 pending a response. One aﬀected account has acknowledged the recommendation. Another
 account is pending a response, making the recommendation status Pending response.
 Acknowledge a recommendation
-API Version 2026-11-20 169--- Page 180 ---
+API Version 2026-11-20 169
+
+--- Page 180 ---
 AWS Support
 User Guide
 Dismiss a recommendation
@@ -5809,7 +6041,9 @@ Trusted Advisor Priority also notiﬁes your account team that you dismissed the
 Example: Dismiss a recommendation from Trusted Advisor Priority
 The following example shows how you can dismiss a recommendation.
 Dismiss a recommendation
-API Version 2026-11-20 171--- Page 182 ---
+API Version 2026-11-20 171
+
+--- Page 182 ---
 AWS Support
 User Guide
 Resolve a recommendation
@@ -5878,7 +6112,9 @@ recommendation.
 Choose Reopen. The recommendation status changes to In progress and appears under the
 Active tab.
 Reopen a recommendation
-API Version 2026-11-20 173--- Page 184 ---
+API Version 2026-11-20 173
+
+--- Page 184 ---
 AWS Support
 User Guide
 Tip
@@ -5934,7 +6170,9 @@ Download.
 3.
 Open the ﬁle to view the recommendation details.
 Download recommendation details
-API Version 2026-11-20 175--- Page 186 ---
+API Version 2026-11-20 175
+
+--- Page 186 ---
 AWS Support
 User Guide
 Register delegated administrators
@@ -5974,7 +6212,9 @@ In the navigation pane, under Preferences, choose Your organization.
 3.
 Under Delegated administrator, select an account and then choose Deregister.
 Register delegated administrators
-API Version 2026-11-20 176--- Page 187 ---
+API Version 2026-11-20 176
+
+--- Page 187 ---
 AWS Support
 User Guide
 4.
@@ -6012,7 +6252,9 @@ For Recipients, select other contacts that you want to receive the email notiﬁ
 can add and remove contacts from the Account Settings page in the AWS Billing and Cost
 Management console.
 Manage Trusted Advisor Priority notiﬁcations
-API Version 2026-11-20 177--- Page 188 ---
+API Version 2026-11-20 177
+
+--- Page 188 ---
 AWS Support
 User Guide
 5.
@@ -6046,7 +6288,9 @@ End of Support Notice: On January 1, 2027, AWS will discontinue Enterprise On-Ra
 Throughout 2026, Enterprise On-Ramp customers will be automatically upgraded to
 AWS Enterprise Support during contract renewal or in periodic batches. Customers will
 Disable Trusted Advisor Priority
-API Version 2026-11-20 178--- Page 189 ---
+API Version 2026-11-20 178
+
+--- Page 189 ---
 AWS Support
 User Guide
 receive an email notiﬁcation a month before their upgrade. No further action is required.
@@ -6112,7 +6356,9 @@ Check names
 • Amazon RDS cost optimization recommendations for DB instances
 • Amazon RDS cost optimization recommendations for DB instance storage
 Cost optimization
-API Version 2026-11-20 180--- Page 191 ---
+API Version 2026-11-20 180
+
+--- Page 191 ---
 AWS Support
 User Guide
 • Amazon RDS idle DB instances
@@ -6179,7 +6425,9 @@ Report columns
 • AWS Conﬁg Rule
 • Input Parameters
 Cost optimization
-API Version 2026-11-20 182--- Page 193 ---
+API Version 2026-11-20 182
+
+--- Page 193 ---
 AWS Support
 User Guide
 • Last Updated Time
@@ -6243,7 +6491,9 @@ For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations pl
 customers, you can use the BatchUpdateRecommendationResourceExclusion API to
 include or exclude one or more resources from your Trusted Advisor results.
 Cost optimization
-API Version 2026-11-20 184--- Page 195 ---
+API Version 2026-11-20 184
+
+--- Page 195 ---
 AWS Support
 User Guide
 Check ID
@@ -6306,7 +6556,9 @@ Report columns
 • Estimated Monthly Savings
 • Last Refresh Time stamp
 Cost optimization
-API Version 2026-11-20 186--- Page 197 ---
+API Version 2026-11-20 186
+
+--- Page 197 ---
 AWS Support
 User Guide
 Amazon EBS cost optimization recommendations for volumes
@@ -6369,7 +6621,9 @@ costs by changing the conﬁguration of your EBS volumes. Estimated monthly savi
 calculated by using the current usage rate for EBS volumes. Actual savings vary if the volume
 isn’t present for a full month.
 Cost optimization
-API Version 2026-11-20 188--- Page 199 ---
+API Version 2026-11-20 188
+
+--- Page 199 ---
 AWS Support
 User Guide
 Note
@@ -6433,7 +6687,9 @@ c1z7kmr01n
 Source
 AWS Cost Optimization Hub
 Cost optimization
-API Version 2026-11-20 190--- Page 201 ---
+API Version 2026-11-20 190
+
+--- Page 201 ---
 AWS Support
 User Guide
 Alert criteria
@@ -6497,7 +6753,9 @@ Additional resources
 • EC2 instance metrics
 • Amazon EC2 instance type changes
 Cost optimization
-API Version 2026-11-20 192--- Page 203 ---
+API Version 2026-11-20 192
+
+--- Page 203 ---
 AWS Support
 User Guide
 Report columns
@@ -6562,7 +6820,9 @@ number of vCPUs that an SQL Server instance can use and the On-Demand pricing. A
 savings will vary if you’re using Reserved Instances (RI) or if the instance isn’t running for a full
 day.
 Cost optimization
-API Version 2026-11-20 194--- Page 205 ---
+API Version 2026-11-20 194
+
+--- Page 205 ---
 AWS Support
 User Guide
 Note
@@ -6625,7 +6885,9 @@ Review the Amazon EC2 instances that have been stopped for 30 days or more. To a
 incuring unnecessary costs, terminate any instances that are no longer needed.
 For more information, see Terminate your instance.
 Cost optimization
-API Version 2026-11-20 196--- Page 207 ---
+API Version 2026-11-20 196
+
+--- Page 207 ---
 AWS Support
 User Guide
 Additional resources
@@ -6692,7 +6954,9 @@ this check are only available for the paying account.
 Check ID
 cX3c2R1chu
 Cost optimization
-API Version 2026-11-20 198--- Page 209 ---
+API Version 2026-11-20 198
+
+--- Page 209 ---
 AWS Support
 User Guide
 Alert criteria
@@ -6757,7 +7021,9 @@ savings through reserved node purchases.
 This check generates recommendations at payer scope for the payer account and at linked
 scope for a linked account.
 Cost optimization
-API Version 2026-11-20 200--- Page 211 ---
+API Version 2026-11-20 200
+
+--- Page 211 ---
 AWS Support
 User Guide
 Trusted Advisor shows only the top recommended action from AWS Cost Optimization Hub.
@@ -6820,7 +7086,9 @@ Recommended action
 Consider implementing the recommendation. The recommendation is one of the
 recommendation types listed in Understanding cost optimization strategies in the AWS Cost
 Cost optimization
-API Version 2026-11-20 202--- Page 213 ---
+API Version 2026-11-20 202
+
+--- Page 213 ---
 AWS Support
 User Guide
 Management User Guide. For more information on implementing these recommendations, see
@@ -6885,7 +7153,9 @@ Report columns
 • Estimated Monthly Savings
 • Last Refresh Time stamp
 Cost optimization
-API Version 2026-11-20 204--- Page 215 ---
+API Version 2026-11-20 204
+
+--- Page 215 ---
 AWS Support
 User Guide
 Amazon OpenSearch Service Reserved Instance purchase recommendations
@@ -6948,7 +7218,9 @@ c1z7kmr03n
 Source
 AWS Cost Optimization Hub
 Cost optimization
-API Version 2026-11-20 206--- Page 217 ---
+API Version 2026-11-20 206
+
+--- Page 217 ---
 AWS Support
 User Guide
 Alert criteria
@@ -7014,7 +7286,9 @@ Report columns
 • Status
 • Region
 Cost optimization
-API Version 2026-11-20 208--- Page 219 ---
+API Version 2026-11-20 208
+
+--- Page 219 ---
 AWS Support
 User Guide
 • Resource ID
@@ -7076,7 +7350,9 @@ scope for a linked account.
 Trusted Advisor shows only the top recommended action from AWS Cost Optimization Hub.
 To use this check, you must opt in to Cost Optimization Hub.
 Cost optimization
-API Version 2026-11-20 210--- Page 221 ---
+API Version 2026-11-20 210
+
+--- Page 221 ---
 AWS Support
 User Guide
 Note
@@ -7138,7 +7414,9 @@ Consider implementing the recommendation. For more information on implementing t
 recommendations, see the AWS Cloud Financial Management (CFM) Service Cost Optimization
 Playbook.
 Cost optimization
-API Version 2026-11-20 212--- Page 223 ---
+API Version 2026-11-20 212
+
+--- Page 223 ---
 AWS Support
 User Guide
 Additional resources
@@ -7202,7 +7480,9 @@ Amazon S3 Standard-IA storage 30 days after creation, or to Amazon Glacier after
 You can also deﬁne object expiration so that Amazon S3 deletes the object on your behalf after
 a certain period of time.
 Cost optimization
-API Version 2026-11-20 214--- Page 225 ---
+API Version 2026-11-20 214
+
+--- Page 225 ---
 AWS Support
 User Guide
 You can adjust the check conﬁguration using the parameters in your AWS Conﬁg rules
@@ -7263,7 +7543,9 @@ Recommended action
 Review lifecycle conﬁguration for buckets without a lifecycle rule that would cleanup all
 incomplete multipart uploads. Uploads that are not completed after 24 hours are unlikely to
 Cost optimization
-API Version 2026-11-20 216--- Page 227 ---
+API Version 2026-11-20 216
+
+--- Page 227 ---
 AWS Support
 User Guide
 be completed. Click here to follow instructions to create a lifecycle rule. It is recommended that
@@ -7323,7 +7605,9 @@ Report columns
 • AWS Conﬁg Rule
 • Input Parameters
 Cost optimization
-API Version 2026-11-20 218--- Page 229 ---
+API Version 2026-11-20 218
+
+--- Page 229 ---
 AWS Support
 User Guide
 • Last Updated Time
@@ -7386,7 +7670,9 @@ For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations pl
 customers, you can use the BatchUpdateRecommendationResourceExclusion API to
 include or exclude one or more resources from your Trusted Advisor results.
 Cost optimization
-API Version 2026-11-20 220--- Page 231 ---
+API Version 2026-11-20 220
+
+--- Page 231 ---
 AWS Support
 User Guide
 Check ID
@@ -7454,7 +7740,9 @@ applications.
 For more information on handling errors with speciﬁc runtimes, see Error handling and
 automatic retries in AWS Lambda.
 Cost optimization
-API Version 2026-11-20 222--- Page 233 ---
+API Version 2026-11-20 222
+
+--- Page 233 ---
 AWS Support
 User Guide
 For additional troubleshooting, see Troubleshooting issues in Lambda.
@@ -7519,7 +7807,9 @@ Report columns
 • Function Name
 • Function Version
 Cost optimization
-API Version 2026-11-20 224--- Page 235 ---
+API Version 2026-11-20 224
+
+--- Page 235 ---
 AWS Support
 User Guide
 • Memory Size (MB)
@@ -7584,7 +7874,9 @@ rates.
 This check generates recommendations at payer scope for the payer account and at linked
 scope for a linked account.
 Cost optimization
-API Version 2026-11-20 226--- Page 237 ---
+API Version 2026-11-20 226
+
+--- Page 237 ---
 AWS Support
 User Guide
 Trusted Advisor shows only the top recommended action from AWS Cost Optimization Hub.
@@ -7646,7 +7938,9 @@ Alert criteria
 Yellow: Account has a cost savings action identiﬁed by Cost Optimization Hub for Amazon
 SageMaker AI.
 Cost optimization
-API Version 2026-11-20 228--- Page 239 ---
+API Version 2026-11-20 228
+
+--- Page 239 ---
 AWS Support
 User Guide
 Recommended action
@@ -7710,7 +8004,9 @@ Idle Load Balancers
 Description
 Checks your Elastic Load Balancing conﬁguration for load balancers that are idle.
 Cost optimization
-API Version 2026-11-20 230--- Page 241 ---
+API Version 2026-11-20 230
+
+--- Page 241 ---
 AWS Support
 User Guide
 Any load balancer that is conﬁgured accrues charges. If a load balancer has no associated
@@ -7775,7 +8071,9 @@ Report columns
 • Region
 • Resource ID
 Cost optimization
-API Version 2026-11-20 232--- Page 243 ---
+API Version 2026-11-20 232
+
+--- Page 243 ---
 AWS Support
 User Guide
 • Recommended Action
@@ -7841,7 +8139,9 @@ interface endpoints.
 Additional Resources
 • AWS PrivateLink Pricing
 Cost optimization
-API Version 2026-11-20 234--- Page 245 ---
+API Version 2026-11-20 234
+
+--- Page 245 ---
 AWS Support
 User Guide
 • Centralized access to VPC private endpoints
@@ -7908,7 +8208,9 @@ If a Transit Gateway is used for inter-VPC communication, then consider deployin
 NAT Gateway for egress to internet architecture. This can reduce the hourly cost from inactive
 NAT Gateways.
 Cost optimization
-API Version 2026-11-20 236--- Page 247 ---
+API Version 2026-11-20 236
+
+--- Page 247 ---
 AWS Support
 User Guide
 Additional Resources
@@ -7972,7 +8274,9 @@ Report columns
 • CPU Utilization 14-day Average
 • Network I/O 14-Day Average
 Cost optimization
-API Version 2026-11-20 238--- Page 249 ---
+API Version 2026-11-20 238
+
+--- Page 249 ---
 AWS Support
 User Guide
 • Number of Days Low Utilization
@@ -8034,7 +8338,9 @@ Report columns
 • Volume ID
 • Volume Name
 Cost optimization
-API Version 2026-11-20 240--- Page 251 ---
+API Version 2026-11-20 240
+
+--- Page 251 ---
 AWS Support
 User Guide
 • Volume Type
@@ -8098,7 +8404,9 @@ Check names
 • Amazon RDS DB clusters support only up to 64 TiB volume
 • Amazon RDS DB instances in the clusters with heterogeneous instance classes
 Performance
-API Version 2026-11-20 242--- Page 253 ---
+API Version 2026-11-20 242
+
+--- Page 253 ---
 AWS Support
 User Guide
 • Amazon RDS DB instances in the clusters with heterogeneous instance sizes
@@ -8165,7 +8473,9 @@ Description
 Checks if your Amazon DynamoDB tables and global secondary indexes have auto scaling or on-
 demand enabled.
 Performance
-API Version 2026-11-20 244--- Page 255 ---
+API Version 2026-11-20 244
+
+--- Page 255 ---
 AWS Support
 User Guide
 Amazon DynamoDB auto scaling uses the Application Auto Scaling service to dynamically
@@ -8228,7 +8538,9 @@ c18d2gz142
 Source
 AWS Conﬁg Managed Rule: ebs-optimized-instance
 Performance
-API Version 2026-11-20 246--- Page 257 ---
+API Version 2026-11-20 246
+
+--- Page 257 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -8291,7 +8603,9 @@ For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations pl
 customers, you can use the BatchUpdateRecommendationResourceExclusion API to
 include or exclude one or more resources from your Trusted Advisor results.
 Performance
-API Version 2026-11-20 248--- Page 259 ---
+API Version 2026-11-20 248
+
+--- Page 259 ---
 AWS Support
 User Guide
 Check ID
@@ -8354,7 +8668,9 @@ Additional Resources
 • Launch templates
 • Create a launch template
 Performance
-API Version 2026-11-20 250--- Page 261 ---
+API Version 2026-11-20 250
+
+--- Page 261 ---
 AWS Support
 User Guide
 Report columns
@@ -8419,7 +8735,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Performance
-API Version 2026-11-20 252--- Page 263 ---
+API Version 2026-11-20 252
+
+--- Page 263 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -8477,7 +8795,9 @@ Cluster reservation
 Report columns
 • Status
 Performance
-API Version 2026-11-20 254--- Page 265 ---
+API Version 2026-11-20 254
+
+--- Page 265 ---
 AWS Support
 User Guide
 • Region
@@ -8542,7 +8862,9 @@ If you delete a DB instance or DB cluster, then recommendations associated with
 those instances or clusters are not available in Trusted Advisor or the Amazon RDS
 management console.
 Performance
-API Version 2026-11-20 256--- Page 267 ---
+API Version 2026-11-20 256
+
+--- Page 267 ---
 AWS Support
 User Guide
 Check ID
@@ -8607,7 +8929,9 @@ Report columns
 • Resource
 • Engine Name
 Performance
-API Version 2026-11-20 258--- Page 269 ---
+API Version 2026-11-20 258
+
+--- Page 269 ---
 AWS Support
 User Guide
 • Engine Version Current
@@ -8667,7 +8991,9 @@ For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations pl
 customers, you can use the BatchUpdateRecommendationResourceExclusion API to
 include or exclude one or more resources from your Trusted Advisor results.
 Performance
-API Version 2026-11-20 260--- Page 271 ---
+API Version 2026-11-20 260
+
+--- Page 271 ---
 AWS Support
 User Guide
 Note
@@ -8729,7 +9055,9 @@ Alert Criteria
 Yellow: DB parameter groups have memory parameters that diverge considerably from the
 default values.
 Performance
-API Version 2026-11-20 262--- Page 273 ---
+API Version 2026-11-20 262
+
+--- Page 273 ---
 AWS Support
 User Guide
 Recommended Action
@@ -8789,7 +9117,9 @@ Report columns
 • Recommended Value
 • Last Updated Time
 Performance
-API Version 2026-11-20 264--- Page 275 ---
+API Version 2026-11-20 264
+
+--- Page 275 ---
 AWS Support
 User Guide
 Amazon RDS enable_indexscan parameter is turned oﬀ
@@ -8850,7 +9180,9 @@ For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations pl
 customers, you can use the BatchUpdateRecommendationResourceExclusion API to
 include or exclude one or more resources from your Trusted Advisor results.
 Performance
-API Version 2026-11-20 266--- Page 277 ---
+API Version 2026-11-20 266
+
+--- Page 277 ---
 AWS Support
 User Guide
 Note
@@ -8915,7 +9247,9 @@ Alert Criteria
 Yellow: DB parameter groups have innodb_change_buﬀering parameter set to a low optimum
 value.
 Performance
-API Version 2026-11-20 268--- Page 279 ---
+API Version 2026-11-20 268
+
+--- Page 279 ---
 AWS Support
 User Guide
 Recommended Action
@@ -8977,7 +9311,9 @@ Report columns
 • Parameter Name
 • Recommended Value
 Performance
-API Version 2026-11-20 270--- Page 281 ---
+API Version 2026-11-20 270
+
+--- Page 281 ---
 AWS Support
 User Guide
 • Last Updated Time
@@ -9040,7 +9376,9 @@ Out-of-memory kills: When a process on the database host is stopped because of m
 reduction at the OS level, the Out Of Memory (OOM) kills counter increases.
 Excessive swapping: os.memory.swap.in and os.memory.swap.out metric values were high.
 Performance
-API Version 2026-11-20 272--- Page 283 ---
+API Version 2026-11-20 272
+
+--- Page 283 ---
 AWS Support
 User Guide
 Recommended Action
@@ -9105,7 +9443,9 @@ Report columns
 • Resource
 • Recommended Value
 Performance
-API Version 2026-11-20 274--- Page 285 ---
+API Version 2026-11-20 274
+
+--- Page 285 ---
 AWS Support
 User Guide
 • Engine Name
@@ -9165,7 +9505,9 @@ Note
 When a DB instance or DB cluster is stopped, you can view the Amazon RDS
 recommendations in Trusted Advisor for 3 to 5 days. After ﬁve days, the
 Performance
-API Version 2026-11-20 276--- Page 287 ---
+API Version 2026-11-20 276
+
+--- Page 287 ---
 AWS Support
 User Guide
 recommendations are not available in Trusted Advisor. To view the recommendations,
@@ -9229,7 +9571,9 @@ Report columns
 • Resource
 • DB Instance Class
 Performance
-API Version 2026-11-20 278--- Page 289 ---
+API Version 2026-11-20 278
+
+--- Page 289 ---
 AWS Support
 User Guide
 • Recommended Value
@@ -9293,7 +9637,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Performance
-API Version 2026-11-20 280--- Page 291 ---
+API Version 2026-11-20 280
+
+--- Page 291 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -9355,7 +9701,9 @@ Recommended Action
 Replace the listed CNAME resource record sets with alias resource record sets; see Choosing
 Between Alias and Non-Alias Resource Record Sets.
 Performance
-API Version 2026-11-20 282--- Page 293 ---
+API Version 2026-11-20 282
+
+--- Page 293 ---
 AWS Support
 User Guide
 You also need to change the record type from CNAME to A or AAAA, depending on the AWS
@@ -9420,7 +9768,9 @@ You can specify the minimum and maximum reserved concurrency limit using the
 concurrencyLimitLow and ConcurrencyLimitHigh parameters in your AWS Conﬁg rules.
 For more information, see Lambda function scaling.
 Performance
-API Version 2026-11-20 284--- Page 295 ---
+API Version 2026-11-20 284
+
+--- Page 295 ---
 AWS Support
 User Guide
 Note
@@ -9484,7 +9834,9 @@ Report columns
 • Region
 • Workload ARN
 Performance
-API Version 2026-11-20 286--- Page 297 ---
+API Version 2026-11-20 286
+
+--- Page 297 ---
 AWS Support
 User Guide
 • Workload Name
@@ -9547,7 +9899,9 @@ When you conﬁgure CloudFront to deliver your content, requests for your conten
 automatically routed to the nearest edge location where content is cached. This routing allows
 content to be delivered to your users with the best possible performance. A high ratio of data
 Performance
-API Version 2026-11-20 288--- Page 299 ---
+API Version 2026-11-20 288
+
+--- Page 299 ---
 AWS Support
 User Guide
 transferred out compared to the data stored in the bucket indicates that you could beneﬁt from
@@ -9614,7 +9968,9 @@ Report columns
 • Distribution ID
 • Distribution Domain Name
 Performance
-API Version 2026-11-20 290--- Page 301 ---
+API Version 2026-11-20 290
+
+--- Page 301 ---
 AWS Support
 User Guide
 • Cache Behavior Path Pattern
@@ -9678,7 +10034,9 @@ Check names
 • Amazon RDS Aurora storage encryption is turned oﬀ
 • Amazon RDS engine minor version upgrade is required
 Security
-API Version 2026-11-20 292--- Page 303 ---
+API Version 2026-11-20 292
+
+--- Page 303 ---
 AWS Support
 User Guide
 • Amazon RDS Public Snapshots
@@ -9745,7 +10103,9 @@ everywhere (0.0.0.0/0).
 • Yellow: Application Load Balancer security group allow inbound connections on ports that
 don't have a corresponding listener.
 Security
-API Version 2026-11-20 294--- Page 305 ---
+API Version 2026-11-20 294
+
+--- Page 305 ---
 AWS Support
 User Guide
 • Yellow: Target's security group allow inbound connections on the target control port from a
@@ -9812,7 +10172,9 @@ Report columns
 • Status
 • Region
 Security
-API Version 2026-11-20 296--- Page 307 ---
+API Version 2026-11-20 296
+
+--- Page 307 ---
 AWS Support
 User Guide
 • Resource
@@ -9876,7 +10238,9 @@ Note
 This check generates results based on the AMI used to launch the EC2 instance. It's
 possible for the current instance operating system to be diﬀerent from its launch AMI.
 Security
-API Version 2026-11-20 298--- Page 309 ---
+API Version 2026-11-20 298
+
+--- Page 309 ---
 AWS Support
 User Guide
 For example, if you launched an instance from a Windows Server 2016 AMI and later
@@ -9942,7 +10306,9 @@ Yellow: An Amazon EC2 instance has an Ubuntu version that will reach the end of 
 support in less than 6 months (Ubuntu 20.04 LTS, 20.04.1 LTS, 20.04.2 LTS, 20.04.3 LTS,
 20.04.4 LTS, 20.04.5 LTS, and 20.04.6 LTS).
 Security
-API Version 2026-11-20 300--- Page 311 ---
+API Version 2026-11-20 300
+
+--- Page 311 ---
 AWS Support
 User Guide
 Green: All Amazon EC2 instances are compliant.
@@ -10006,7 +10372,9 @@ When you make a snapshot public, you give all AWS accounts and users access to a
 on the snapshot. To share a snapshot only with speciﬁc users or accounts, mark the snapshot
 as private. Then, specify the user or accounts that you want to share the snapshot data with.
 Security
-API Version 2026-11-20 302--- Page 313 ---
+API Version 2026-11-20 302
+
+--- Page 313 ---
 AWS Support
 User Guide
 Note that if you have Block Public Access enabled in ‘block all sharing’ mode, then your public
@@ -10068,7 +10436,9 @@ instances in AWS Regions where Amazon RDS Recommendations isn't available. For
 information about regional availability, see Viewing and responding to Amazon RDS
 recommendations.
 Security
-API Version 2026-11-20 304--- Page 315 ---
+API Version 2026-11-20 304
+
+--- Page 315 ---
 AWS Support
 User Guide
 Check ID
@@ -10128,7 +10498,9 @@ Additional Resources
 We recommend that you maintain your database with the latest DB engine minor version as
 this version includes the latest security and functionality ﬁxes. The DB engine minor version
 Security
-API Version 2026-11-20 306--- Page 317 ---
+API Version 2026-11-20 306
+
+--- Page 317 ---
 AWS Support
 User Guide
 upgrades contain only the changes which are backward-compatible with earlier minor versions
@@ -10189,7 +10561,9 @@ running outside on an Amazon VPC.
 Check ID
 nNauJisYIT
 Security
-API Version 2026-11-20 308--- Page 319 ---
+API Version 2026-11-20 308
+
+--- Page 319 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -10253,7 +10627,9 @@ c1qf5bt006
 Alert Criteria
 Red: Amazon RDS resources don't have encryption enabled.
 Security
-API Version 2026-11-20 310--- Page 321 ---
+API Version 2026-11-20 310
+
+--- Page 321 ---
 AWS Support
 User Guide
 Recommended Action
@@ -10318,7 +10694,9 @@ For each MX record, checks for an associated TXT record that contains a valid SP
 TXT record value must start with “v=spf1". SPF record types are deprecated by the Internet
 Engineering Task Force (IETF). With Route 53, I'ts a best practice to use a TXT record instead of
 Security
-API Version 2026-11-20 312--- Page 323 ---
+API Version 2026-11-20 312
+
+--- Page 323 ---
 AWS Support
 User Guide
 an SPF record. Trusted Advisor reports this check as green when an MX record has at least one
@@ -10384,7 +10762,9 @@ Recommended action
 If a bucket allows open access, determine if open access is truly needed. For example to host a
 static website, you can use Amazon CloudFront to serve the content hosted on Amazon S3. See
 Security
-API Version 2026-11-20 314--- Page 325 ---
+API Version 2026-11-20 314
+
+--- Page 325 ---
 AWS Support
 User Guide
 Restricting access to an Amazon S3 origin in the Amazon CloudFront Developer Guide. When
@@ -10445,7 +10825,9 @@ Report columns
 • Input Parameters
 • Last Updated Time
 Security
-API Version 2026-11-20 316--- Page 327 ---
+API Version 2026-11-20 316
+
+--- Page 327 ---
 AWS Support
 User Guide
 Application Load Balancer Target Groups Encrypted Protocol
@@ -10511,7 +10893,9 @@ recovery points.
 The policy must include a "Deny" statement with backup:DeleteRecoveryPoint,
 backup:UpdateRecoveryPointLifecycle, and backup:PutBackupVaultAccessPolicy permissions.
 Security
-API Version 2026-11-20 318--- Page 329 ---
+API Version 2026-11-20 318
+
+--- Page 329 ---
 AWS Support
 User Guide
 For more information, see Set access policies on backup vaults.
@@ -10576,7 +10960,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Security
-API Version 2026-11-20 320--- Page 331 ---
+API Version 2026-11-20 320
+
+--- Page 331 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -10642,7 +11028,9 @@ Report columns
 • Reviewer Name
 • Workload Type
 Security
-API Version 2026-11-20 322--- Page 333 ---
+API Version 2026-11-20 322
+
+--- Page 333 ---
 AWS Support
 User Guide
 • Workload Started Date
@@ -10672,7 +11060,9 @@ This check reports the resources that are ﬂagged by the criteria and the total
 resources evaluated, including OK resources. The resources table lists only the ﬂagged
 resources.
 Security
-API Version 2026-11-20 323--- Page 334 ---
+API Version 2026-11-20 323
+
+--- Page 334 ---
 AWS Support
 User Guide
 Check ID
@@ -10706,7 +11096,9 @@ Report columns
 • Distribution Domain Name
 • Certiﬁcate Name
 Security
-API Version 2026-11-20 324--- Page 335 ---
+API Version 2026-11-20 324
+
+--- Page 335 ---
 AWS Support
 User Guide
 • Reason
@@ -10773,7 +11165,9 @@ weak cipher.
 • Yellow: A load balancer HTTPS listener is not conﬁgured with the recommended Security
 Policy.
 Security
-API Version 2026-11-20 326--- Page 337 ---
+API Version 2026-11-20 326
+
+--- Page 337 ---
 AWS Support
 User Guide
 • Green: A load balancer has at least one HTTPS listener AND all HTTPS listeners are conﬁgured
@@ -10838,7 +11232,9 @@ Checks popular code repositories for access keys that have been exposed to the p
 for irregular Amazon Elastic Compute Cloud (Amazon EC2) usage that could be the result of a
 compromised access key.
 Security
-API Version 2026-11-20 328--- Page 339 ---
+API Version 2026-11-20 328
+
+--- Page 339 ---
 AWS Support
 User Guide
 An access key consists of an access key ID and the corresponding secret access key. Exposed
@@ -10871,7 +11267,9 @@ Alert Criteria
 • Red: Potentially compromised – AWS has identiﬁed an access key ID and corresponding secret
 access key that have been exposed on the Internet and may have been compromised (used).
 Security
-API Version 2026-11-20 329--- Page 340 ---
+API Version 2026-11-20 329
+
+--- Page 340 ---
 AWS Support
 User Guide
 • Red: Exposed – AWS has identiﬁed an access key ID and corresponding secret access key that
@@ -10939,7 +11337,9 @@ IAM Access Analyzer External Access
 Description
 Checks if the IAM Access Analyzer external access at the account level is present.
 Security
-API Version 2026-11-20 331--- Page 342 ---
+API Version 2026-11-20 331
+
+--- Page 342 ---
 AWS Support
 User Guide
 IAM Access Analyzer external access analyzers help identify resources in your accounts that
@@ -11004,7 +11404,9 @@ Report columns
 • Password Policy
 • Uppercase
 Security
-API Version 2026-11-20 333--- Page 344 ---
+API Version 2026-11-20 333
+
+--- Page 344 ---
 AWS Support
 User Guide
 • Lowercase
@@ -11068,7 +11470,9 @@ If this is a member account in AWS Organizations: Log in to your management acco
 enable the root access management feature in IAM, and remove your root user credentials from
 this member account. See Centralize root access for member accounts.
 Security
-API Version 2026-11-20 335--- Page 346 ---
+API Version 2026-11-20 335
+
+--- Page 346 ---
 AWS Support
 User Guide
 If this is a standalone or management account in AWS Organizations: Log in to your root
@@ -11132,7 +11536,9 @@ Alert Criteria
 4333, 5432, or 5500.
 • Yellow: Security Group provides unrestricted access to any other port.
 Security
-API Version 2026-11-20 337--- Page 348 ---
+API Version 2026-11-20 337
+
+--- Page 348 ---
 AWS Support
 User Guide
 Recommended Action
@@ -11196,7 +11602,9 @@ Review and delete unused security groups. You can use AWS Firewall Manager to ce
 conﬁgure and manage security groups at scale across AWS accounts, For more information, see
 the AWS Firewall Manager documentation.
 Security
-API Version 2026-11-20 339--- Page 350 ---
+API Version 2026-11-20 339
+
+--- Page 350 ---
 AWS Support
 User Guide
 Consider using Systems Manager Sessions Manager for SSH (Port 22) and RDP (Port 3389)
@@ -11262,7 +11670,9 @@ number of AZs
 • Amazon RDS DB instances have storage autoscaling turned oﬀ
 • Amazon RDS DB instances not using Multi-AZ deployment
 Fault tolerance
-API Version 2026-11-20 341--- Page 352 ---
+API Version 2026-11-20 341
+
+--- Page 352 ---
 AWS Support
 User Guide
 • Amazon RDS DiskQueueDepth
@@ -11329,7 +11739,9 @@ User Guide
 • ActiveMQ Availability Zone Redundancy
 • RabbitMQ Availability Zone Redundancy
 Fault tolerance
-API Version 2026-11-20 343--- Page 354 ---
+API Version 2026-11-20 343
+
+--- Page 354 ---
 AWS Support
 User Guide
 ALB Multi-AZ
@@ -11392,7 +11804,9 @@ AWS Config Managed Rule: aurora-mysql-backtracking-enabled
 Alert Criteria
 Yellow: Amazon Aurora MySQL clusters backtracking is not enabled.
 Fault tolerance
-API Version 2026-11-20 345--- Page 356 ---
+API Version 2026-11-20 345
+
+--- Page 356 ---
 AWS Support
 User Guide
 Recommended Action
@@ -11456,7 +11870,9 @@ AWS Config Managed Rule: cloudfront-origin-failover-enabled
 Alert Criteria
 Yellow: Amazon CloudFront origin failover is not enabled.
 Fault tolerance
-API Version 2026-11-20 347--- Page 358 ---
+API Version 2026-11-20 347
+
+--- Page 358 ---
 AWS Support
 User Guide
 Recommended Action
@@ -11520,7 +11936,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Fault tolerance
-API Version 2026-11-20 349--- Page 360 ---
+API Version 2026-11-20 349
+
+--- Page 360 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -11583,7 +12001,9 @@ Report columns
 • Input Parameters
 • Last Updated Time
 Fault tolerance
-API Version 2026-11-20 351--- Page 362 ---
+API Version 2026-11-20 351
+
+--- Page 362 ---
 AWS Support
 User Guide
 Amazon DynamoDB Table Not Included in Backup Plan
@@ -11644,7 +12064,9 @@ include or exclude one or more resources from your Trusted Advisor results.
 Check ID
 c18d2gz106
 Fault tolerance
-API Version 2026-11-20 353--- Page 364 ---
+API Version 2026-11-20 353
+
+--- Page 364 ---
 AWS Support
 User Guide
 Source
@@ -11706,7 +12128,9 @@ Description
 Checks if your Amazon EC2 Auto Scaling groups that are associated with a Classic Load Balancer
 are using Elastic Load Balancing health checks. The default health checks for an Auto Scaling
 Fault tolerance
-API Version 2026-11-20 355--- Page 366 ---
+API Version 2026-11-20 355
+
+--- Page 366 ---
 AWS Support
 User Guide
 group are Amazon EC2 status checks only. If an instance fails these status checks, it is marked
@@ -11769,7 +12193,9 @@ AWS Conﬁg Managed Rule: autoscaling-capacity-rebalancing
 Alert Criteria
 Yellow: Amazon EC2 Auto Scaling group capacity rebalancing is not enabled.
 Fault tolerance
-API Version 2026-11-20 357--- Page 368 ---
+API Version 2026-11-20 357
+
+--- Page 368 ---
 AWS Support
 User Guide
 Recommended Action
@@ -11835,7 +12261,9 @@ diﬀerence between the highest and lowest instance counts in utilized Availabil
 greater than 20%).
 • Red: The Region has instances only in a single Availability Zone.
 Fault tolerance
-API Version 2026-11-20 359--- Page 370 ---
+API Version 2026-11-20 359
+
+--- Page 370 ---
 AWS Support
 User Guide
 Recommended Action
@@ -11899,7 +12327,9 @@ the 5 most recent revisions per task deﬁnition family, conﬁgured with the AW
 driver in blocking mode. A driver conﬁgured in the blocking mode risks system availability.
 This check does not consider account-level driver conﬁguration settings.
 Fault tolerance
-API Version 2026-11-20 361--- Page 372 ---
+API Version 2026-11-20 361
+
+--- Page 372 ---
 AWS Support
 User Guide
 Note
@@ -11963,7 +12393,9 @@ Report columns
 • Region
 • ECS Cluster Name/ECS Service Name
 Fault tolerance
-API Version 2026-11-20 363--- Page 374 ---
+API Version 2026-11-20 363
+
+--- Page 374 ---
 AWS Support
 User Guide
 • Number of Availability Zones
@@ -12027,7 +12459,9 @@ c1dfprch01
 Alert criteria
 • Yellow: File system has 1 mount target created in a single Availability Zone.
 Fault tolerance
-API Version 2026-11-20 365--- Page 376 ---
+API Version 2026-11-20 365
+
+--- Page 376 ---
 AWS Support
 User Guide
 Green: File system has 2 or more mount targets created in multiple Availability Zones.
@@ -12091,7 +12525,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Fault tolerance
-API Version 2026-11-20 367--- Page 378 ---
+API Version 2026-11-20 367
+
+--- Page 378 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -12153,7 +12589,9 @@ Report columns
 • Cluster Name
 • Last Updated Time
 Fault tolerance
-API Version 2026-11-20 369--- Page 380 ---
+API Version 2026-11-20 369
+
+--- Page 380 ---
 AWS Support
 User Guide
 Amazon MemoryDB Multi-AZ clusters
@@ -12217,7 +12655,9 @@ Description
 Checks the number of Availability Zones (AZs) for your Amazon MSK provisioned cluster. The
 Amazon MSK cluster is formed of several brokers that work together and distribute the data
 Fault tolerance
-API Version 2026-11-20 371--- Page 382 ---
+API Version 2026-11-20 371
+
+--- Page 382 ---
 AWS Support
 User Guide
 and load. Production might be interrupted during maintenance or broker issues in a 2-AZ
@@ -12281,7 +12721,9 @@ Report columns
 • Resource
 • AWS Conﬁg Rule
 Fault tolerance
-API Version 2026-11-20 373--- Page 384 ---
+API Version 2026-11-20 373
+
+--- Page 384 ---
 AWS Support
 User Guide
 • Input Parameters
@@ -12342,7 +12784,9 @@ Make sure that Amazon RDS instances have automated backup conﬁgured either by 
 retention period greater than 0 in Amazon RDS or by creating a continuous backup plan using
 AWS Backup.
 Fault tolerance
-API Version 2026-11-20 375--- Page 386 ---
+API Version 2026-11-20 375
+
+--- Page 386 ---
 AWS Support
 User Guide
 Additional Resources
@@ -12405,7 +12849,9 @@ Description
 The DB clusters are currently in a single Availability Zone. Use multiple Availability Zones to
 improve the availability.
 Fault tolerance
-API Version 2026-11-20 377--- Page 388 ---
+API Version 2026-11-20 377
+
+--- Page 388 ---
 AWS Support
 User Guide
 Note
@@ -12467,7 +12913,9 @@ management console.
 Check ID
 c1qf5bt018
 Fault tolerance
-API Version 2026-11-20 379--- Page 390 ---
+API Version 2026-11-20 379
+
+--- Page 390 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -12531,7 +12979,9 @@ Report columns
 • Resource
 • AWS Conﬁg Rule
 Fault tolerance
-API Version 2026-11-20 381--- Page 392 ---
+API Version 2026-11-20 381
+
+--- Page 392 ---
 AWS Support
 User Guide
 • Input Parameters
@@ -12592,7 +13042,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Fault tolerance
-API Version 2026-11-20 383--- Page 394 ---
+API Version 2026-11-20 383
+
+--- Page 394 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -12655,7 +13107,9 @@ decreased below an operationally reasonable threshold.
 Check ID
 Cmsvnj8db2
 Fault tolerance
-API Version 2026-11-20 385--- Page 396 ---
+API Version 2026-11-20 385
+
+--- Page 396 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -12713,7 +13167,9 @@ Report columns
 • Recommended Value
 • Last Updated Time
 Fault tolerance
-API Version 2026-11-20 387--- Page 398 ---
+API Version 2026-11-20 387
+
+--- Page 398 ---
 AWS Support
 User Guide
 Amazon RDS innodb_default_row_format parameter setting is unsafe
@@ -12774,7 +13230,9 @@ For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations pl
 customers, you can use the BatchUpdateRecommendationResourceExclusion API to
 include or exclude one or more resources from your Trusted Advisor results.
 Fault tolerance
-API Version 2026-11-20 389--- Page 400 ---
+API Version 2026-11-20 389
+
+--- Page 400 ---
 AWS Support
 User Guide
 Note
@@ -12837,7 +13295,9 @@ recommendations in Trusted Advisor for 3 to 5 days. After ﬁve days, the
 recommendations are not available in Trusted Advisor. To view the recommendations,
 open the Amazon RDS console, and then choose Recommendations.
 Fault tolerance
-API Version 2026-11-20 391--- Page 402 ---
+API Version 2026-11-20 391
+
+--- Page 402 ---
 AWS Support
 User Guide
 If you delete a DB instance or DB cluster, then recommendations associated with
@@ -12900,7 +13360,9 @@ Amazon RDS Not In AWS Backup Plan
 Description
 Checks if your Amazon RDS DB instances are included in a backup plan in AWS Backup.
 Fault tolerance
-API Version 2026-11-20 393--- Page 404 ---
+API Version 2026-11-20 393
+
+--- Page 404 ---
 AWS Support
 User Guide
 AWS Backup is a fully managed backup service that makes it easy to centralize and automate
@@ -12961,7 +13423,9 @@ management console.
 Check ID
 c1qf5bt035
 Fault tolerance
-API Version 2026-11-20 395--- Page 406 ---
+API Version 2026-11-20 395
+
+--- Page 406 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -13025,7 +13489,9 @@ For more information, see the following resources:
 • Enabling automated backups
 • Demystifying Amazon RDS backup storage costs
 Fault tolerance
-API Version 2026-11-20 397--- Page 408 ---
+API Version 2026-11-20 397
+
+--- Page 408 ---
 AWS Support
 User Guide
 Report columns
@@ -13088,7 +13554,9 @@ RDS DB Cluster has no Multi-AZ replication enabled
 Description
 Checks if your Amazon RDS DB clusters have Multi-AZ replication enabled.
 Fault tolerance
-API Version 2026-11-20 399--- Page 410 ---
+API Version 2026-11-20 399
+
+--- Page 410 ---
 AWS Support
 User Guide
 A Multi-AZ DB cluster has a writer DB instance and two reader DB instances in three separate
@@ -13149,7 +13617,9 @@ c18d2gz156
 Source
 AWS Config Managed Rule: rds-multi-az-support
 Fault tolerance
-API Version 2026-11-20 401--- Page 412 ---
+API Version 2026-11-20 401
+
+--- Page 412 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -13215,7 +13685,9 @@ When the synchronous_commit parameter is turned oﬀ, data can be lost in a data
 The durability of the database is at risk.
 We recommend that you turn on the synchronous_commit parameter.
 Fault tolerance
-API Version 2026-11-20 403--- Page 414 ---
+API Version 2026-11-20 403
+
+--- Page 414 ---
 AWS Support
 User Guide
 Note
@@ -13278,7 +13750,9 @@ include or exclude one or more resources from your Trusted Advisor results.
 Check ID
 c18d2gz135
 Fault tolerance
-API Version 2026-11-20 405--- Page 416 ---
+API Version 2026-11-20 405
+
+--- Page 416 ---
 AWS Support
 User Guide
 Source
@@ -13340,7 +13814,9 @@ When Amazon Route 53 health checks determine that the primary resource is unhea
 Amazon Route 53 responds to queries with a secondary, backup resource record set. You must
 create correctly conﬁgured primary and secondary resource record sets for failover to work.
 Fault tolerance
-API Version 2026-11-20 407--- Page 418 ---
+API Version 2026-11-20 407
+
+--- Page 418 ---
 AWS Support
 User Guide
 Hosted zones created by AWS services won't appear in your check results.
@@ -13404,7 +13880,9 @@ Amazon Route 53 Health Checks and DNS Failover
 Report columns
 • Status
 Fault tolerance
-API Version 2026-11-20 409--- Page 420 ---
+API Version 2026-11-20 409
+
+--- Page 420 ---
 AWS Support
 User Guide
 • Hosted Zone Name
@@ -13469,7 +13947,9 @@ Additional Resources
 we recommend that you create at least one more network interface than you need, to make
 sure you have additional capacity available for handling possible traﬃc surges. The additional
 Fault tolerance
-API Version 2026-11-20 411--- Page 422 ---
+API Version 2026-11-20 411
+
+--- Page 422 ---
 AWS Support
 User Guide
 network interface also ensures availability during service operations like maintenance or
@@ -13534,7 +14014,9 @@ Rules can also be conﬁgured to remove versions of your objects after a speci�
 You can also require multi-factor authentication (MFA) for any object deletions or conﬁguration
 changes to your buckets.
 Fault tolerance
-API Version 2026-11-20 413--- Page 424 ---
+API Version 2026-11-20 413
+
+--- Page 424 ---
 AWS Support
 User Guide
 Versioning can't be deactivated after it has been enabled. However, it can be suspended, which
@@ -13601,7 +14083,9 @@ Availability Zones.
 Additional Resources
 Availability Zones for your Application Load Balancer
 Fault tolerance
-API Version 2026-11-20 415--- Page 426 ---
+API Version 2026-11-20 415
+
+--- Page 426 ---
 AWS Support
 User Guide
 Availability Zones (Elastic Load Balancing)
@@ -13668,7 +14152,9 @@ Report columns
 • Load Balancer Associated
 • Health Check
 Fault tolerance
-API Version 2026-11-20 417--- Page 428 ---
+API Version 2026-11-20 417
+
+--- Page 428 ---
 AWS Support
 User Guide
 Auto Scaling Group Resources
@@ -13700,7 +14186,9 @@ Started With Auto Scaling Using the Console.
 If the AMI has been deleted, then create a new launch conﬁguration or launch template version
 using a valid AMI and associate it with an Auto Scaling group. For information on how to create
 Fault tolerance
-API Version 2026-11-20 418--- Page 429 ---
+API Version 2026-11-20 418
+
+--- Page 429 ---
 AWS Support
 User Guide
 a new launch conﬁguration, see Create a launch conﬁguration in the Amazon EC2 Auto Scaling
@@ -13764,7 +14252,9 @@ Description
 Checks the resilience of the Direct Connect used to connect your on-premises to each Direct
 Connect gateway or virtual private gateway.
 Fault tolerance
-API Version 2026-11-20 420--- Page 431 ---
+API Version 2026-11-20 420
+
+--- Page 431 ---
 AWS Support
 User Guide
 This check alerts you if any Direct Connect gateway or virtual private gateway isn't conﬁgured
@@ -13826,7 +14316,9 @@ include or exclude one or more resources from your Trusted Advisor results.
 Check ID
 c18d2gz182
 Fault tolerance
-API Version 2026-11-20 422--- Page 433 ---
+API Version 2026-11-20 422
+
+--- Page 433 ---
 AWS Support
 User Guide
 Source
@@ -13889,7 +14381,9 @@ Checks the $LATEST version of VPC-enabled Lambda functions that are vulnerable t
 interruption in a single Availability Zone. It’s a best practice that VPC-enabled functions are
 connected to multiple Availability Zones for high availability.
 Fault tolerance
-API Version 2026-11-20 424--- Page 435 ---
+API Version 2026-11-20 424
+
+--- Page 435 ---
 AWS Support
 User Guide
 Note
@@ -13979,7 +14473,9 @@ Report columns
 • AppComponent Name
 • Last Updated Time
 Fault tolerance
-API Version 2026-11-20 427--- Page 438 ---
+API Version 2026-11-20 427
+
+--- Page 438 ---
 AWS Support
 User Guide
 AWS Resilience Hub policy breached
@@ -14040,7 +14536,9 @@ Recommended Action
 Sign in to the Resilience Hub console and run an assessment for your application. Review the
 recommendations to improve the resilience score.
 Fault tolerance
-API Version 2026-11-20 429--- Page 440 ---
+API Version 2026-11-20 429
+
+--- Page 440 ---
 AWS Support
 User Guide
 Additional Resources
@@ -14100,7 +14598,9 @@ include or exclude one or more resources from your Trusted Advisor results.
 Check ID
 c18d2gz123
 Fault tolerance
-API Version 2026-11-20 431--- Page 442 ---
+API Version 2026-11-20 431
+
+--- Page 442 ---
 AWS Support
 User Guide
 Source
@@ -14163,7 +14663,9 @@ region calls to the AWS STS global endpoint in the US East (N. Virginia) Region.
 the steps in the blog post How to use Regional AWS STS endpoints, you can reconﬁgure your
 workloads to use the Regional STS endpoint.
 Fault tolerance
-API Version 2026-11-20 433--- Page 444 ---
+API Version 2026-11-20 433
+
+--- Page 444 ---
 AWS Support
 User Guide
 Status
@@ -14312,7 +14814,9 @@ Availability Zones that you enable for your load balancer. If one Availability Z
 an outage, then load balancer nodes automatically forward requests to the healthy registered
 instances in one or more Availability Zones.
 Fault tolerance
-API Version 2026-11-20 436--- Page 447 ---
+API Version 2026-11-20 436
+
+--- Page 447 ---
 AWS Support
 User Guide
 You can adjust the minimum number of Availability Zones using the minAvailabilityZones
@@ -14378,7 +14882,9 @@ Checks the target groups’ target distribution across Availability Zones (AZs) 
 Balancer (ALB), Network Load Balancer (NLB), and Gateway Load Balancer (GWLB).
 This check excludes the following:
 Fault tolerance
-API Version 2026-11-20 438--- Page 449 ---
+API Version 2026-11-20 438
+
+--- Page 449 ---
 AWS Support
 User Guide
 • Load balancers conﬁgured with a single Availability Zone (AZ).
@@ -14447,7 +14953,9 @@ Report columns
 • Status
 • Region
 Fault tolerance
-API Version 2026-11-20 440--- Page 451 ---
+API Version 2026-11-20 440
+
+--- Page 451 ---
 AWS Support
 User Guide
 • Cross AZ Subnet Id List
@@ -14514,7 +15022,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Fault tolerance
-API Version 2026-11-20 442--- Page 453 ---
+API Version 2026-11-20 442
+
+--- Page 453 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -14545,7 +15055,9 @@ Report columns
 • Subnet ID
 • Route Table ID
 Fault tolerance
-API Version 2026-11-20 443--- Page 454 ---
+API Version 2026-11-20 443
+
+--- Page 454 ---
 AWS Support
 User Guide
 • NAT ARN
@@ -14611,7 +15123,9 @@ workloads from other AZs using the Network Firewall for traﬃc inspection. It�
 conﬁgure your Network Firewalls in multiple AZs in the same Region to mprove your workload
 availability.
 Fault tolerance
-API Version 2026-11-20 445--- Page 456 ---
+API Version 2026-11-20 445
+
+--- Page 456 ---
 AWS Support
 User Guide
 Check ID
@@ -14676,7 +15190,9 @@ Report columns
 • Input Parameters
 • Last Updated Time
 Fault tolerance
-API Version 2026-11-20 447--- Page 458 ---
+API Version 2026-11-20 447
+
+--- Page 458 ---
 AWS Support
 User Guide
 NLB - Internet-facing resource in private subnet
@@ -14740,7 +15256,9 @@ c1dfprch09
 Alert Criteria
 Yellow: NLB is in a single AZ.
 Fault tolerance
-API Version 2026-11-20 449--- Page 460 ---
+API Version 2026-11-20 449
+
+--- Page 460 ---
 AWS Support
 User Guide
 Green: NLB has two or more AZs.
@@ -14803,7 +15321,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Fault tolerance
-API Version 2026-11-20 451--- Page 462 ---
+API Version 2026-11-20 451
+
+--- Page 462 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -14865,7 +15385,9 @@ Report columns
 • Is Multi AZ
 • Last Updated Time
 Fault tolerance
-API Version 2026-11-20 453--- Page 464 ---
+API Version 2026-11-20 453
+
+--- Page 464 ---
 AWS Support
 User Guide
 VPN Tunnel Redundancy
@@ -14928,7 +15450,9 @@ Report columns
 • ActiveMQ Broker ID
 • Broker Engine Type
 Fault tolerance
-API Version 2026-11-20 455--- Page 466 ---
+API Version 2026-11-20 455
+
+--- Page 466 ---
 AWS Support
 User Guide
 • Deployment Mode
@@ -14989,7 +15513,9 @@ recently increased, you might temporarily see utilization that exceeds the quota
 Check names
 • Auto Scaling Groups
 Service limits
-API Version 2026-11-20 457--- Page 468 ---
+API Version 2026-11-20 457
+
+--- Page 468 ---
 AWS Support
 User Guide
 • Auto Scaling Launch Conﬁgurations
@@ -15083,7 +15609,9 @@ reads per AWS account.
 Check ID
 6gtQddfEw6
 Service limits
-API Version 2026-11-20 460--- Page 471 ---
+API Version 2026-11-20 460
+
+--- Page 471 ---
 AWS Support
 User Guide
 Additional Resources
@@ -15196,7 +15724,9 @@ Checks for usage that is more than 80% of the EC2 Reserved Instance leases quota
 Check ID
 iH7PP0l7J9
 Service limits
-API Version 2026-11-20 464--- Page 475 ---
+API Version 2026-11-20 464
+
+--- Page 475 ---
 AWS Support
 User Guide
 Additional Resources
@@ -15304,7 +15834,9 @@ bW7HH0l7J9
 Additional Resources
 Kinesis quotas
 Service limits
-API Version 2026-11-20 468--- Page 479 ---
+API Version 2026-11-20 468
+
+--- Page 479 ---
 AWS Support
 User Guide
 Lambda Code Storage Usage
@@ -15390,7 +15922,9 @@ jEECYg2YVU
 Additional Resources
 Amazon RDS quotas
 Service limits
-API Version 2026-11-20 471--- Page 482 ---
+API Version 2026-11-20 471
+
+--- Page 482 ---
 AWS Support
 User Guide
 RDS DB Security Groups
@@ -15497,7 +16031,9 @@ ty3xfcdfMr
 Additional Resources
 Route 53 quotas
 Service limits
-API Version 2026-11-20 475--- Page 486 ---
+API Version 2026-11-20 475
+
+--- Page 486 ---
 AWS Support
 User Guide
 Route 53 Traﬃc Policies
@@ -15588,7 +16124,9 @@ Amazon API Gateway Not Logging Execution Logs
 Description
 Checks if Amazon API Gateway has CloudWatch Logs turned on at the desired logging level.
 Operational Excellence
-API Version 2026-11-20 478--- Page 489 ---
+API Version 2026-11-20 478
+
+--- Page 489 ---
 AWS Support
 User Guide
 Turn on CloudWatch logging for REST API methods or WebSocket API routes in Amazon API
@@ -15651,7 +16189,9 @@ c18d2gz126
 Source
 AWS Config Managed Rule: api-gw-xray-enabled
 Operational Excellence
-API Version 2026-11-20 480--- Page 491 ---
+API Version 2026-11-20 480
+
+--- Page 491 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -15711,7 +16251,9 @@ Report columns
 • Input Parameters
 • Last Updated Time
 Operational Excellence
-API Version 2026-11-20 482--- Page 493 ---
+API Version 2026-11-20 482
+
+--- Page 493 ---
 AWS Support
 User Guide
 Amazon CloudWatch Alarm Action is Disabled
@@ -15773,7 +16315,9 @@ c18d2gz145
 Source
 AWS Config Managed Rule: ec2-instance-managed-by-systems-manager
 Operational Excellence
-API Version 2026-11-20 484--- Page 495 ---
+API Version 2026-11-20 484
+
+--- Page 495 ---
 AWS Support
 User Guide
 Alert Criteria
@@ -15833,7 +16377,9 @@ Amazon ECS clusters with Container Insights disabled
 Description
 Checks if Amazon CloudWatch Container Insights is turned on for your Amazon ECS clusters.
 Operational Excellence
-API Version 2026-11-20 486--- Page 497 ---
+API Version 2026-11-20 486
+
+--- Page 497 ---
 AWS Support
 User Guide
 CloudWatch Container Insights collects, aggregates, and summarizes metrics and logs from
@@ -15896,7 +16442,9 @@ Recommended Action
 Consider specifying the log driver conﬁguration in container deﬁnition to send log information
 to CloudWatch Logs or a diﬀerent logging driver.
 Operational Excellence
-API Version 2026-11-20 488--- Page 499 ---
+API Version 2026-11-20 488
+
+--- Page 499 ---
 AWS Support
 User Guide
 For more information, see LogConﬁguration.
@@ -15957,7 +16505,9 @@ Amazon RDS DB instances in the clusters with heterogeneous parameter groups
 Description
 We recommend that all of the DB instances in the DB cluster use the same DB parameter group.
 Operational Excellence
-API Version 2026-11-20 490--- Page 501 ---
+API Version 2026-11-20 490
+
+--- Page 501 ---
 AWS Support
 User Guide
 Note
@@ -16018,7 +16568,9 @@ If you delete a DB instance or DB cluster, then recommendations associated with
 those instances or clusters are not available in Trusted Advisor or the Amazon RDS
 management console.
 Operational Excellence
-API Version 2026-11-20 492--- Page 503 ---
+API Version 2026-11-20 492
+
+--- Page 503 ---
 AWS Support
 User Guide
 Check ID
@@ -16081,7 +16633,9 @@ Report columns
 • Resource
 • Recommended Value
 Operational Excellence
-API Version 2026-11-20 494--- Page 505 ---
+API Version 2026-11-20 494
+
+--- Page 505 ---
 AWS Support
 User Guide
 • Engine Name
@@ -16141,7 +16695,9 @@ Note
 Results for this check are automatically refreshed several times daily, and refresh
 requests are not allowed. It might take a few hours for changes to appear.
 Operational Excellence
-API Version 2026-11-20 496--- Page 507 ---
+API Version 2026-11-20 496
+
+--- Page 507 ---
 AWS Support
 User Guide
 For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations plan
@@ -16206,7 +16762,9 @@ same owner as the source bucket. See Managing Bucket Logging.
 Additional Resources
 Working with buckets
 Operational Excellence
-API Version 2026-11-20 498--- Page 509 ---
+API Version 2026-11-20 498
+
+--- Page 509 ---
 AWS Support
 User Guide
 Server access logging
@@ -16269,7 +16827,9 @@ Checks if Amazon SNS topics have message delivery status logging turned on.
 Conﬁgure Amazon SNS topics for logging message delivery status to help provide better
 operational insights. For example, message delivery logging veriﬁes if a message was delivered
 Operational Excellence
-API Version 2026-11-20 500--- Page 511 ---
+API Version 2026-11-20 500
+
+--- Page 511 ---
 AWS Support
 User Guide
 to a particular Amazon SNS endpoint. And, it also helps identify the response sent from the
@@ -16331,7 +16891,9 @@ Report columns
 • AWS Conﬁg Rule
 • Input Parameters
 Operational Excellence
-API Version 2026-11-20 502--- Page 513 ---
+API Version 2026-11-20 502
+
+--- Page 513 ---
 AWS Support
 User Guide
 • Last Updated Time
@@ -16394,7 +16956,9 @@ For AWS Business Support+, AWS Enterprise Support, or AWS Uniﬁed Operations pl
 customers, you can use the BatchUpdateRecommendationResourceExclusion API to
 include or exclude one or more resources from your Trusted Advisor results.
 Operational Excellence
-API Version 2026-11-20 504--- Page 515 ---
+API Version 2026-11-20 504
+
+--- Page 515 ---
 AWS Support
 User Guide
 Check ID
@@ -16453,7 +17017,9 @@ Report columns
 • Input Parameters
 • Last Updated Time
 Operational Excellence
-API Version 2026-11-20 506--- Page 517 ---
+API Version 2026-11-20 506
+
+--- Page 517 ---
 AWS Support
 User Guide
 AWS CodeBuild Project Logging
@@ -16514,7 +17080,9 @@ Alert Criteria
 Yellow: AWS CodeDeploy automatic deployment rollback and deployment monitoring are not
 enabled.
 Operational Excellence
-API Version 2026-11-20 508--- Page 519 ---
+API Version 2026-11-20 508
+
+--- Page 519 ---
 AWS Support
 User Guide
 Recommended Action
@@ -16575,7 +17143,9 @@ Report columns
 • Input Parameters
 • Last Updated Time
 Operational Excellence
-API Version 2026-11-20 510--- Page 521 ---
+API Version 2026-11-20 510
+
+--- Page 521 ---
 AWS Support
 User Guide
 AWS Elastic Beanstalk Enhanced Health Reporting is not Conﬁgured
@@ -16636,7 +17206,9 @@ include or exclude one or more resources from your Trusted Advisor results.
 Check ID
 c18d2gz177
 Operational Excellence
-API Version 2026-11-20 512--- Page 523 ---
+API Version 2026-11-20 512
+
+--- Page 523 ---
 AWS Support
 User Guide
 Source
@@ -16699,7 +17271,9 @@ Description
 Checks if the status of the AWS Systems Manager association compliance is COMPLIANT or
 NON_COMPLIANT after the association execution on the instance.
 Operational Excellence
-API Version 2026-11-20 514--- Page 525 ---
+API Version 2026-11-20 514
+
+--- Page 525 ---
 AWS Support
 User Guide
 State Manager, a capability of AWS Systems Manager, is a secure and scalable conﬁguration
@@ -16762,7 +17336,9 @@ Yellow: AWS CloudTrail is not set up with CloudWatch Logs integration.
 Recommended Action
 Conﬁgure CloudTrail trails to send log events to CloudWatch Logs.
 Operational Excellence
-API Version 2026-11-20 516--- Page 527 ---
+API Version 2026-11-20 516
+
+--- Page 527 ---
 AWS Support
 User Guide
 For more information, see Creating CloudWatch alarms for CloudTrail events: examples.
@@ -16827,7 +17403,9 @@ that is conﬁgured with a compatible driver.
 For Nitro system version 5 and later based instances, the minimum driver versions in the
 Amazon EC2 Instance Types guide are required. AWS recommends upgrading to the latest
 Operational Excellence
-API Version 2026-11-20 518--- Page 529 ---
+API Version 2026-11-20 518
+
+--- Page 529 ---
 AWS Support
 User Guide
 ENA driver version to beneﬁt from performance improvements, bug ﬁxes, and security
@@ -16891,7 +17469,9 @@ accidental deletion of a database instance. Deletion protection also helps meet 
 compliance requirements and ensure business continuity.
 For more information, see Deletion protection for Aurora clusters.
 Operational Excellence
-API Version 2026-11-20 520--- Page 531 ---
+API Version 2026-11-20 520
+
+--- Page 531 ---
 AWS Support
 User Guide
 Note
@@ -16953,7 +17533,9 @@ Note
 If you use the Trusted Advisor console or the AWS Support API, deprecated checks won't
 appear in check results. If you use a deprecated check, such as specifying the check ID in
 Change log for AWS Trusted Advisor
-API Version 2026-11-20 522--- Page 533 ---
+API Version 2026-11-20 522
+
+--- Page 533 ---
 AWS Support
 User Guide
 an AWS Support API operation or your code, then you receive API call errors. Remove these
@@ -17053,7 +17635,9 @@ Permissions
 Updated the Alert criteria
 section.
 Change log for AWS Trusted Advisor
-API Version 2026-11-20 524--- Page 535 ---
+API Version 2026-11-20 524
+
+--- Page 535 ---
 AWS Support
 User Guide
 Change date
@@ -17185,7 +17769,9 @@ global endpoint usage across
 AWS Regions
 New check
 Change log for AWS Trusted Advisor
-API Version 2026-11-20 527--- Page 538 ---
+API Version 2026-11-20 527
+
+--- Page 538 ---
 AWS Support
 User Guide
 Change date
@@ -17325,7 +17911,9 @@ should be integrated with Amazon Simple
 Notiﬁcation Service (SNS)
 Hs4Ma3G245
 Older updates
-API Version 2026-11-20 530--- Page 541 ---
+API Version 2026-11-20 530
+
+--- Page 541 ---
 AWS Support
 User Guide
 Check name
@@ -17396,7 +17984,9 @@ Trusted Advisor added 1 new check on November 22, 2024:
 Updated 3 checks
 Trusted Advisor updated 3 checks on November 7, 2024:
 Updated the Auto Scaling Group Resources check
-API Version 2026-11-20 532--- Page 543 ---
+API Version 2026-11-20 532
+
+--- Page 543 ---
 AWS Support
 User Guide
 • b92b83d667 - ELB Target Imbalance
@@ -17452,7 +18042,9 @@ Trusted Advisor updated the 1 fault tolerance check and 1 security on August 12,
 • Amazon RDS engine minor version upgrade is required
 For more information, see the AWS Trusted Advisor check reference.
 Updated 1 Security check and added 1 Security check
-API Version 2026-11-20 534--- Page 545 ---
+API Version 2026-11-20 534
+
+--- Page 545 ---
 AWS Support
 User Guide
 Updated 9 checks
@@ -17506,7 +18098,9 @@ Trusted Advisor added 1 Fault Tolerance check on January 31, 2024:
 • Direct Connect Location Resiliency
 For more information, see the AWS Trusted Advisor check reference.
 Removed fault tolerance checks
-API Version 2026-11-20 536--- Page 547 ---
+API Version 2026-11-20 536
+
+--- Page 547 ---
 AWS Support
 User Guide
 Updated fault tolerance check
@@ -17561,7 +18155,9 @@ Advisor recommendations for your account or all the linked accounts within a pay
 Enterprise Support customers with access to management or delegated administrator accounts can
 additionally programmatically retrieve prioritized recommendations across their organization.
 New fault tolerance and cost optimization checks
-API Version 2026-11-20 538--- Page 549 ---
+API Version 2026-11-20 538
+
+--- Page 549 ---
 AWS Support
 User Guide
 The new Trusted Advisor APIs will replace the 3 functionalities previously oﬀered through AWS
@@ -17625,7 +18221,9 @@ New fault tolerance checks
 Trusted Advisor added the following checks on May 16, 2023.
 • NAT Gateway AZ Independence
 New service limits check
-API Version 2026-11-20 540--- Page 551 ---
+API Version 2026-11-20 540
+
+--- Page 551 ---
 AWS Support
 User Guide
 • Single AZ Application Check
@@ -17682,7 +18280,9 @@ For more information, see the following sections in the Troubleshooting topic:
 New fault tolerance checks for AWS Resilience Hub
 Trusted Advisor added the following checks on November 17, 2022.
 Updates to the Trusted Advisor integration with AWS Security Hub CSPM
-API Version 2026-11-20 542--- Page 553 ---
+API Version 2026-11-20 542
+
+--- Page 553 ---
 AWS Support
 User Guide
 • AWS Resilience Hub policy breached
@@ -17751,7 +18351,9 @@ Optimizer for Trusted Advisor checks.
 Updates to the Exposed Access Keys check
 Trusted Advisor updated the following check on April 25, 2022.
 Added Security Hub CSPM checks to Trusted Advisor
-API Version 2026-11-20 544--- Page 555 ---
+API Version 2026-11-20 544
+
+--- Page 555 ---
 AWS Support
 User Guide
 Check name
@@ -17831,7 +18433,9 @@ Recover > Resilience.
 For more information about this feature, see Viewing AWS Security Hub CSPM controls in AWS
 Trusted Advisor.
 AWS Security Hub CSPM controls added to the AWS Trusted Advisor console
-API Version 2026-11-20 546--- Page 557 ---
+API Version 2026-11-20 546
+
+--- Page 557 ---
 AWS Support
 User Guide
 New checks for Amazon EC2 and AWS Well-Architected
@@ -17906,7 +18510,9 @@ Advisor workﬂow to view recommendations in the AWS Lambda Developer Guide.
 Trusted Advisor check removal
 Trusted Advisor removed the following check for the AWS GovCloud (US) Region on March 8, 2021.
 Added checks for Amazon Elastic Block Store volume storage
-API Version 2026-11-20 548--- Page 559 ---
+API Version 2026-11-20 548
+
+--- Page 559 ---
 AWS Support
 User Guide
 Check name
@@ -18021,7 +18627,9 @@ Service Limits
 Performance
 eW7HH0l7J9
 Trusted Advisor check removal
-API Version 2026-11-20 551--- Page 562 ---
+API Version 2026-11-20 551
+
+--- Page 562 ---
 AWS Support
 User Guide
 AWS Support App in Slack
@@ -18050,7 +18658,9 @@ Topics
 • Searching for support cases in Slack
 • Resolving a support case in Slack
 • Reopening a support case in Slack
-API Version 2026-11-20 552--- Page 563 ---
+API Version 2026-11-20 552
+
+--- Page 563 ---
 AWS Support
 User Guide
 • Deleting a Slack channel conﬁguration from the AWS Support App
@@ -18119,7 +18729,9 @@ JSON
     ]
 }
 Manage access to the AWS Support App widget
-API Version 2026-11-20 554--- Page 565 ---
+API Version 2026-11-20 554
+
+--- Page 565 ---
 AWS Support
 User Guide
 Permissions required to connect the AWS Support App to Slack
@@ -18149,7 +18761,9 @@ your live chat channel preference, the AWS Support App creates a separate Slack 
 This Slack channel has the same permissions as the channel where you created the case or
 initiated the chat.
 Manage access to the AWS Support App
-API Version 2026-11-20 555--- Page 566 ---
+API Version 2026-11-20 555
+
+--- Page 566 ---
 AWS Support
 User Guide
 If you change the IAM role or the IAM policy, your changes apply to the Slack channel that
@@ -18184,7 +18798,9 @@ Choose the JSON tab.
 Enter your JSON, and then replace the default JSON in the editor. You can use the example
 policy.
 Manage access to the AWS Support App
-API Version 2026-11-20 556--- Page 567 ---
+API Version 2026-11-20 556
+
+--- Page 567 ---
 AWS Support
 User Guide
 6.
@@ -18218,7 +18834,9 @@ Create an IAM role
 After you have your policy, you must create an IAM role, and then attach the policy to that role.
 You choose this role when you create a Slack channel conﬁguration in the Support Center Console.
 Manage access to the AWS Support App
-API Version 2026-11-20 557--- Page 568 ---
+API Version 2026-11-20 557
+
+--- Page 568 ---
 AWS Support
 User Guide
 Important
@@ -18258,7 +18876,9 @@ Choose Next: Review.
 a Slack channel in the Support Center Console. See Conﬁguring a Slack channel.
 For more information, see Creating a role for an AWS service in the IAM User Guide.
 Manage access to the AWS Support App
-API Version 2026-11-20 558--- Page 569 ---
+API Version 2026-11-20 558
+
+--- Page 569 ---
 AWS Support
 User Guide
 Troubleshooting
@@ -18288,7 +18908,9 @@ you want. For example, if you want your users in Slack to create support cases, 
 the support:CreateCase permission. The AWS Support App assumes this role to perform these
 actions for you.
 Manage access to the AWS Support App
-API Version 2026-11-20 559--- Page 570 ---
+API Version 2026-11-20 559
+
+--- Page 570 ---
 AWS Support
 User Guide
 If you receive an error about a missing permission from the AWS Support App, verify that the
@@ -18327,7 +18949,9 @@ Service Quotas role for you.
      }
 }
 Manage access to the AWS Support App
-API Version 2026-11-20 560--- Page 571 ---
+API Version 2026-11-20 560
+
+--- Page 571 ---
 AWS Support
 User Guide
 If you delete the IAM role that you conﬁgure for your channel, you must manually create the role or
@@ -18364,7 +18988,9 @@ workspace name, and then choose Continue.
 On the AWS Support is requesting permission to access the your-workspace-name Slack
 page, choose Allow.
 Authorize a Slack workspace
-API Version 2026-11-20 561--- Page 572 ---
+API Version 2026-11-20 561
+
+--- Page 572 ---
 AWS Support
 User Guide
 Note
@@ -18430,7 +19056,9 @@ Note
 Each member account must be part of the same organization in AWS Organizations as the
 management account that authorized the Slack workspace.
 Authorize multiple accounts
-API Version 2026-11-20 564--- Page 575 ---
+API Version 2026-11-20 564
+
+--- Page 575 ---
 AWS Support
 User Guide
 Conﬁguring a Slack channel
@@ -18463,7 +19091,9 @@ Support App.
 2.
 Complete the following steps to invite the AWS Support App to your channel:
 Conﬁgure a Slack channel
-API Version 2026-11-20 565--- Page 576 ---
+API Version 2026-11-20 565
+
+--- Page 576 ---
 AWS Support
 User Guide
 a.
@@ -18532,7 +19162,9 @@ following options:
 • Resolved cases
 The following channel receives case notiﬁcations for all case updates in Slack.
 Conﬁgure a Slack channel
-API Version 2026-11-20 568--- Page 579 ---
+API Version 2026-11-20 568
+
+--- Page 579 ---
 AWS Support
 User Guide
 11. Review your conﬁguration and choose Add channel. Your channel appears in the Slack
@@ -18617,7 +19249,9 @@ cases.
 For Contact method, choose Email and Slack notiﬁcations or Live chat in Slack.
 The following example shows how to choose a live chat in Slack.
 Create support cases in Slack
-API Version 2026-11-20 572--- Page 583 ---
+API Version 2026-11-20 572
+
+--- Page 583 ---
 AWS Support
 User Guide
 a.
@@ -18671,7 +19305,9 @@ Notes
 • If you attach a ﬁle to your support case, you must submit your case within 1
 hour. If you don't, you must add the ﬁles again.
 Create support cases in Slack
-API Version 2026-11-20 574--- Page 585 ---
+API Version 2026-11-20 574
+
+--- Page 585 ---
 AWS Support
 User Guide
 •
@@ -18737,7 +19373,9 @@ When you're ready to reply, choose Send message.
 (Optional) To view previous correspondence for your case, choose Previous correspondence.
 To view shortened messages, choose Show full message.
 Reply to support cases in Slack
-API Version 2026-11-20 577--- Page 588 ---
+API Version 2026-11-20 577
+
+--- Page 588 ---
 AWS Support
 User Guide
 Example: Reply to a case in Slack
@@ -18787,7 +19425,9 @@ Note
 When you chat with a support agent, note the following diﬀerences in Slack for the
 AWS Support App:
 Join a live chat session with AWS Support
-API Version 2026-11-20 579--- Page 590 ---
+API Version 2026-11-20 579
+
+--- Page 590 ---
 AWS Support
 User Guide
 • Support agents can't view shared messages or threads. To share text from a message
@@ -18840,7 +19480,9 @@ Note
 Messages sent to this channel outside of the chat thread are never seen by Support,
 even while a chat is active.
 Join a live chat session with AWS Support
-API Version 2026-11-20 582--- Page 593 ---
+API Version 2026-11-20 582
+
+--- Page 593 ---
 AWS Support
 User Guide
 3.
@@ -18895,7 +19537,9 @@ A. Filter options – You can ﬁlter cases with the following options:
 • Case status – The current case status, such as All open cases or Resolved.
 • Case created in – The contact language for the case.
 Search for support cases in Slack
-API Version 2026-11-20 585--- Page 596 ---
+API Version 2026-11-20 585
+
+--- Page 596 ---
 AWS Support
 User Guide
 B. Case ID – Enter the case ID. You can only enter one case ID at a time. If you have multiple
@@ -18959,7 +19603,9 @@ In the Reopen case dialog box, enter a brief description of the issue in the Mes
 5.
 Choose Next.
 Reopen support cases in Slack
-API Version 2026-11-20 588--- Page 599 ---
+API Version 2026-11-20 588
+
+--- Page 599 ---
 AWS Support
 User Guide
 6.
@@ -19009,7 +19655,9 @@ To delete a Slack workspace conﬁguration
 1.
 Sign in to the AWS Support Center Console and choose Slack conﬁguration.
 Delete a Slack workspace conﬁguration from the AWS Support App
-API Version 2026-11-20 590--- Page 601 ---
+API Version 2026-11-20 590
+
+--- Page 601 ---
 AWS Support
 User Guide
 2.
@@ -19064,7 +19712,9 @@ Choose your support case.
 In the Correspondence, you can view whether the case was created and updated from the
 Slack channel.
 Live chat channel commands
-API Version 2026-11-20 592--- Page 603 ---
+API Version 2026-11-20 592
+
+--- Page 603 ---
 AWS Support
 User Guide
 Example: Support case
@@ -19090,7 +19740,9 @@ the AWS CloudFormation User Guide.
 AWS Support App supports creating your AccountAlias and SlackChannelConﬁguration in
 CloudFormation. For more information, including examples of JSON and YAML templates for the
 Create AWS CloudFormation resources for the AWS Support App in Slack
-API Version 2026-11-20 593--- Page 604 ---
+API Version 2026-11-20 593
+
+--- Page 604 ---
 AWS Support
 User Guide
 AccountAlias and SlackChannelConﬁguration resources, see the AWS Support App resource type
@@ -19122,7 +19774,9 @@ The templates tell CloudFormation to create the following resources:
 AWS managed policy is attached.
 Contents
 Create Slack conﬁguration resources for your organization
-API Version 2026-11-20 594--- Page 605 ---
+API Version 2026-11-20 594
+
+--- Page 605 ---
 AWS Support
 User Guide
 • Update your CloudFormation templates for Slack
@@ -19156,7 +19810,9 @@ Tip
 To ﬁnd the workspace and channel IDs, open your Slack channel in a browser. In
 the URL, your workspace ID is the ﬁrst identiﬁer and the channel ID is the second.
 Create Slack conﬁguration resources for your organization
-API Version 2026-11-20 595--- Page 606 ---
+API Version 2026-11-20 595
+
+--- Page 606 ---
 AWS Support
 User Guide
 For example, in https://app.slack.com/client/T012ABCDEFG/C01234A5BCD,
@@ -19192,7 +19848,9 @@ If you haven't already, in the Region selector, choose one of the following AWS 
 Follow the procedure to create a stack. For more information, see Creating a stack on the
 CloudFormation console.
 Create Slack conﬁguration resources for your organization
-API Version 2026-11-20 596--- Page 607 ---
+API Version 2026-11-20 596
+
+--- Page 607 ---
 AWS Support
 User Guide
 After CloudFormation successfully creates the stack, you can use the same template to create a
@@ -19233,7 +19891,9 @@ new stacks option.
 speciﬁc OUs. If you choose an OU, enter the OU ID.
 13. For Specify regions, enter only one of the following AWS Regions:
 Create Slack conﬁguration resources for your organization
-API Version 2026-11-20 597--- Page 608 ---
+API Version 2026-11-20 597
+
+--- Page 608 ---
 AWS Support
 User Guide
 • Europe (Frankfurt)
@@ -19265,7 +19925,9 @@ If you don't create a stack set to create the Slack channel conﬁguration, your
 can manually conﬁgure the Slack channel. For more information, see Conﬁguring a Slack
 channel.
 Create Slack conﬁguration resources for your organization
-API Version 2026-11-20 598--- Page 609 ---
+API Version 2026-11-20 598
+
+--- Page 609 ---
 AWS Support
 User Guide
 After CloudFormation creates the stacks, each member account can sign in to the Support Center
@@ -19313,7 +19975,9 @@ To learn more about Terraform, see the following topics:
 • awscc_supportapp_slack_workspace_configuration
 • awscc_supportapp_slack_channel_configuration
 Create AWS Support App resources by using Terraform
-API Version 2026-11-20 600--- Page 611 ---
+API Version 2026-11-20 600
+
+--- Page 611 ---
 AWS Support
 User Guide
 Security in AWS Support
@@ -19345,7 +20009,9 @@ Topics
 • Resilience in AWS Support
 • Infrastructure security in AWS Support
 • Conﬁguration and vulnerability analysis in Support
-API Version 2026-11-20 601--- Page 612 ---
+API Version 2026-11-20 601
+
+--- Page 612 ---
 AWS Support
 User Guide
 Data protection in AWS Support
@@ -19377,7 +20043,9 @@ SDKs. Any data that you enter into tags or free-form text ﬁelds used for names
 billing or diagnostic logs. If you provide a URL to an external server, we strongly recommend that
 you do not include credentials information in the URL to validate your request to that server.
 Data protection
-API Version 2026-11-20 602--- Page 613 ---
+API Version 2026-11-20 602
+
+--- Page 613 ---
 AWS Support
 User Guide
 Important
@@ -19408,7 +20076,9 @@ AWS Support FAQs.
 • You can change your AWS Support plan to get the help that you need for your account. For more
 information, see Compare AWS Support Plans and Changing your AWS Support plan.
 Security for support cases
-API Version 2026-11-20 603--- Page 614 ---
+API Version 2026-11-20 603
+
+--- Page 614 ---
 AWS Support
 User Guide
 AWS Support authorization
@@ -19438,7 +20108,9 @@ Topics
 • Conﬁguring AWS KMS keys for AWS Support authorization
 • Managing support permits
 Support authorization
-API Version 2026-11-20 604--- Page 615 ---
+API Version 2026-11-20 604
+
+--- Page 615 ---
 AWS Support
 User Guide
 • Managing support permit requests
@@ -19469,7 +20141,9 @@ Conditions
 Optional time-based constraints. You can set an allowAfter time (the earliest time AWS
 Support is able to use the support permit to authorize an action) and an allowBefore time
 Concepts
-API Version 2026-11-20 605--- Page 616 ---
+API Version 2026-11-20 605
+
+--- Page 616 ---
 AWS Support
 User Guide
 (the latest time AWS Support is able to use the support permit to authorize an action) to create
@@ -19500,7 +20174,9 @@ INACTIVE
 New signed authorizations aren't issued for INACTIVE support permits. A support permit
 transitions to INACTIVE automatically when the linked support case closes. Support permits can
 Concepts
-API Version 2026-11-20 606--- Page 617 ---
+API Version 2026-11-20 606
+
+--- Page 617 ---
 AWS Support
 User Guide
 also transition to INACTIVE if the linked support case closes while an account is isolated or a
@@ -19562,7 +20238,9 @@ aws kms create-key \
     --description "SupportAuthZ signing key" \
     --tags TagKey=supportauthz:managed,TagValue=true \
 Getting started
-API Version 2026-11-20 608--- Page 619 ---
+API Version 2026-11-20 608
+
+--- Page 619 ---
 AWS Support
 User Guide
     --region us-east-1
@@ -19649,7 +20327,9 @@ east-1.supportauthz.amazonaws.com"
     ]
 }
 Getting started
-API Version 2026-11-20 610--- Page 621 ---
+API Version 2026-11-20 610
+
+--- Page 621 ---
 AWS Support
 User Guide
 To attach this policy to an IAM user or role, see Adding and removing IAM identity permissions in
@@ -19730,7 +20410,9 @@ To approve or reject a request, choose Manage support access.
 AWS CLI
 To list pending requests, run the following command:
 Getting started
-API Version 2026-11-20 612--- Page 623 ---
+API Version 2026-11-20 612
+
+--- Page 623 ---
 AWS Support
 User Guide
 aws supportauthz list-support-permit-requests
@@ -19798,7 +20480,9 @@ Your private key material never leaves AWS KMS. You create a grant on your key t
 call DescribeKey, GetPublicKey, and Sign. The grant is scoped to the support permit and
 retires when the support permit is deleted or deactivated.
 Conﬁguring KMS keys
-API Version 2026-11-20 614--- Page 625 ---
+API Version 2026-11-20 614
+
+--- Page 625 ---
 AWS Support
 User Guide
 How AWS Support authorization uses your AWS KMS key
@@ -19872,7 +20556,9 @@ To list and revoke grants for AWS Support authorization:
 1. List grants on the key to ﬁnd the grant ID:
 aws kms list-grants \
 Conﬁguring KMS keys
-API Version 2026-11-20 616--- Page 627 ---
+API Version 2026-11-20 616
+
+--- Page 627 ---
 AWS Support
 User Guide
     --key-id 1234abcd-12ab-34cd-56ef-1234567890ab
@@ -19900,7 +20586,9 @@ or schedule deletion of a key, it can take up to several minutes for the change 
 eﬀect. During this period, signed authorizations might continue to be issued by using the
 key. Grant revocation is also eventually consistent.
 Conﬁguring KMS keys
-API Version 2026-11-20 617--- Page 628 ---
+API Version 2026-11-20 617
+
+--- Page 628 ---
 AWS Support
 User Guide
 If you disable a key, then you can re-enable it in the AWS KMS console or by calling EnableKey. If
@@ -19977,7 +20665,9 @@ cluster"]},
 Scoping a support permit
 You control the scope of a support permit by specifying actions, resources, and conditions.
 Managing support permits
-API Version 2026-11-20 619--- Page 630 ---
+API Version 2026-11-20 619
+
+--- Page 630 ---
 AWS Support
 User Guide
 Actions
@@ -20040,7 +20730,9 @@ Console
 1.
 Sign in to the AWS Support Center Console.
 Managing support permits
-API Version 2026-11-20 621--- Page 632 ---
+API Version 2026-11-20 621
+
+--- Page 632 ---
 AWS Support
 User Guide
 2.
@@ -20108,7 +20800,9 @@ date.
 (Optional) Use the Status and Service dropdown ﬁlters to narrow the results, or search by
 resource in the search ﬁeld.
 Permit requests
-API Version 2026-11-20 623--- Page 634 ---
+API Version 2026-11-20 623
+
+--- Page 634 ---
 AWS Support
 User Guide
 AWS CLI
@@ -20184,7 +20878,9 @@ deny all resources, choose Deny all.
 5.
 Choose Submit.
 Permit requests
-API Version 2026-11-20 625--- Page 636 ---
+API Version 2026-11-20 625
+
+--- Page 636 ---
 AWS Support
 User Guide
 AWS CLI
@@ -20248,7 +20944,9 @@ Example output
     "description": "Read diagnostic data from the database cluster."
 }
 Support actions
-API Version 2026-11-20 627--- Page 638 ---
+API Version 2026-11-20 627
+
+--- Page 638 ---
 AWS Support
 User Guide
 Using actions in support permits
@@ -20374,7 +21072,9 @@ resources.
     "sourceIPAddress": "supportauthz.amazonaws.com",
     "userAgent": "supportauthz.amazonaws.com",
 Monitoring
-API Version 2026-11-20 630--- Page 641 ---
+API Version 2026-11-20 630
+
+--- Page 641 ---
 AWS Support
 User Guide
     "requestParameters": null,
@@ -20497,7 +21197,9 @@ following event pattern:
     "detail-type": ["Support Permit Request Created"]
 }
 Monitoring
-API Version 2026-11-20 633--- Page 644 ---
+API Version 2026-11-20 633
+
+--- Page 644 ---
 AWS Support
 User Guide
 You can route these events to targets such as Lambda functions, Amazon SNS topics, or Amazon
@@ -20580,7 +21282,9 @@ Support works with IAM)
 • IAM administrator - write policies to manage access (see AWS Support identity-based policy
 examples)
 Identity and access management
-API Version 2026-11-20 635--- Page 646 ---
+API Version 2026-11-20 635
+
+--- Page 646 ---
 AWS Support
 User Guide
 Authenticating with identities
@@ -20612,7 +21316,9 @@ IAM roles are useful for federated user access, temporary IAM user permissions, 
 access, cross-service access, and applications running on Amazon EC2. For more information, see
 Cross account resource access in IAM in the IAM User Guide.
 Authenticating with identities
-API Version 2026-11-20 636--- Page 647 ---
+API Version 2026-11-20 636
+
+--- Page 647 ---
 AWS Support
 User Guide
 Managing access using policies
@@ -20645,7 +21351,9 @@ User Guide.
 organizational unit in AWS Organizations. For more information, see Service control policies in
 the AWS Organizations User Guide.
 Managing access using policies
-API Version 2026-11-20 637--- Page 648 ---
+API Version 2026-11-20 637
+
+--- Page 648 ---
 AWS Support
 User Guide
 • Resource control policies (RCPs) – Set the maximum available permissions for resources in your
@@ -20675,7 +21383,9 @@ Actions
 Administrators can use AWS JSON policies to specify who has access to what. That is, which
 principal can perform actions on what resources, and under what conditions.
 How AWS Support works with IAM
-API Version 2026-11-20 638--- Page 649 ---
+API Version 2026-11-20 638
+
+--- Page 649 ---
 AWS Support
 User Guide
 The Action element of a JSON policy describes the actions that you can use to allow or deny
@@ -20705,7 +21415,9 @@ cross-account role. You obtain temporary security credentials by calling AWS STS
 such as AssumeRole or GetFederationToken.
 Support supports using temporary credentials.
 How AWS Support works with IAM
-API Version 2026-11-20 639--- Page 650 ---
+API Version 2026-11-20 639
+
+--- Page 650 ---
 AWS Support
 User Guide
 Service-linked roles
@@ -20737,7 +21449,9 @@ Identity-based policies are very powerful. They determine whether someone can cr
 delete Support resources in your account. When you create or edit identity-based policies, follow
 these guidelines and recommendations:
 Identity-based policy examples
-API Version 2026-11-20 640--- Page 651 ---
+API Version 2026-11-20 640
+
+--- Page 651 ---
 AWS Support
 User Guide
 • Get Started Using AWS Managed Policies – To start using Support quickly, use AWS managed
@@ -20771,7 +21485,9 @@ You don't need to allow minimum console permissions for users that are making ca
 AWS CLI or the AWS API. Instead, allow access to only the actions that match the API operation
 that you're trying to perform.
 Identity-based policy examples
-API Version 2026-11-20 641--- Page 652 ---
+API Version 2026-11-20 641
+
+--- Page 652 ---
 AWS Support
 User Guide
 Allow users to view their own permissions
@@ -20844,7 +21560,9 @@ the GetExecutionHistory for the AWS Step Functions API call aren't visible to Su
 KMS keys to encrypt sensitive ﬁelds. These ﬁelds are redacted in the API response and aren't visible
 to AWS Support agents.
 Using service-linked roles
-API Version 2026-11-20 643--- Page 654 ---
+API Version 2026-11-20 643
+
+--- Page 654 ---
 AWS Support
 User Guide
 Note
@@ -20874,7 +21592,9 @@ automated tools to perform actions related to operational and technical support.
 For more information about the allowed services and actions, see the
 AWSSupportServiceRolePolicy policy in the IAM console.
 Using service-linked roles
-API Version 2026-11-20 644--- Page 655 ---
+API Version 2026-11-20 644
+
+--- Page 655 ---
 AWS Support
 User Guide
 Note
@@ -20936,7 +21656,9 @@ You don't need to manually create the AWSServiceRoleForSupportPlans role. When y
 create a support plan through the Support Plan Management page in the AWS Management
 Console, Support Plans automatically creates this role for you.
 Using service-linked roles
-API Version 2026-11-20 646--- Page 657 ---
+API Version 2026-11-20 646
+
+--- Page 657 ---
 AWS Support
 User Guide
 Note
@@ -20965,7 +21687,9 @@ AWS Support uses a separate IAM service-linked role for accessing your account's
 to provide billing, administrative, and support services. For more information, see Using
 service-linked roles for AWS Support.
 Using service-linked roles
-API Version 2026-11-20 647--- Page 658 ---
+API Version 2026-11-20 647
+
+--- Page 658 ---
 AWS Support
 User Guide
 For information about other services that support service-linked roles, see AWS services that work
@@ -21036,7 +21760,9 @@ a service-linked role.
 AWSServiceRoleForTrustedAdvisor*",
     "Condition": {"StringLike": {"iam:AWSServiceName": "trustedadvisor.amazonaws.com"}}
 Using service-linked roles
-API Version 2026-11-20 649--- Page 660 ---
+API Version 2026-11-20 649
+
+--- Page 660 ---
 AWS Support
 User Guide
 }
@@ -21069,7 +21795,9 @@ Trusted Advisor won't work as expected. This can happen if someone in your accou
 Trusted Advisor and then deleted the service-linked role. In this case, you can use IAM to create the
 AWSServiceRoleForTrustedAdvisor service-linked role, and then reenable Trusted Advisor.
 Using service-linked roles
-API Version 2026-11-20 650--- Page 661 ---
+API Version 2026-11-20 650
+
+--- Page 661 ---
 AWS Support
 User Guide
 To enable Trusted Advisor (console)
@@ -21107,7 +21835,9 @@ https://console.aws.amazon.com/trustedadvisor.
 2.
 In the navigation pane, choose Preferences.
 Using service-linked roles
-API Version 2026-11-20 651--- Page 662 ---
+API Version 2026-11-20 651
+
+--- Page 662 ---
 AWS Support
 User Guide
 3.
@@ -21140,7 +21870,9 @@ Topics
 • AWS managed policies for AWS Support Plans
 • AWS managed policies for AWS Partner-Led Support
 AWS managed policies
-API Version 2026-11-20 652--- Page 663 ---
+API Version 2026-11-20 652
+
+--- Page 663 ---
 AWS Support
 User Guide
 AWS managed policies for AWS Support
@@ -21210,7 +21942,9 @@ To debug issues related to
 AWS Certiﬁcate Manager.
 October 26, 2026
 AWS managed policies
-API Version 2026-11-20 654--- Page 665 ---
+API Version 2026-11-20 654
+
+--- Page 665 ---
 AWS Support
 User Guide
 Change
@@ -21329,7 +22063,9 @@ AWS Well-Architected Tool.
 debug issues related to
 Amazon WorkSpaces.
 AWS managed policies
-API Version 2026-11-20 657--- Page 668 ---
+API Version 2026-11-20 657
+
+--- Page 668 ---
 AWS Support
 User Guide
 Change
@@ -21449,7 +22185,9 @@ Shield.
 debug issues related to
 AWS Sustainability.
 AWS managed policies
-API Version 2026-11-20 660--- Page 675 ---
+API Version 2026-11-20 660
+
+--- Page 675 ---
 AWS Support
 User Guide
 Change
@@ -21560,7 +22298,9 @@ Manager for SAP.
 debug issues related to
 Amazon WorkSpaces.
 AWS managed policies
-API Version 2026-11-20 667--- Page 678 ---
+API Version 2026-11-20 667
+
+--- Page 678 ---
 AWS Support
 User Guide
 Change
@@ -21661,7 +22401,9 @@ RDS.
 troubleshoot issues related
 to AWS Tax Settings.
 AWS managed policies
-API Version 2026-11-20 670--- Page 681 ---
+API Version 2026-11-20 670
+
+--- Page 681 ---
 AWS Support
 User Guide
 Change
@@ -21803,7 +22545,9 @@ issues related to Amazon
 EC2.
 Sep 30, 2025
 AWS managed policies
-API Version 2026-11-20 674--- Page 685 ---
+API Version 2026-11-20 674
+
+--- Page 685 ---
 AWS Support
 User Guide
 Change
@@ -21912,7 +22656,9 @@ Date
 AWSSupportServiceRolePolicy
 .
 AWS managed policies
-API Version 2026-11-20 678--- Page 689 ---
+API Version 2026-11-20 678
+
+--- Page 689 ---
 AWS Support
 User Guide
 Change
@@ -22034,7 +22780,9 @@ Redshift Serverless.
 troubleshoot issues related
 to the Amazon Redshift.
 AWS managed policies
-API Version 2026-11-20 681--- Page 692 ---
+API Version 2026-11-20 681
+
+--- Page 692 ---
 AWS Support
 User Guide
 Change
@@ -22153,7 +22901,9 @@ issues related to the AWS
 Lambda.
 Nov 25, 2024
 AWS managed policies
-API Version 2026-11-20 684--- Page 695 ---
+API Version 2026-11-20 684
+
+--- Page 695 ---
 AWS Support
 User Guide
 Change
@@ -22283,7 +23033,9 @@ Amazon WorkSpaces.
 issues related to the AWS
 X-Ray.
 AWS managed policies
-API Version 2026-11-20 688--- Page 699 ---
+API Version 2026-11-20 688
+
+--- Page 699 ---
 AWS Support
 User Guide
 Change
@@ -22425,7 +23177,9 @@ troubleshoot issues related
 to Amazon Comprehend.
 Dec 6, 2023
 AWS managed policies
-API Version 2026-11-20 692--- Page 703 ---
+API Version 2026-11-20 692
+
+--- Page 703 ---
 AWS Support
 User Guide
 Change
@@ -22563,7 +23317,9 @@ Manager – To debug issues
 related to Amazon EC2
 Systems Manager.
 AWS managed policies
-API Version 2026-11-20 696--- Page 707 ---
+API Version 2026-11-20 696
+
+--- Page 707 ---
 AWS Support
 User Guide
 Change
@@ -22674,7 +23430,9 @@ s.
 To debug issues related to
 Amazon SageMaker AI.
 AWS managed policies
-API Version 2026-11-20 699--- Page 710 ---
+API Version 2026-11-20 699
+
+--- Page 710 ---
 AWS Support
 User Guide
 Change
@@ -22784,7 +23542,9 @@ troubleshoot issues related
 to DocumentDB Elastic
 Clusters.
 AWS managed policies
-API Version 2026-11-20 702--- Page 713 ---
+API Version 2026-11-20 702
+
+--- Page 713 ---
 AWS Support
 User Guide
 Change
@@ -22895,7 +23655,9 @@ debug issues related to
 Amazon VPC Lattice.
 March 16, 2023
 AWS managed policies
-API Version 2026-11-20 705--- Page 716 ---
+API Version 2026-11-20 705
+
+--- Page 716 ---
 AWS Support
 User Guide
 Change
@@ -23003,7 +23765,9 @@ to HealthOmics.
 debug issues related to
 Amazon Transcribe.
 AWS managed policies
-API Version 2026-11-20 708--- Page 719 ---
+API Version 2026-11-20 708
+
+--- Page 719 ---
 AWS Support
 User Guide
 Change
@@ -23141,7 +23905,9 @@ was deprecated on April 19,
 2022.
 June 23, 2022
 AWS managed policies
-API Version 2026-11-20 712--- Page 723 ---
+API Version 2026-11-20 712
+
+--- Page 723 ---
 AWS Support
 User Guide
 Change
@@ -23266,7 +24032,9 @@ tions details for Lightsail
 buckets.
 February 17, 2022
 AWS managed policies
-API Version 2026-11-20 715--- Page 726 ---
+API Version 2026-11-20 715
+
+--- Page 726 ---
 AWS Support
 User Guide
 Change
@@ -23400,7 +24168,9 @@ AWS Support App has the following managed policies.
 Contents
 • AWS managed policy: AWSSupportAppFullAccess
 AWS managed policies
-API Version 2026-11-20 718--- Page 729 ---
+API Version 2026-11-20 718
+
+--- Page 729 ---
 AWS Support
 User Guide
 • AWS managed policy: AWSSupportAppReadOnlyAccess
@@ -23470,7 +24240,9 @@ Contents
 • AWS managed policy: AWSTrustedAdvisorPriorityReadOnlyAccess
 • AWS managed policy: AWSTrustedAdvisorServiceRolePolicy
 AWS managed policies
-API Version 2026-11-20 720--- Page 731 ---
+API Version 2026-11-20 720
+
+--- Page 731 ---
 AWS Support
 User Guide
 • AWS managed policy: AWSTrustedAdvisorReportingServiceRolePolicy
@@ -23529,7 +24301,9 @@ For more information, see Using service-linked roles for Trusted Advisor.
 This policy grants administrative permissions that allow the service-linked role to access AWS
 services. These permissions allow the checks for Trusted Advisor to evaluate your account.
 AWS managed policies
-API Version 2026-11-20 722--- Page 733 ---
+API Version 2026-11-20 722
+
+--- Page 733 ---
 AWS Support
 User Guide
 Permissions details
@@ -23585,7 +24359,9 @@ View details about updates to AWS managed policies for AWS Support and Trusted A
 these services began tracking these changes. For automatic alerts about changes to this page,
 subscribe to the RSS feed on the Document history page.
 AWS managed policies
-API Version 2026-11-20 724--- Page 735 ---
+API Version 2026-11-20 724
+
+--- Page 735 ---
 AWS Support
 User Guide
 The following table describes important updates to the Trusted Advisor managed policies since
@@ -23753,7 +24529,9 @@ ions:ListDelegated
 Administrators
 Feb 28, 2023
 AWS managed policies
-API Version 2026-11-20 727--- Page 738 ---
+API Version 2026-11-20 727
+
+--- Page 738 ---
 AWS Support
 User Guide
 Change
@@ -23834,7 +24612,9 @@ this policy to complete the following Support Plans actions for you:
 To view the permissions for this policy, see AWSSupportPlansFullAccess in the AWS Managed Policy
 Reference.
 AWS managed policies
-API Version 2026-11-20 729--- Page 740 ---
+API Version 2026-11-20 729
+
+--- Page 740 ---
 AWS Support
 User Guide
 For a list of changes to the policies, see AWS Support Plans updates to AWS managed policies.
@@ -23920,7 +24700,9 @@ start assigning permissions to users, groups, and roles.
 Keep in mind that AWS managed policies might not grant least-privilege permissions for your
 speciﬁc use cases because they're available for all AWS customers to use. We recommend that you
 AWS managed policies
-API Version 2026-11-20 731--- Page 742 ---
+API Version 2026-11-20 731
+
+--- Page 742 ---
 AWS Support
 User Guide
 reduce permissions further by deﬁning  customer managed policies that are speciﬁc to your use
@@ -23947,7 +24729,9 @@ managed policy.
 Permissions details
 This policy includes the following permissions.
 AWS managed policies
-API Version 2026-11-20 732--- Page 743 ---
+API Version 2026-11-20 732
+
+--- Page 743 ---
 AWS Support
 User Guide
 • acm – Allow principals to troubleshoot technical support cases related to AWS Certiﬁcate
@@ -23983,7 +24767,9 @@ Direct Connect.
 • dms – Allow principals to troubleshoot technical support cases related to AWS Database
 Migration Service.
 AWS managed policies
-API Version 2026-11-20 733--- Page 745 ---
+API Version 2026-11-20 733
+
+--- Page 745 ---
 AWS Support
 User Guide
 • kafkaconnect – Allow principals to troubleshoot technical support cases related to Amazon
@@ -24020,7 +24806,9 @@ cases related to Amazon Route 53 Recovery Controls.
 • route53-recovery-readiness – Allow principals to troubleshoot technical support cases
 related to Amazon Route 53 Recovery Readiness.
 AWS managed policies
-API Version 2026-11-20 735--- Page 747 ---
+API Version 2026-11-20 735
+
+--- Page 747 ---
 AWS Support
 User Guide
 • workspaces-web – Allow principals to troubleshoot technical support cases related to Amazon
@@ -24090,7 +24878,9 @@ attachments to an attachment set. An
 attachment set is a temporary container for
 attachments that you add to a case or case
 Manage access to AWS Support Center
-API Version 2026-11-20 738--- Page 749 ---
+API Version 2026-11-20 738
+
+--- Page 749 ---
 AWS Support
 User Guide
 Action
@@ -24175,7 +24965,9 @@ all available AWS Trusted Advisor checks,
 including the name, ID, category, description,
 and metadata.
 Manage access to AWS Support Center
-API Version 2026-11-20 740--- Page 751 ---
+API Version 2026-11-20 740
+
+--- Page 751 ---
 AWS Support
 User Guide
 Action
@@ -24262,7 +25054,9 @@ By default, IAM users can't access the Support Center. You can use IAM to create
 or groups. Then, you attach IAM policies to these entities, so that they have permission to perform
 actions and access resources, such as to open Support Center cases and use the Support API.
 Manage access to AWS Support Center
-API Version 2026-11-20 742--- Page 753 ---
+API Version 2026-11-20 742
+
+--- Page 753 ---
 AWS Support
 User Guide
 After you create IAM users, you can give those users individual passwords and an account-speciﬁc
@@ -24332,7 +25126,9 @@ To access the Support Plans console, a user must have a minimum set of permissio
 permissions must allow the user to list and view details about the Support Plans resources in your
 AWS account.
 Manage access to AWS Support Plans
-API Version 2026-11-20 744--- Page 755 ---
+API Version 2026-11-20 744
+
+--- Page 755 ---
 AWS Support
 User Guide
 You can create an AWS Identity and Access Management (IAM) policy with the supportplans
@@ -24403,7 +25199,9 @@ JSON
 Deny access to Support Plans
 The following policy doesn't allow users access to Support Plans.
 Manage access to AWS Support Plans
-API Version 2026-11-20 746--- Page 757 ---
+API Version 2026-11-20 746
+
+--- Page 757 ---
 AWS Support
 User Guide
 JSON
@@ -24472,7 +25270,9 @@ the Region deny control).
 will remove your update to the SCP. For more information, see Detect and resolve drift in
 AWS Control Tower.
 Manage access to AWS Support Plans
-API Version 2026-11-20 748--- Page 759 ---
+API Version 2026-11-20 748
+
+--- Page 759 ---
 AWS Support
 User Guide
 Related information
@@ -24503,7 +25303,9 @@ information, see Controlling access to and for IAM users and roles using tags.
 • Create an IAM policy with the trustedadvisor namespace. You can use this policy to specify
 permissions for actions and resources.
 Manage access to AWS Trusted Advisor
-API Version 2026-11-20 749--- Page 760 ---
+API Version 2026-11-20 749
+
+--- Page 760 ---
 AWS Support
 User Guide
 When you create a policy, you can specify the namespace of the service to allow or deny an
@@ -24582,7 +25384,9 @@ DescribeOrganizationAccounts
 Grants permission to view the linked AWS
 accounts that are in the organization.
 Manage access to AWS Trusted Advisor
-API Version 2026-11-20 751--- Page 762 ---
+API Version 2026-11-20 751
+
+--- Page 762 ---
 AWS Support
 User Guide
 Action
@@ -24664,7 +25468,9 @@ tionForDelegatedAdmin
 Grants permission to the organization
 management account to delete email notiﬁcat
 Manage access to AWS Trusted Advisor
-API Version 2026-11-20 753--- Page 764 ---
+API Version 2026-11-20 753
+
+--- Page 764 ---
 AWS Support
 User Guide
 Action
@@ -24770,7 +25576,9 @@ permissions to the Support API to call Trusted Advisor programmatically.
 For example, if you want to call the RefreshTrustedAdvisorCheck operation, you must have
 permissions to this action in the policy.
 Manage access to AWS Trusted Advisor
-API Version 2026-11-20 756--- Page 767 ---
+API Version 2026-11-20 756
+
+--- Page 767 ---
 AWS Support
 User Guide
 Example: Allow Trusted Advisor API operations only
@@ -24842,7 +25650,9 @@ Some AWS services allow you to pass an existing role to that service instead of 
 service role or service-linked role. To do this, you must have permissions to pass the role to the
 service.
 Troubleshooting
-API Version 2026-11-20 758--- Page 769 ---
+API Version 2026-11-20 758
+
+--- Page 769 ---
 AWS Support
 User Guide
 The following example error occurs when an IAM user named marymajor tries to use the console
@@ -24874,7 +25684,9 @@ I'm an administrator and want to allow others to access Support
 To allow others to access Support, you must grant permission to the people or applications
 that need access. If you are using AWS IAM Identity Center to manage people and applications,
 Troubleshooting
-API Version 2026-11-20 759--- Page 770 ---
+API Version 2026-11-20 759
+
+--- Page 770 ---
 AWS Support
 User Guide
 you assign permission sets to users or groups to deﬁne their level of access. Permission sets
@@ -24907,7 +25719,9 @@ program that governs incident response. For more information, see the AWS Securi
 Response Technical Guide.
 Use the following options to inform yourself about operational issues:
 Incident response
-API Version 2026-11-20 760--- Page 771 ---
+API Version 2026-11-20 760
+
+--- Page 771 ---
 AWS Support
 User Guide
 • View AWS operational issues with broad impact on the AWS Service Health Dashboard. For
@@ -24939,7 +25753,9 @@ User Guide.
 For more information, see Monitoring and logging for AWS Support and Monitoring and logging
 for AWS Trusted Advisor.
 Logging and monitoring in AWS Support and AWS Trusted Advisor
-API Version 2026-11-20 761--- Page 772 ---
+API Version 2026-11-20 761
+
+--- Page 772 ---
 AWS Support
 User Guide
 Compliance validation for AWS Support
@@ -24986,7 +25802,9 @@ database patching, ﬁrewall conﬁguration, and disaster recovery.
 Conﬁguration and IT controls are a shared responsibility between AWS and you, our customer. For
 more information, see the AWS shared responsibility model.
 Conﬁguration and vulnerability analysis
-API Version 2026-11-20 763--- Page 774 ---
+API Version 2026-11-20 763
+
+--- Page 774 ---
 AWS Support
 User Guide
 Code examples for Support using AWS SDKs
@@ -25049,7 +25867,9 @@ Examples
 Hello Support
 The following code examples show how to get started using Support.
 Basics
-API Version 2026-11-20 765--- Page 776 ---
+API Version 2026-11-20 765
+
+--- Page 776 ---
 AWS Support
 User Guide
 .NET
@@ -25167,7 +25987,9 @@ public class HelloSupport {
             System.out.println(e.getLocalizedMessage());
             System.exit(1);
 Hello Support
-API Version 2026-11-20 768--- Page 779 ---
+API Version 2026-11-20 768
+
+--- Page 779 ---
 AWS Support
 User Guide
         }
@@ -25269,7 +26091,9 @@ Note
 There's more on GitHub. Find the complete example and learn how to set up and run
 in the AWS Code Examples Repository.
 Hello Support
-API Version 2026-11-20 771--- Page 782 ---
+API Version 2026-11-20 771
+
+--- Page 782 ---
 AWS Support
 User Guide
 import logging
@@ -25342,7 +26166,9 @@ public static class SupportCaseScenario
     To use the AWS Support API, you must have one of the following AWS Support
  plans: Business, Enterprise On-Ramp, or Enterprise.
 Learn the basics
-API Version 2026-11-20 773--- Page 784 ---
+API Version 2026-11-20 773
+
+--- Page 784 ---
 AWS Support
 User Guide
     This .NET example performs the following tasks:
@@ -25421,7 +26247,9 @@ User Guide
             Console.WriteLine(new string('-', 80));
         }
 Learn the basics
-API Version 2026-11-20 775--- Page 786 ---
+API Version 2026-11-20 775
+
+--- Page 786 ---
 AWS Support
 User Guide
         catch (Exception ex)
@@ -25507,7 +26335,9 @@ User Guide
         var choiceNumber = 0;
         while (choiceNumber < 1 || choiceNumber > severityLevels.Count)
 Learn the basics
-API Version 2026-11-20 777--- Page 788 ---
+API Version 2026-11-20 777
+
+--- Page 788 ---
 AWS Support
 User Guide
         {
@@ -25635,7 +26465,9 @@ param>
     /// <summary>
     /// List the communications for a case.
 Learn the basics
-API Version 2026-11-20 780--- Page 791 ---
+API Version 2026-11-20 780
+
+--- Page 791 ---
 AWS Support
 User Guide
     /// </summary>
@@ -25761,7 +26593,9 @@ public class SupportWrapper
     /// </summary>
     /// <param name="name">Optional language for severity levels.
 Learn the basics
-API Version 2026-11-20 783--- Page 794 ---
+API Version 2026-11-20 783
+
+--- Page 794 ---
 AWS Support
 User Guide
     /// Currently Chinese (“zh”), English ("en"), Japanese ("ja") and Korean
@@ -25849,7 +26683,9 @@ User Guide
     /// Get description of a specific attachment.
     /// </summary>
 Learn the basics
-API Version 2026-11-20 785--- Page 796 ---
+API Version 2026-11-20 785
+
+--- Page 796 ---
 AWS Support
 User Guide
     /// <param name="attachmentId">Id of the attachment, usually fetched by
@@ -25937,7 +26773,9 @@ param>
 param>
     /// <param name="language">Optional language support for your case.
 Learn the basics
-API Version 2026-11-20 787--- Page 798 ---
+API Version 2026-11-20 787
+
+--- Page 798 ---
 AWS Support
 User Guide
     /// Currently Chinese (“zh”), English ("en"), Japanese ("ja") and Korean
@@ -26067,7 +26905,9 @@ import
 import software.amazon.awssdk.services.support.model.ResolveCaseRequest;
 import software.amazon.awssdk.services.support.model.ResolveCaseResponse;
 Learn the basics
-API Version 2026-11-20 790--- Page 801 ---
+API Version 2026-11-20 790
+
+--- Page 801 ---
 AWS Support
 User Guide
 import software.amazon.awssdk.services.support.model.Service;
@@ -26154,7 +26994,9 @@ User Guide
         if (caseId.compareTo("") == 0) {
             System.out.println("A support case was not successfully created!");
 Learn the basics
-API Version 2026-11-20 792--- Page 803 ---
+API Version 2026-11-20 792
+
+--- Page 803 ---
 AWS Support
 User Guide
             System.exit(1);
@@ -26326,7 +27168,9 @@ User Guide
     public static String addAttachment(SupportClient supportClient, String
  fileAttachment) {
 Learn the basics
-API Version 2026-11-20 796--- Page 807 ---
+API Version 2026-11-20 796
+
+--- Page 807 ---
 AWS Support
 User Guide
         try {
@@ -26491,7 +27335,9 @@ User Guide
 • DescribeSeverityLevels
 • ResolveCase
 Learn the basics
-API Version 2026-11-20 800--- Page 811 ---
+API Version 2026-11-20 800
+
+--- Page 811 ---
 AWS Support
 User Guide
 JavaScript
@@ -26620,7 +27466,9 @@ export const getTodaysOpenCases = async () => {
 };
 // Create an attachment set.
 Learn the basics
-API Version 2026-11-20 803--- Page 814 ---
+API Version 2026-11-20 803
+
+--- Page 814 ---
 AWS Support
 User Guide
 export const createAttachmentSet = async () => {
@@ -26750,7 +27598,9 @@ const main = async () => {
  select one.
     const selectedCategory = await getCategory(selectedService);
 Learn the basics
-API Version 2026-11-20 806--- Page 817 ---
+API Version 2026-11-20 806
+
+--- Page 817 ---
 AWS Support
 User Guide
     // Provide the severity available severity levels for the account and prompt
@@ -26836,7 +27686,9 @@ User Guide
 • DescribeCases
 • DescribeCommunications
 Learn the basics
-API Version 2026-11-20 808--- Page 819 ---
+API Version 2026-11-20 808
+
+--- Page 819 ---
 AWS Support
 User Guide
 • DescribeServices
@@ -26911,7 +27763,9 @@ suspend fun main(args: Array<String>) {
  case.")
     addAttachSupportCase(caseIdVal, attachmentSetId)
 Learn the basics
-API Version 2026-11-20 810--- Page 821 ---
+API Version 2026-11-20 810
+
+--- Page 821 ---
 AWS Support
 User Guide
     println("***** Step 7. List the communications of the support case.")
@@ -27043,7 +27897,9 @@ suspend fun getOpenCase() {
     val describeCasesRequest =
         DescribeCasesRequest {
 Learn the basics
-API Version 2026-11-20 813--- Page 824 ---
+API Version 2026-11-20 813
+
+--- Page 824 ---
 AWS Support
 User Guide
             maxResults = 20
@@ -27165,7 +28021,9 @@ in the AWS Code Examples Repository.
 Run an interactive scenario at a command prompt.
 class SupportCasesScenario:
 Learn the basics
-API Version 2026-11-20 816--- Page 827 ---
+API Version 2026-11-20 816
+
+--- Page 827 ---
 AWS Support
 User Guide
     """Runs an interactive scenario that shows how to get started using AWS
@@ -27252,7 +28110,9 @@ User Guide
         case_id = self.support_wrapper.create_case(service, category,
  severity_level)
 Learn the basics
-API Version 2026-11-20 818--- Page 829 ---
+API Version 2026-11-20 818
+
+--- Page 829 ---
 AWS Support
 User Guide
         print(f"\tNew case created with ID {case_id}.")
@@ -27385,7 +28245,9 @@ User Guide
         wait(10)
         self.list_resolved_cases()
 Learn the basics
-API Version 2026-11-20 821--- Page 832 ---
+API Version 2026-11-20 821
+
+--- Page 832 ---
 AWS Support
 User Guide
         print("\nThanks for watching!")
@@ -27515,7 +28377,9 @@ User Guide
                     "examples."
                 )
 Learn the basics
-API Version 2026-11-20 824--- Page 835 ---
+API Version 2026-11-20 824
+
+--- Page 835 ---
 AWS Support
 User Guide
             else:
@@ -27650,7 +28514,9 @@ User Guide
                     "You must have a Business, Enterprise On-Ramp, or Enterprise
  Support "
 Learn the basics
-API Version 2026-11-20 827--- Page 838 ---
+API Version 2026-11-20 827
+
+--- Page 838 ---
 AWS Support
 User Guide
                     "plan to use the AWS Support API. \n\tPlease upgrade your
@@ -27740,7 +28606,9 @@ User Guide
                 cases = filter(lambda case: case["status"] == "resolved", cases)
             return cases
 Learn the basics
-API Version 2026-11-20 829--- Page 840 ---
+API Version 2026-11-20 829
+
+--- Page 840 ---
 AWS Support
 User Guide
 • For API details, see the following topics in AWS SDK for Python (Boto3) API Reference.
@@ -27802,7 +28670,9 @@ in the AWS Code Examples Repository.
     /// <param name="data">The data for the attachment.</param>
     /// <param name="fileName">The file name for the attachment.</param>
 Actions
-API Version 2026-11-20 831--- Page 842 ---
+API Version 2026-11-20 831
+
+--- Page 842 ---
 AWS Support
 User Guide
     /// <param name="attachmentSetId">Optional setId for the attachment. Creates
@@ -27912,7 +28782,9 @@ export const main = async () => {
           },
         ],
 Actions
-API Version 2026-11-20 834--- Page 845 ---
+API Version 2026-11-20 834
+
+--- Page 845 ---
 AWS Support
 User Guide
       }),
@@ -28023,7 +28895,9 @@ The following code examples show how to use AddCommunicationToCase.
 Action examples are code excerpts from larger programs and must be run in context. You can see
 this action in context in the following code examples:
 Actions
-API Version 2026-11-20 837--- Page 848 ---
+API Version 2026-11-20 837
+
+--- Page 848 ---
 AWS Support
 User Guide
 • Learn the basics
@@ -28126,7 +29000,9 @@ export const main = async () => {
   try {
     // Add a communication to a case.
 Actions
-API Version 2026-11-20 840--- Page 851 ---
+API Version 2026-11-20 840
+
+--- Page 851 ---
 AWS Support
 User Guide
     const response = await client.send(
@@ -28233,7 +29109,9 @@ class SupportWrapper:
         :param attachment_set_id: The ID of an existing attachment set.
         :param case_id: The ID of the case.
 Actions
-API Version 2026-11-20 843--- Page 854 ---
+API Version 2026-11-20 843
+
+--- Page 854 ---
 AWS Support
 User Guide
         """
@@ -28344,7 +29222,9 @@ Output:
 For more information, see Case management in the AWS Support User Guide.
 • For API details, see CreateCase in AWS CLI Command Reference.
 Actions
-API Version 2026-11-20 846--- Page 857 ---
+API Version 2026-11-20 846
+
+--- Page 857 ---
 AWS Support
 User Guide
 Java
@@ -28451,7 +29331,9 @@ suspend fun createSupportCase(
 }
 • For API details, see CreateCase in AWS SDK for Kotlin API reference.
 Actions
-API Version 2026-11-20 849--- Page 860 ---
+API Version 2026-11-20 849
+
+--- Page 860 ---
 AWS Support
 User Guide
 PowerShell
@@ -28518,7 +29400,9 @@ class SupportWrapper:
                 serviceCode=service["code"],
                 severityCode=severity["code"],
 Actions
-API Version 2026-11-20 851--- Page 862 ---
+API Version 2026-11-20 851
+
+--- Page 862 ---
 AWS Support
 User Guide
                 categoryCode=category["code"],
@@ -28623,7 +29507,9 @@ in the AWS Code Examples Repository.
  response.attachment().fileName());
         } catch (SupportException e) {
 Actions
-API Version 2026-11-20 854--- Page 865 ---
+API Version 2026-11-20 854
+
+--- Page 865 ---
 AWS Support
 User Guide
             System.out.println(e.getLocalizedMessage());
@@ -28732,7 +29618,9 @@ User Guide
         else:
             return attached_file
 Actions
-API Version 2026-11-20 857--- Page 868 ---
+API Version 2026-11-20 857
+
+--- Page 868 ---
 AWS Support
 User Guide
 • For API details, see DescribeAttachment in AWS SDK for Python (Boto3) API Reference.
@@ -28838,7 +29726,9 @@ Output:
 For more information, see Case management in the AWS Support User Guide.
 • For API details, see DescribeCases in AWS CLI Command Reference.
 Actions
-API Version 2026-11-20 860--- Page 871 ---
+API Version 2026-11-20 860
+
+--- Page 871 ---
 AWS Support
 User Guide
 Java
@@ -28939,7 +29829,9 @@ PowerShell
 Tools for PowerShell V4
 Example 1: Returns the details of all support cases.
 Actions
-API Version 2026-11-20 863--- Page 874 ---
+API Version 2026-11-20 863
+
+--- Page 874 ---
 AWS Support
 User Guide
 Get-ASACase
@@ -29041,7 +29933,9 @@ User Guide
             return cases
 • For API details, see DescribeCases in AWS SDK for Python (Boto3) API Reference.
 Actions
-API Version 2026-11-20 866--- Page 877 ---
+API Version 2026-11-20 866
+
+--- Page 877 ---
 AWS Support
 User Guide
 For a complete list of AWS SDK developer guides and code examples, see Using AWS Support with
@@ -29150,7 +30044,9 @@ in the AWS Code Examples Repository.
                     attachId = detail.attachmentId();
                 }
 Actions
-API Version 2026-11-20 869--- Page 880 ---
+API Version 2026-11-20 869
+
+--- Page 880 ---
 AWS Support
 User Guide
             }
@@ -29248,7 +30144,9 @@ Get-ASACommunication -CaseId "case-12345678910-2013-c4c1d2bf33c5cf47" -AfterTime
 • For API details, see DescribeCommunications in AWS Tools for PowerShell Cmdlet Reference
 (V5).
 Actions
-API Version 2026-11-20 872--- Page 883 ---
+API Version 2026-11-20 872
+
+--- Page 883 ---
 AWS Support
 User Guide
 Python
@@ -29350,7 +30248,9 @@ To list AWS services and service categories
 The following describe-services example lists the available service categories for
 requesting general information.
 Actions
-API Version 2026-11-20 875--- Page 886 ---
+API Version 2026-11-20 875
+
+--- Page 886 ---
 AWS Support
 User Guide
 aws support describe-services \
@@ -29469,7 +30369,9 @@ suspend fun displayServices(): List<String> {
     var catName = ""
     val sevCatList = mutableListOf<String>()
 Actions
-API Version 2026-11-20 878--- Page 889 ---
+API Version 2026-11-20 878
+
+--- Page 889 ---
 AWS Support
 User Guide
     val servicesRequest =
@@ -29568,7 +30470,9 @@ class SupportWrapper:
         Currently, only "en" (English) and "ja" (Japanese) are supported.
         :return: The list of AWS service descriptions.
 Actions
-API Version 2026-11-20 881--- Page 892 ---
+API Version 2026-11-20 881
+
+--- Page 892 ---
 AWS Support
 User Guide
         """
@@ -29679,7 +30583,9 @@ Note
 There's more on GitHub. Find the complete example and learn how to set up and run
 in the AWS Code Examples Repository.
 Actions
-API Version 2026-11-20 884--- Page 895 ---
+API Version 2026-11-20 884
+
+--- Page 895 ---
 AWS Support
 User Guide
     public static String displaySevLevels(SupportClient supportClient) {
@@ -29781,7 +30687,9 @@ Get-ASASeverityLevel -Language "ja"
 • For API details, see DescribeSeverityLevels in AWS Tools for PowerShell Cmdlet Reference
 (V5).
 Actions
-API Version 2026-11-20 887--- Page 898 ---
+API Version 2026-11-20 887
+
+--- Page 898 ---
 AWS Support
 User Guide
 Python
@@ -29889,7 +30797,9 @@ Get-ASATrustedAdvisorCheckRefreshStatus -CheckId @("checkid1", "checkid2")
 • For API details, see DescribeTrustedAdvisorCheckRefreshStatuses in AWS Tools for
 PowerShell Cmdlet Reference (V4).
 Actions
-API Version 2026-11-20 890--- Page 901 ---
+API Version 2026-11-20 890
+
+--- Page 901 ---
 AWS Support
 User Guide
 Tools for PowerShell V5
@@ -29960,7 +30870,9 @@ Tools for PowerShell V5
 Example 1: Returns the results of a Trusted Advisor check. The list of available Trusted
 Advisor checks can be obtained using Get-ASATrustedAdvisorChecks. The output is
 Actions
-API Version 2026-11-20 892--- Page 903 ---
+API Version 2026-11-20 892
+
+--- Page 903 ---
 AWS Support
 User Guide
 the overall status of the check, the timestamp at which the check was last run and the
@@ -30064,7 +30976,9 @@ The following describe-trusted-advisor-checks example lists the available
 Trusted Advisor checks in your AWS account. This information includes the check name, ID,
 description, category, and metadata. Note that the output is shortened for readability.
 Actions
-API Version 2026-11-20 895--- Page 906 ---
+API Version 2026-11-20 895
+
+--- Page 906 ---
 AWS Support
 User Guide
 aws support describe-trusted-advisor-checks \
@@ -30134,7 +31048,9 @@ Output:
         "status": "enqueued",
         "millisUntilNextRefreshable": 3599992
 Actions
-API Version 2026-11-20 897--- Page 908 ---
+API Version 2026-11-20 897
+
+--- Page 908 ---
 AWS Support
 User Guide
     }
@@ -30228,7 +31144,9 @@ in the AWS Code Examples Repository.
     }
 • For API details, see ResolveCase in AWS SDK for Java 2.x API Reference.
 Actions
-API Version 2026-11-20 900--- Page 911 ---
+API Version 2026-11-20 900
+
+--- Page 911 ---
 AWS Support
 User Guide
 JavaScript
@@ -30323,7 +31241,9 @@ class SupportWrapper:
             if err.response["Error"]["Code"] == "SubscriptionRequiredException":
                 logger.info(
 Actions
-API Version 2026-11-20 903--- Page 914 ---
+API Version 2026-11-20 903
+
+--- Page 914 ---
 AWS Support
 User Guide
                     "You must have a Business, Enterprise On-Ramp, or Enterprise
@@ -30420,7 +31340,9 @@ check_error() {
     local cmd_output="$1"
     local cmd_status="$2"
     local error_msg="$3"
-    local is_fatal="${4:-true}"    if [[ $cmd_status -ne 0 || "$cmd_output" =~ [Ee][Rr][Rr][Oo][Rr] ]]; then
+    local is_fatal="${4:-true}"
+
+    if [[ $cmd_status -ne 0 || "$cmd_output" =~ [Ee][Rr][Rr][Oo][Rr] ]]; then
         echo "ERROR: $error_msg" | tee -a "$LOG_FILE"
         echo "Command returned status: $cmd_status" >> "$LOG_FILE"
 
@@ -30527,7 +31449,9 @@ else
         SERVICE_CODE="general-info"
         echo "Using default service code: $SERVICE_CODE" | tee -a "$LOG_FILE"
 Getting started with technical support
-API Version 2026-11-20 908--- Page 919 ---
+API Version 2026-11-20 908
+
+--- Page 919 ---
 AWS Support
 User Guide
     else
@@ -30635,7 +31559,9 @@ User Guide
  '$CASE_ID' --communication-body 'This is an additional communication for the
  test case.' $CC_EMAIL_PARAM" 2>&1) || COMM_OUTPUT=""
 
-        check_error "$COMM_OUTPUT" $? "Failed to add communication to case"        # Step 6: View communications for the case
+        check_error "$COMM_OUTPUT" $? "Failed to add communication to case"
+
+        # Step 6: View communications for the case
         echo "" | tee -a "$LOG_FILE"
         echo "Step 6: Viewing communications for the support case..." | tee -a
  "$LOG_FILE"
@@ -30722,7 +31648,9 @@ For a complete list of AWS SDK developer guides and code examples, see Using AWS
 an AWS SDK. This topic also includes information about getting started and details about previous
 SDK versions.
 Getting started with technical support
-API Version 2026-11-20 913--- Page 924 ---
+API Version 2026-11-20 913
+
+--- Page 924 ---
 AWS Support
 User Guide
 Monitoring and logging for AWS Support
@@ -30751,7 +31679,9 @@ account:
 • A support case is created, resolved, or reopened
 • A correspondence is added to an existing support case
 Integrating AWS Support into EDAs
-API Version 2026-11-20 914--- Page 925 ---
+API Version 2026-11-20 914
+
+--- Page 925 ---
 AWS Support
 User Guide
 You do this by using Amazon EventBridge to route events from AWS Support to other software
@@ -30775,7 +31705,9 @@ Description
 Support Case Update
 Represents a change in a support case.
 How EventBridge routes AWS Support events
-API Version 2026-11-20 915--- Page 926 ---
+API Version 2026-11-20 915
+
+--- Page 926 ---
 AWS Support
 User Guide
 Event structure
@@ -30840,7 +31772,9 @@ see Event structure  in the Amazon EventBridge Events Reference.
   . . .,
   "detail": {
 Support Case Update event
-API Version 2026-11-20 917--- Page 928 ---
+API Version 2026-11-20 917
+
+--- Page 928 ---
 AWS Support
 User Guide
     "case-id" : "string",
@@ -30957,7 +31891,9 @@ Example Support Case Update event example: Support case reopened
         "display-id": "1234563851",
         "communication-id": "",
 Support Case Update event
-API Version 2026-11-20 920--- Page 931 ---
+API Version 2026-11-20 920
+
+--- Page 931 ---
 AWS Support
 User Guide
         "event-name": "ReopenCase",
@@ -30990,7 +31926,9 @@ Additionally, you can conﬁgure other AWS services to further analyze and act u
 collected in CloudTrail logs. For more information, see the following:
 • Overview for creating a trail
 Logging AWS Support API calls with AWS CloudTrail
-API Version 2026-11-20 921--- Page 932 ---
+API Version 2026-11-20 921
+
+--- Page 932 ---
 AWS Support
 User Guide
 • CloudTrail supported services and integrations
@@ -31060,7 +31998,9 @@ The following example shows a CloudTrail log entry for the CreateCase operation.
          "awsRegion": "us-east-1",
          "sourceIPAddress": "198.51.100.15",
 Understanding AWS Support log ﬁle entries
-API Version 2026-11-20 923--- Page 934 ---
+API Version 2026-11-20 923
+
+--- Page 934 ---
 AWS Support
 User Guide
          "userAgent": "signin.amazonaws.com",
@@ -31142,7 +32082,9 @@ following:
 • Overview for creating a trail
 • CloudTrail supported services and integrations
 Logging AWS Support App API calls with CloudTrail
-API Version 2026-11-20 925--- Page 936 ---
+API Version 2026-11-20 925
+
+--- Page 936 ---
 AWS Support
 User Guide
 • Conﬁguring Amazon SNS notiﬁcations for CloudTrail
@@ -31270,7 +32212,9 @@ operation.
     "recipientAccountId": "111122223333",
     "eventCategory": "Management"
 Understanding AWS Support App log ﬁle entries
-API Version 2026-11-20 928--- Page 939 ---
+API Version 2026-11-20 928
+
+--- Page 939 ---
 AWS Support
 User Guide
 }
@@ -31353,7 +32297,9 @@ it was made, and additional details.
 To learn more about CloudTrail, including how to conﬁgure and enable it, see the AWS CloudTrail
 User Guide.
 Logging AWS Support Plans API calls with AWS CloudTrail
-API Version 2026-11-20 931--- Page 942 ---
+API Version 2026-11-20 931
+
+--- Page 942 ---
 AWS Support
 User Guide
 AWS Support Plans information in CloudTrail
@@ -31383,7 +32329,9 @@ For more information, see the CloudTrail userIdentity element.
 You can also aggregate AWS Support Plans log ﬁles from multiple AWS Regions and multiple
 accounts into a single Amazon S3 bucket.
 AWS Support Plans information in CloudTrail
-API Version 2026-11-20 932--- Page 943 ---
+API Version 2026-11-20 932
+
+--- Page 943 ---
 AWS Support
 User Guide
 Understanding AWS Support Plans log ﬁle entries
@@ -31518,7 +32466,9 @@ operation.
             }
         }
 Understanding AWS Support Plans log ﬁle entries
-API Version 2026-11-20 935--- Page 946 ---
+API Version 2026-11-20 935
+
+--- Page 946 ---
 AWS Support
 User Guide
     },
@@ -31658,7 +32608,9 @@ operation.
     "eventID": "b711bc30-16a5-4579-8f0d-9ada8fe6d1ce",
     "readOnly": true,
 Understanding AWS Support Plans log ﬁle entries
-API Version 2026-11-20 938--- Page 949 ---
+API Version 2026-11-20 938
+
+--- Page 949 ---
 AWS Support
 User Guide
     "eventType": "AwsApiCall",
@@ -31809,7 +32761,9 @@ User Guide
   "recipientAccountId": "111122223333"
 }
 Logging console actions for changes to your Support plan
-API Version 2026-11-20 942--- Page 953 ---
+API Version 2026-11-20 942
+
+--- Page 953 ---
 AWS Support
 User Guide
 Monitoring and logging for AWS Trusted Advisor
@@ -31839,7 +32793,9 @@ Topics
 • Monitoring AWS Trusted Advisor check results with Amazon EventBridge
 • Creating Amazon CloudWatch alarms to monitor AWS Trusted Advisor metrics
 • Logging AWS Trusted Advisor console actions with AWS CloudTrail
-API Version 2026-11-20 943--- Page 954 ---
+API Version 2026-11-20 943
+
+--- Page 954 ---
 AWS Support
 User Guide
 Monitoring AWS Trusted Advisor check results with Amazon
@@ -31874,7 +32830,9 @@ changes to a value that you specify in a rule.
 Depending on the status change, you can send notiﬁcations, capture status information, take
 corrective action, initiate events, or take other actions. For example, you can specify the following
 Monitoring Trusted Advisor check results with EventBridge
-API Version 2026-11-20 944--- Page 955 ---
+API Version 2026-11-20 944
+
+--- Page 955 ---
 AWS Support
 User Guide
 target types if a check changes status from no problems detected (green) to recommended action
@@ -31904,7 +32862,9 @@ To create an EventBridge rule for Trusted Advisor
 1.
 Open the Amazon EventBridge console at https://console.aws.amazon.com/events/.
 Monitoring Trusted Advisor check results with EventBridge
-API Version 2026-11-20 945--- Page 956 ---
+API Version 2026-11-20 945
+
+--- Page 956 ---
 AWS Support
 User Guide
 2.
@@ -31946,7 +32906,9 @@ investigation.
 that you want.
 14. Choose Next.
 Monitoring Trusted Advisor check results with EventBridge
-API Version 2026-11-20 946--- Page 957 ---
+API Version 2026-11-20 946
+
+--- Page 957 ---
 AWS Support
 User Guide
 15. In the Select target(s) page, choose the target type that you created for this rule, and then
@@ -32015,7 +32977,9 @@ status changes, such as 5 minutes.
 11. Under Conditions, choose Static, and then specify the alarm condition for when the alarm
 should start.
 Prerequisites
-API Version 2026-11-20 948--- Page 959 ---
+API Version 2026-11-20 948
+
+--- Page 959 ---
 AWS Support
 User Guide
 For example, if you choose Greater/Equal >=threshold and enter 1 for the threshold value,
@@ -32089,7 +33053,9 @@ State Change Actions:
 - ALARM: [arn:aws:sns:us-east-1:123456789012:Default_CloudWatch_Alarms_Topic]
 - INSUFFICIENT_DATA:
 Prerequisites
-API Version 2026-11-20 951--- Page 962 ---
+API Version 2026-11-20 951
+
+--- Page 962 ---
 AWS Support
 User Guide
 CloudWatch metrics for Trusted Advisor
@@ -32193,7 +33159,9 @@ User Guide
                     "Value": "eu-west-1"
                 }
 CloudWatch metrics for Trusted Advisor
-API Version 2026-11-20 954--- Page 965 ---
+API Version 2026-11-20 954
+
+--- Page 965 ---
 AWS Support
 User Guide
             ],
@@ -32369,7 +33337,9 @@ recommended).
 Trusted Advisor service quota-level metrics
 You can use the following metrics for AWS service quotas.
 Trusted Advisor metrics and dimensions
-API Version 2026-11-20 958--- Page 969 ---
+API Version 2026-11-20 958
+
+--- Page 969 ---
 AWS Support
 User Guide
 Metric
@@ -32402,7 +33372,9 @@ CloudTrail
 Trusted Advisor is integrated with AWS CloudTrail, a service that provides a record of actions taken
 by a user, role, or an AWS service in Trusted Advisor. CloudTrail captures actions for Trusted Advisor
 Logging AWS Trusted Advisor console actions with AWS CloudTrail
-API Version 2026-11-20 959--- Page 970 ---
+API Version 2026-11-20 959
+
+--- Page 970 ---
 AWS Support
 User Guide
 as events. The calls captured include calls from the Trusted Advisor console. If you create a trail,
@@ -32472,7 +33444,9 @@ User Guide
 • ListOrganizationRecommendationResources
 • ListOrganizationRecommendations
 Trusted Advisor information in CloudTrail
-API Version 2026-11-20 961--- Page 972 ---
+API Version 2026-11-20 961
+
+--- Page 972 ---
 AWS Support
 User Guide
 • ListOrganizationalUnitsForParent
@@ -32640,7 +33614,9 @@ action. This action creates a report for your AWS organization.
         "awsRegion":"us-east-1",
         "sourceIPAddress":"100.127.36.171",
 Example: Trusted Advisor Log File Entries
-API Version 2026-11-20 965--- Page 976 ---
+API Version 2026-11-20 965
+
+--- Page 976 ---
 AWS Support
 User Guide
         "userAgent":"signin.amazonaws.com",
@@ -32758,7 +33734,9 @@ Elastic Load Balancing
 Troubleshoot your application load balancers | Troubleshoot
 your Classic Load Balancer
 Service-speciﬁc troubleshooting
-API Version 2026-11-20 968--- Page 979 ---
+API Version 2026-11-20 968
+
+--- Page 979 ---
 AWS Support
 User Guide
 Service
@@ -32868,7 +33846,9 @@ Amazon WorkSpaces
 Troubleshooting Amazon WorkSpaces issues | Troubleshooting
 Amazon WorkSpaces client issues
 Service-speciﬁc troubleshooting
-API Version 2026-11-20 971--- Page 982 ---
+API Version 2026-11-20 971
+
+--- Page 982 ---
 AWS Support
 User Guide
 Document history
@@ -32996,7 +33976,9 @@ IAM policies for the Support
 Center Console API operation
 s.
 October 27, 2026
-API Version 2026-11-20 974--- Page 985 ---
+API Version 2026-11-20 974
+
+--- Page 985 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -33133,7 +34115,9 @@ information, see Viewing AWS
 Security Hub CSPM controls in
 AWS Trusted Advisor.
 August 27, 2026
-API Version 2026-11-20 977--- Page 988 ---
+API Version 2026-11-20 977
+
+--- Page 988 ---
 AWS Support
 User Guide
 Updated AWS Support Plans
@@ -33279,7 +34263,9 @@ IAM policies for the Support
 Center Console API operation
 s.
 June 26, 2026
-API Version 2026-11-20 980--- Page 991 ---
+API Version 2026-11-20 980
+
+--- Page 991 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -33426,7 +34412,9 @@ For more information, see
 Understanding AWS Support
 response times.
 April 14, 2026
-API Version 2026-11-20 983--- Page 994 ---
+API Version 2026-11-20 983
+
+--- Page 994 ---
 AWS Support
 User Guide
 Updated deadline for Support
@@ -33533,7 +34521,9 @@ For details, see the Change
 log for AWS Trusted Advisor
 checks.
 January 9, 2026
-API Version 2026-11-20 985--- Page 996 ---
+API Version 2026-11-20 985
+
+--- Page 996 ---
 AWS Support
 User Guide
 Updated Change AWS
@@ -33645,7 +34635,9 @@ information, see Editing and
 deleting a service-linked role
 for Support.
 October 31, 2025
-API Version 2026-11-20 987--- Page 998 ---
+API Version 2026-11-20 987
+
+--- Page 998 ---
 AWS Support
 User Guide
 Updated Trusted Advisor
@@ -33751,7 +34743,9 @@ For details, see the Change
 log for AWS Trusted Advisor
 checks.
 July 3, 2025
-API Version 2026-11-20 989--- Page 1000 ---
+API Version 2026-11-20 989
+
+--- Page 1000 ---
 AWS Support
 User Guide
 Updated Trusted Advisor
@@ -33873,7 +34867,9 @@ For details, see the Change
 log for AWS Trusted Advisor
 checks.
 May 21, 2025
-API Version 2026-11-20 991--- Page 1002 ---
+API Version 2026-11-20 991
+
+--- Page 1002 ---
 AWS Support
 User Guide
 New feature: Update support
@@ -33986,7 +34982,9 @@ checks. For more informati
 on, see Change log for AWS
 Trusted Advisor checks.
 November 7, 2024
-API Version 2026-11-20 993--- Page 1004 ---
+API Version 2026-11-20 993
+
+--- Page 1004 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -34124,7 +35122,9 @@ Checks. For more informati
 on, see Change log for AWS
 Trusted Advisor checks.
 July 21, 2024
-API Version 2026-11-20 996--- Page 1007 ---
+API Version 2026-11-20 996
+
+--- Page 1007 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -34273,7 +35273,9 @@ more information, see AWS
 managed policy: AWSSuppor
 tServiceRolePolicy.
 January 17, 2024
-API Version 2026-11-20 999--- Page 1010 ---
+API Version 2026-11-20 999
+
+--- Page 1010 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -34424,7 +35426,9 @@ more information, see the
 Change log for AWS Trusted
 Advisor checks.
 October 12, 2023
-API Version 2026-11-20 1002--- Page 1013 ---
+API Version 2026-11-20 1002
+
+--- Page 1013 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -34571,7 +35575,9 @@ Manager. For more informati
 on, see the Change log for
 AWS Trusted Advisor checks.
 April 27, 2023
-API Version 2026-11-20 1005--- Page 1016 ---
+API Version 2026-11-20 1005
+
+--- Page 1016 ---
 AWS Support
 User Guide
 Added documentation for
@@ -34698,7 +35704,9 @@ for technical support cases.
 Creating support cases in a
 Slack channel.
 December 14, 2022
-API Version 2026-11-20 1008--- Page 1019 ---
+API Version 2026-11-20 1008
+
+--- Page 1019 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -34838,7 +35846,9 @@ with the AWS Support App.
 For more information, see
 Conﬁguring a Slack channel.
 September 22, 2022
-API Version 2026-11-20 1011--- Page 1022 ---
+API Version 2026-11-20 1011
+
+--- Page 1022 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -34959,7 +35969,9 @@ more information, see AWS
 managed policy: AWSSuppor
 tServiceRolePolicy.
 June 23, 2022
-API Version 2026-11-20 1014--- Page 1025 ---
+API Version 2026-11-20 1014
+
+--- Page 1025 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -35108,7 +36120,9 @@ Security Hub CSPM controls
 in the AWS Trusted Advisor
 console.
 January 18, 2022
-API Version 2026-11-20 1017--- Page 1028 ---
+API Version 2026-11-20 1017
+
+--- Page 1028 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -35219,7 +36233,9 @@ For more information, see
 Reopening a closed case and
 Creating a related case.
 June 8, 2021
-API Version 2026-11-20 1020--- Page 1031 ---
+API Version 2026-11-20 1020
+
+--- Page 1031 ---
 AWS Support
 User Guide
 Updated documentation for
@@ -35334,7 +36350,9 @@ For more information, see Create organizat
 ional view reports.
 November 17, 2020
 Earlier updates
-API Version 2026-11-20 1022--- Page 1033 ---
+API Version 2026-11-20 1022
+
+--- Page 1033 ---
 AWS Support
 User Guide
 Change

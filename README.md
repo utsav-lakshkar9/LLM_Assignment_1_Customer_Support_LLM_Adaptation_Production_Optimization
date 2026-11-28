@@ -20,8 +20,14 @@ Completing this pipeline — from domain PDFs to a fine-tuned, quantized, produc
 
 ## Corpus Cleaning and Validation
 
+## Corpus Cleaning and Validation
+
 The domain corpus was constructed from nine technical documents covering AWS, Ubuntu, Cisco and Microsoft troubleshooting documentation. The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, document-level near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
 
-The preprocessing pipeline generated 3,658 initial chunks, of which 3,585 were retained and 73 were rejected, resulting in a chunk retention rate of 98.00%. The cleaning process reduced the original word count from 1,384,873 to 1,347,199, representing a reduction of 2.72%.
+A near-duplicate review module was developed to identify the closest retained chunks for each rejected near-duplicate chunk. The review revealed that high textual similarity could result in the removal of distinct technical procedures, commands and configuration information. A human-in-the-loop refinement approach was therefore implemented using a predefined exclusion list to protect 14 relevant technical chunks from near-duplicate rejection.
 
-A separate automated validation module was developed to verify corpus integrity, JSON structure, duplicate detection, chunk lengths, statistical reconciliation and consistency between the cleaned TXT files and JSON records. All 20 automated validation checks passed with zero failures and zero warnings. Rejected chunks were preserved separately to support manual quality assessment and reproducibility.
+The final preprocessing pipeline generated 3,658 initial chunks, of which 3,599 were retained and 59 were rejected, resulting in a chunk retention rate of 98.39%. The cleaning process reduced the original word count from 1,384,873 to 1,352,564, representing a reduction of 2.33%.
+
+A separate automated validation module was developed to verify corpus integrity, JSON structure, duplicate detection, chunk lengths, statistical reconciliation and consistency between the cleaned TXT files and JSON records. All 20 automated validation checks passed with zero failures and zero warnings.
+
+Rejected chunks and near-duplicate comparison reports were preserved separately to support manual quality assessment, transparency and reproducibility.

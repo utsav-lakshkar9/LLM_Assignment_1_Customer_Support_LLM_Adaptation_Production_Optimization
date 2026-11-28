@@ -402,7 +402,10 @@ def validate_txt_files(cleaned, statistics):
     actual_files = {
         file.name
         for file in CORPUS_PATH.glob("*.txt")
-        if file.name != "validation_report.txt"
+        if file.name not in {
+        "validation_report.txt",
+        "near_duplicate_review.txt"
+        }
     }
 
     record_result(

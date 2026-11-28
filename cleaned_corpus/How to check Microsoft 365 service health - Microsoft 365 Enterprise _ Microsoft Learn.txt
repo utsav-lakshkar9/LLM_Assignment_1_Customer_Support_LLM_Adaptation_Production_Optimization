@@ -33,9 +33,7 @@ format.
 The Overview tab (the default view) shows all services, their current health state, and any active
 incidents or advisories. An icon and status in the Health column indicate the state of each service.
 The Issues for your organization to act on section lists any issues detected in your environment
-that require your action. If there are no issues in your environment that need action, this section
-
---- Page 3 ---
+that require your action. If there are no issues in your environment that need action, this section--- Page 3 ---
 won't be visible.
 The Active issues Microsoft is working on section lists active incidents and advisories that
 Microsoft is working to resolve.
@@ -73,9 +71,7 @@ Tip
 You can also use the Microsoft 365 Admin app
  on your mobile device to view Service
 health, which is a great way to stay current with push notifications.
-View details of posted service health issue
-
---- Page 5 ---
+View details of posted service health issue--- Page 5 ---
 The advisory or incident summary provides the following information:
 Title - A summary of the problem.
 ID - A numeric identifier for the problem.
@@ -132,9 +128,7 @@ Incidents and advisories
 Expand table
 Status definitions
 ﾉ
-Expand table
-
---- Page 8 ---
+Expand table--- Page 8 ---
 Status
 Definition
 intermittent interruptions, or if a feature isn't working, for example.
@@ -171,9 +165,7 @@ We've published a Post Incident Report for a specific issue that includes root c
 information and next steps to ensure a similar issue doesn't reoccur.
 Message Post Types
 ﾉ
-Expand table
-
---- Page 9 ---
+Expand table--- Page 9 ---
 Type
 Definition
 Quick
@@ -224,9 +216,3 @@ language in the issue details page that appears after you click the title of an 
 Set your preferred language
 Machine translation in Service
 health dashboard
-
---- Page 11 ---
-Message center Preferences
-How to check Windows release health on admin center
-Last updated on 02/09/2026
-Related articles

@@ -40,7 +40,7 @@ Account & billing
 Resources
 Buy Microsoft 365
 All Microsoft
-Search
+
 UTSAV LAKSHKAR .
 Get help with Copilot
 How do I run the Network troubleshooter?
@@ -76,10 +76,7 @@ one or more reasons.
 General troubleshooting
 Please try the following general troubleshooting steps to help solve the Wi-Fi problem.
 Step 1. Check your network connection status
-Select the Network, Sound, or Battery icons (
-  
-  
- ) on the right side of the taskbar.
+Select the Network, Sound, or Battery icons ( ) on the right side of the taskbar.
 Make sure that Wi-Fi is turned on.
 Check if your network name shows Connected below it. If it displays a status other than
 Connected, select a Wi-Fi network you recognize from the list of available networks. Then,
@@ -113,9 +110,7 @@ Plug your router back into the power source.
 Wait a few minutes for the modem and router to fully power on. You can usually tell when
 they’re ready by looking at the status lights on the two devices.
 On your PC, try to connect again.
-Step 5. Adjust Wi-Fi channel and frequency
-
---- Page 5 ---
+Step 5. Adjust Wi-Fi channel and frequency--- Page 5 ---
 Try connecting to a network on a different frequency band. Many consumer Wi-Fi routers
 broadcast at two different network frequency bands: 2.4 GHz and 5 GHz. These will appear as
 separate networks in the list of available Wi-Fi networks. If your list of available Wi-Fi networks
@@ -162,9 +157,7 @@ After your PC restarts, Windows will automatically look for and install the netw
 Check to see if that fixes your connection problem. If Windows doesn't automatically install a
 driver, try to install the backup driver you saved before uninstalling.
 Step 9. Use the ping test to check if there's a problem with Wi-Fi
-router connection
-
---- Page 7 ---
+router connection--- Page 7 ---
 Check to see if there is a problem with the connection to your Wi-Fi router.  Do this by using a
 ping test.
 1. In the search box
@@ -210,9 +203,7 @@ This can help solve connection problems you might have after upgrading from Wind
 Windows 11. It can also help to fix the problem where you can connect to the Internet but can't
 connect to shared network drives. Network reset removes any network adapters you have installed
 and the settings for them. After your PC restarts, any network adapters are reinstalled, and the
-settings for them are set to the defaults.
-
---- Page 9 ---
+settings for them are set to the defaults.--- Page 9 ---
 1. Select the Start
   button, then enter settings. Select Settings
   > Network & internet
@@ -251,9 +242,7 @@ Restart WLAN Service:
 Press Win + R, type services.msc, and press Enter.
 Find WLAN AutoConfig, right-click, and select Restart.
 Wi-Fi connection is dropping frequently
-If the Wi-Fi connection drops frequently, disrupting work or streaming, follow the below steps.
-
---- Page 11 ---
+If the Wi-Fi connection drops frequently, disrupting work or streaming, follow the below steps.--- Page 11 ---
 Check Power Settings
 Go to Control Panel > Hardware and Sound > Power Options.
 Select your plan and click Change plan settings.
@@ -297,9 +286,7 @@ Check your DNS server. Verify that you have a DNS server listed and that you ca
 ping the DNS server:
 Open Command Prompt as Administrator. Type ipconfig /all | findstr /c:"DNS Servers"
 and press Enter. Note the DNS Server IP address.
-At the command prompt, type ping [DNS server address].
-
---- Page 13 ---
+At the command prompt, type ping [DNS server address].--- Page 13 ---
 If you have a valid IP address but can’t ping your DNS server, you can change your DNS
 server to a different address and then try to ping the new address. There are many free
 public DNS servers. To find them, go to the web and search for public DNS servers. To
@@ -319,9 +306,7 @@ Wi-Fi is turned off in Wi-Fi settings. Open Settings, then select Network & in
 sure Wi-Fi is turned on.
 Your adapter doesn’t support the frequency that your network is broadcasting on. For
 example, your adapter might only support the 2.4 GHz frequency band, but your network is
-using the 5 GHz band. Check the documentation for your router to find out what frequency
-
---- Page 14 ---
+using the 5 GHz band. Check the documentation for your router to find out what frequency--- Page 14 ---
 it’s using. To learn more about the differences between 2.4 GHz networks and 5 GHz
 networks, check out the section Wi-Fi and your home layout.
 Your adapter supports your network frequency, but the wireless network adapter driver is
@@ -410,19 +395,3 @@ Investors
 Diversity and inclusion
 Accessibility
 Sustainability
-
-English (United States)
-Your Privacy Choices
-Consumer Health Privacy
-Sitemap
- Contact Microsoft
- Privacy
- Terms of use
- Trademarks
- Safety & eco
- Recycling
- About our ads
- © Microsoft 2026
-Was this information helpful?
-Yes
-No

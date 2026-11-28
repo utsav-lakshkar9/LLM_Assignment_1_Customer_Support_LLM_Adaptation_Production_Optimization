@@ -24,9 +24,6 @@ Ubuntu documentation
 export DEBUGINFOD_URLS="https://debuginfod.ubuntu.com"
 Ubuntu Server
 documentation
-Go
-Search
-Skip to content
 
 --- Page 2 ---
 When you run GDB, and if you have the DEBUGINFOD_URLS variable in your environment, you will be
@@ -66,10 +63,7 @@ About debuginfod
 Debug symbol packages
 Kernel crash dump
 eBPF
-R f
-Skip to content
-
---- Page 3 ---
+R f--- Page 3 ---
 Opting out of the service
 If, for some reason, you prefer not to use the service, you can opt-out of it by un-setting the
 DEBUGINFOD_URLS environment variable. This can be done by putting the following snippet inside
@@ -89,7 +83,6 @@ Reading symbols from /home/ubuntu/.cache/debuginfod_client/c0fbda15a807f880e9d0b
 unset DEBUGINFOD_URLS
 set debuginfod enabled off
 $ readelf -j .note.gnu.build-id /bin/bash
-Skip to content
 
 --- Page 4 ---
 When you are debugging a program, GDB will send the program’s Build-ID to the debuginfod server,
@@ -118,7 +111,6 @@ Description
 GNU                  0x00000014
 NT_GNU_BUILD_ID (unique build ID bitstring)
 Build ID: 7426cc87c256cb386b52891bbe4300f2f5bab8c6
-Skip to content
 
 --- Page 5 ---
 View page source

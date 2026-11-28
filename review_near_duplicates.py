@@ -92,11 +92,7 @@ def find_near_duplicate_matches(cleaned, rejected):
         )
 
         vectorizer.fit(corpus_texts)
-
-        print("\nDocument:", source)
-        print("Retained Chunks:", len(retained_chunks))
-        print("Near Duplicate Chunks:", len(rejected_chunks))
-
+        print(f"Reviewing: {source} | "f"Near Duplicates: {len(rejected_chunks)}")
         if not retained_chunks:
             for rejected_chunk in rejected_chunks:
                 review_results.append({
@@ -183,15 +179,7 @@ def find_near_duplicate_matches(cleaned, rejected):
                 "best_similarity": round(best_similarity, 6),
                 "review_status": review_status,
                 "matches": matches
-            })
-
-            print(
-                f"Rejected Chunk {rejected_chunk['chunk_id']} "
-                f"-> Retained Chunk "
-                f"{matches[0]['matched_chunk_id']} "
-                f"| Similarity: {best_similarity:.4f}"
-            )
-
+            })            
     return review_results
 
 

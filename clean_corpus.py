@@ -31,16 +31,11 @@ def remove_noise(text):
     r"(?im)^[ \t]*Ubuntu Server documentation[ \t]*$",
     r"(?im)^[ \t]*Ubuntu documentation[ \t]*$",    
     r"(?m)^.*(?:\.[ \t]*){5,}.*$", # Table of contents entries with dotted leaders
-    r"(?im)^[ \t]*Contents[ \t]*$", # Standalone Contents heading
-    # Cisco handbook headers
-    r"(?im)^[ \t]*Internetworking Troubleshooting Handbook, Second Edition[ \t]*$",
-    # Publication identifier
-    r"(?m)^[ \t]*1-58705-005-6[ \t]*$",
-    # Cisco page numbers
-    r"(?m)^[ \t]*7-\d+[ \t]*$",
-    # Repeated chapter number
-    r"(?im)^[ \t]*Chapter 7[ \t]*$"
-    
+    r"(?im)^[ \t]*Contents[ \t]*$", # Standalone Contents heading    
+    r"(?im)^[ \t]*Internetworking Troubleshooting Handbook, Second Edition[ \t]*$", # Cisco handbook headers    
+    r"(?m)^[ \t]*1-58705-005-6[ \t]*$", # Publication identifier    
+    r"(?m)^[ \t]*7-\d+[ \t]*$", # Cisco page numbers    
+    r"(?im)^[ \t]*Chapter 7[ \t]*$"    # Repeated chapter number
     ]
     for pattern in patterns:
         text = re.sub(pattern, "", text)
@@ -61,8 +56,7 @@ def chunk_text(text, chunk_size=500):
         current_chunk.append(paragraph)
         current_size += size
     if current_chunk:
-        chunks.append("\n\n".join(current_chunk))
-    print("Total Chunks:", len(chunks))
+        chunks.append("\n\n".join(current_chunk))    
     print("Maximum Chunk Size:",max((len(chunk.split()) for chunk in chunks),default=0))
     print("Chunks Above Target:",sum(len(chunk.split()) > 500 for chunk in chunks))
     print("Chunks Above Upper Limit:",sum(len(chunk.split()) > 750 for chunk in chunks))
@@ -96,8 +90,7 @@ def near_deduplication(chunks, source, threshold=0.90):
         page_match = re.search(r"--- Page (\d+) ---", chunks[i]) # Extract the first page marker from the chunk
         first_page = (int(page_match.group(1)) if page_match else None)        
         if first_page in excluded_pages: # Protect manually reviewed relevant chunks
-            protected_indices.append(i)
-            print(f"[PROTECTED] {source} | "f"Page: {first_page} | "f"Words: {len(chunks[i].split())}")
+            protected_indices.append(i)            
             continue        
         if not retained_indices: # Existing near-duplicate logic
             retained_indices.append(i)
@@ -142,14 +135,7 @@ def corpus_cleaning(text_path, output_path, wb_path, seen, all_cleaned_chunks, a
         text = file.read()
         normalized_text=normalize_text(text)
         pure_text=remove_noise(normalized_text)
-        chunks=chunk_text(pure_text)
-        for index, chunk in enumerate(chunks):
-                if len(chunk.split()) > 500:
-                    print("Document:", Path(text_path).name)
-                    print("Chunk Number:", index + 1)
-                    print("Word Count:", len(chunk.split()))
-                    print("Preview:", chunk[:300])
-                    print("-" * 50)
+        chunks=chunk_text(pure_text)        
         source = Path(text_path).name
         length_filtered = length_filter(chunks)
         exact_deduplicated_chunks = exact_deduplication(length_filtered, seen)
@@ -166,7 +152,6 @@ def corpus_cleaning(text_path, output_path, wb_path, seen, all_cleaned_chunks, a
         all_rejected_chunks.extend(create_chunk_records(language_rejected, source, "Language Filtering")) # Collect language-rejected chunks
     wb = load_workbook(wb_path)
     ws = wb.active
-
     ws.append([
     Path(text_path).name,
     len(text.split()),
@@ -183,7 +168,6 @@ def corpus_cleaning(text_path, output_path, wb_path, seen, all_cleaned_chunks, a
     len(cleaned_text),
     len(text) - len(cleaned_text)
     ])
-
     wb.save(wb_path)
     wb.close()
     Path(output_path).mkdir(parents=True, exist_ok=True)
@@ -216,28 +200,21 @@ def main():
     wb.save(wb_path)
     wb.close()
     seen = set()
-
     all_cleaned_chunks = []
     all_rejected_chunks = []
-
     for path in sorted(os.listdir(files_path)):
         if path.lower().endswith(".txt"):
             corpus_cleaning(files_path+path,"./cleaned_corpus",wb_path,seen,all_cleaned_chunks,all_rejected_chunks)
-
-    # Generate cleaned chunks JSON
-    with open("./cleaned_corpus/cleaned_chunks.json","w",encoding="utf-8") as file:
-        json.dump(all_cleaned_chunks,file,indent=4,ensure_ascii=False)
-
-    # Generate rejected chunks JSON
-    with open("./cleaned_corpus/rejected_chunks.json","w",encoding="utf-8") as file:
+    with open("./cleaned_corpus/cleaned_chunks.json","w",encoding="utf-8") as file: # Generate cleaned chunks JSON
+        json.dump(all_cleaned_chunks,file,indent=4,ensure_ascii=False)    
+    with open("./cleaned_corpus/rejected_chunks.json","w",encoding="utf-8") as file: # Generate rejected chunks JSON
         json.dump(all_rejected_chunks,file,indent=4,ensure_ascii=False)
-
     print("\nFinal Corpus Statistics")
     print("Total Cleaned Chunks:", len(all_cleaned_chunks))
     print("Total Rejected Chunks:", len(all_rejected_chunks))
     print("Total Original Chunks:",len(all_cleaned_chunks) + len(all_rejected_chunks))
-    print("\nJSON files generated successfully.")
-    rejection_statistics = Counter(chunk["rejection_reason"]for chunk in all_rejected_chunks)
+    print("\nJSON files generated successfully.")    
+    rejection_statistics = Counter(chunk["rejection_reason"] for chunk in all_rejected_chunks)
     print("\nRejection Statistics")
     for reason, count in rejection_statistics.items():
         print(f"{reason}: {count}")

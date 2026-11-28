@@ -21,8 +21,8 @@ def record_result(name, condition):
     message = f"[{status}] {name}"
 
     validation_results.append(message)
-    print(message)
-
+    if not condition:
+        print(message)
     return condition
 
 
@@ -198,9 +198,7 @@ def validate_chunk_lengths(cleaned):
         default=0
     )
 
-    print("Maximum Cleaned Chunk Size:", max_size)
-    print("Chunks Above Target:", above_target)
-    print("Chunks Above Upper Limit:", above_limit)
+    validation_results.extend([f"Maximum Cleaned Chunk Size: {max_size}",f"Chunks Above Target: {above_target}",f"Chunks Above Upper Limit: {above_limit}"])
 
     if above_limit > 0:
         message = (
@@ -211,9 +209,9 @@ def validate_chunk_lengths(cleaned):
         message = (
             f"[PASS] No chunks exceed {UPPER_LIMIT} words"
         )
-
     validation_results.append(message)
-    print(message)
+    if above_limit > 0:
+        print(message)
 
 
 def validate_empty_chunks(cleaned):
@@ -251,9 +249,7 @@ def validate_duplicates(cleaned):
         "No exact duplicate chunks",
         len(duplicates) == 0
     )
-
-    print("Exact Duplicate Chunks:", len(duplicates))
-
+    validation_results.append(f"Exact Duplicate Chunks: {len(duplicates)}")
 
 def validate_excel_statistics(cleaned, rejected, statistics):
     cleaned_by_source = defaultdict(list)
@@ -421,7 +417,9 @@ def validate_txt_files(cleaned, statistics):
 
         if not file_path.is_file():
             valid = False
-            print("Missing TXT:", source)
+            message = f"[FAIL] Missing TXT: {source}"
+            print(message)
+            validation_results.append(message)
             continue
 
         actual_text = file_path.read_text(
@@ -458,7 +456,7 @@ def analyze_rejected_chunks(rejected):
         for chunk in rejected
     )
 
-    print("\n========== REJECTION SUMMARY ==========")
+    validation_results.append("\n========== REJECTION SUMMARY ==========")
 
     expected_reasons = [
         "Length Filtering",
@@ -468,8 +466,7 @@ def analyze_rejected_chunks(rejected):
     ]
 
     for reason in expected_reasons:
-        message = f"{reason}: {reasons[reason]}"
-        print(message)
+        message = f"{reason}: {reasons[reason]}"        
         validation_results.append(message)
 
     record_result(
@@ -479,30 +476,15 @@ def analyze_rejected_chunks(rejected):
 
 
 def review_language_rejections(rejected):
-    print("\n========== LANGUAGE REJECTIONS ==========")
-
     language_rejected = [
         chunk for chunk in rejected
         if chunk["rejection_reason"] == "Language Filtering"
     ]
 
-    for index, chunk in enumerate(language_rejected, 1):
-        print("Rejected Chunk:", index)
-        print("Source:", chunk["source"])
-        print("Word Count:", chunk["word_count"])
-        print("Preview:", chunk["text"][:300])
-        print("-" * 80)
-
-    print(
-        "Total Language Rejected Chunks:",
-        len(language_rejected)
-    )
-
     validation_results.append(
         f"Language rejected chunks requiring review: "
         f"{len(language_rejected)}"
     )
-
 
 def generate_corpus_summary(cleaned, rejected, statistics):
     original_chunks = sum(
@@ -566,11 +548,6 @@ def generate_corpus_summary(cleaned, rejected, statistics):
         f"Cleaned Characters: {cleaned_characters}",
         f"Character Reduction: {character_reduction:.2f}%"
     ]
-
-    print("\n========== CORPUS SUMMARY ==========")
-
-    for message in summary:
-        print(message)
 
     validation_results.extend([
         "",

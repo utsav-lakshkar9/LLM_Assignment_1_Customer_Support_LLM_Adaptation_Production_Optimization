@@ -6,10 +6,14 @@
 [PASS] Word count validation
 [PASS] Character count validation
 [PASS] Minimum chunk length validation
+Maximum Cleaned Chunk Size: 692
+Chunks Above Target: 11
+Chunks Above Upper Limit: 0
 [PASS] No chunks exceed 750 words
 [PASS] Cleaned corpus is not empty
 [PASS] No empty cleaned chunks
 [PASS] No exact duplicate chunks
+Exact Duplicate Chunks: 0
 [PASS] No duplicate document rows in Excel
 [PASS] Document coverage matches raw corpus
 [PASS] JSON sources exist in Excel
@@ -17,6 +21,8 @@
 [PASS] Cleaned TXT file coverage
 [PASS] Cleaned TXT and JSON consistency
 [PASS] No empty cleaned TXT files
+
+========== REJECTION SUMMARY ==========
 Length Filtering: 5
 Exact Duplication: 0
 Near Duplication: 21

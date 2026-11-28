@@ -225,6 +225,10 @@ def main():
     print("Total Rejected Chunks:", len(all_rejected_chunks))
     print("Total Original Chunks:",len(all_cleaned_chunks) + len(all_rejected_chunks))
     print("\nJSON files generated successfully.")
+    rejection_statistics = Counter(chunk["rejection_reason"]for chunk in all_rejected_chunks)
+    print("\nRejection Statistics")
+    for reason, count in rejection_statistics.items():
+        print(f"{reason}: {count}")
 
 if __name__ == "__main__":
     main()

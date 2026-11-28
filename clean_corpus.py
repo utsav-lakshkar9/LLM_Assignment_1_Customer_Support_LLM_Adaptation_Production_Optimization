@@ -14,7 +14,8 @@ def normalize_text(text):
     cleaned = unicodedata.normalize("NFC", text) # Unicode normalization    
     cleaned = "".join(ch for ch in cleaned if unicodedata.category(ch)[0] != "C" or ch in "\n\t")  # Remove control and zero-width characters    
     cleaned = re.sub(r'[ \t]+$', '', cleaned, flags=re.MULTILINE) # Remove trailing spaces while preserving indentation    
-    cleaned = re.sub(r'\n{3,}', '\n\n', cleaned)    # Collapse 3+ newlines into 2
+    cleaned = re.sub(r'\n{3,}', '\n\n', cleaned)    # Collapse 3+ newlines into 2    
+    cleaned = re.sub(r"(?<=[a-zA-Z])-\n(?=[a-z])","",cleaned) # Repair words split across lines by PDF extraction
     return cleaned.strip()
 
 def remove_noise(text):
@@ -24,7 +25,18 @@ def remove_noise(text):
     r"(?im)^[ \t]*Go[ \t]*$",
     r"(?im)^[ \t]*Was this information helpful\?[ \t]*$",
     r"(?im)^[ \t]*Ubuntu Server documentation[ \t]*$",
-    r"(?im)^[ \t]*Ubuntu documentation[ \t]*$"
+    r"(?im)^[ \t]*Ubuntu documentation[ \t]*$",    
+    r"(?m)^.*(?:\.[ \t]*){5,}.*$", # Table of contents entries with dotted leaders
+    r"(?im)^[ \t]*Contents[ \t]*$", # Standalone Contents heading
+    # Cisco handbook headers
+    r"(?im)^[ \t]*Internetworking Troubleshooting Handbook, Second Edition[ \t]*$",
+    # Publication identifier
+    r"(?m)^[ \t]*1-58705-005-6[ \t]*$",
+    # Cisco page numbers
+    r"(?m)^[ \t]*7-\d+[ \t]*$",
+    # Repeated chapter number
+    r"(?im)^[ \t]*Chapter 7[ \t]*$"
+    
     ]
     for pattern in patterns:
         text = re.sub(pattern, "", text)
@@ -48,7 +60,8 @@ def chunk_text(text, chunk_size=500):
         chunks.append("\n\n".join(current_chunk))
     print("Total Chunks:", len(chunks))
     print("Maximum Chunk Size:",max((len(chunk.split()) for chunk in chunks),default=0))
-    print("Oversized Chunks:",sum(len(chunk.split()) > 500 for chunk in chunks))
+    print("Chunks Above Target:",sum(len(chunk.split()) > 500 for chunk in chunks))
+    print("Chunks Above Upper Limit:",sum(len(chunk.split()) > 750 for chunk in chunks))
     return chunks
 
 def length_filter(chunks, min_words=50):

@@ -4,8 +4,7 @@ About debuginfod - Ubuntu Server documentation
 About debuginfod
 debuginfod is a service for software developers. It helps with diagnosing issues in software and
 centralises the storage of debug symbols, source code, etc.
-One of the main advantages to debuginfod is that debugging information can be retrieved on-
-demand for packages shipped with Ubuntu without the need to manually install the debug symbol
+One of the main advantages to debuginfod is that debugging information can be retrieved ondemand for packages shipped with Ubuntu without the need to manually install the debug symbol
 packages.
 Ubuntu maintains its own debuginfod service, which regularly indexes the debug symbols present in
 ddebs and other packages and serves this information over HTTPS.

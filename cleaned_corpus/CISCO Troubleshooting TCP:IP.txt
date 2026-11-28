@@ -2,9 +2,7 @@ tr1907.mif
 
 --- Page 1 ---
 C H A P T E R
-7-1
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
+
 7
 Troubleshooting TCP/IP
 The sections in this chapter describe common features of TCP/IP and provide solutions to some of the
@@ -45,10 +43,7 @@ for such common applications as e-mail, terminal emulation, and file transfer. F
 the most important Internet protocols and their relationships to the OSI reference model.
 
 --- Page 2 ---
-7-2
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 TCP/IP Introduction
 As an interesting side note, the seven-layer model actually came about after TCP/IP. DARPA used a
@@ -95,10 +90,7 @@ Not specified
 ICMP
 
 --- Page 3 ---
-7-3
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 TCP/IP Introduction
 Figure 7-2
@@ -158,10 +150,7 @@ Total length
 IHL
 
 --- Page 4 ---
-7-4
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 TCP/IP Introduction
 Addressing
@@ -218,10 +207,7 @@ Network
 Host
 
 --- Page 5 ---
-7-5
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 TCP/IP Introduction
 specifies the entire network). Rather than change all the addresses to some other basic network number,
@@ -272,10 +258,7 @@ Subnet
 Host
 
 --- Page 6 ---
-7-6
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 TCP/IP Introduction
 Dynamic routing protocols, such as RIP and OSPF, provide a means by which routers can communicate
@@ -325,10 +308,7 @@ hop
 54.32.12.10
 
 --- Page 7 ---
-7-7
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 TCP/IP Introduction
 TCP
@@ -379,10 +359,7 @@ Source port
 Destination port
 
 --- Page 8 ---
-7-8
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 TCP/IP Introduction
 UDP
@@ -437,10 +414,7 @@ external data representation (XDR), and remote-procedure call (RPC) combine to
 allow transparent access to remote network resources.
 
 --- Page 9 ---
-7-9
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Tools for Troubleshooting IP Problems
 These and other network applications use the services of TCP/IP and other lower-layer Internet protocols
@@ -482,10 +456,7 @@ the problem. It is also possible to vary the size of the ICMP echo payload to te
 maximum transmission unit (MTU).
 
 --- Page 10 ---
-7-10
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Tools for Troubleshooting IP Problems
 Figure 7-7
@@ -512,10 +483,7 @@ CiscoRtr6
 CiscoRtr4
 
 --- Page 11 ---
-7-11
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Tools for Troubleshooting IP Problems
 Firewalls and routers can be configured to not allow devices to be pinged but to still permit other types
@@ -580,10 +548,7 @@ A routing loop may have
 occurred.
 
 --- Page 12 ---
-7-12
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Tools for Troubleshooting IP Problems
 Traceroute can return useful information about TCP/IP connectivity across your network. Table 7-3
@@ -645,10 +610,7 @@ Tracing the route to 10.3.1.6
   3 CiscoRtr6 (10.3.1.6) 4 msec 4 msec 4 msec
 
 --- Page 13 ---
-7-13
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Tools for Troubleshooting IP Problems
 Although it may also be possible to trace the path between source and destination using ping and the IP
@@ -700,10 +662,7 @@ CPU utilization for five seconds: 2%/0%; one minute: 0%; five minutes: 0%
 CiscoRtr#
 
 --- Page 14 ---
-7-14
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Tools for Troubleshooting IP Problems
 6.
@@ -770,10 +729,7 @@ sending
 *Mar 16 18:00:10.530:     UDP src=67, dst=68
 
 --- Page 15 ---
-7-15
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 General IP Troubleshooting Suggestions
 General IP Troubleshooting Suggestions
@@ -825,10 +781,7 @@ modem, then you should consult Chapter 16, “Troubleshooting Dialup Connections
 Possible problems include these:
 
 --- Page 16 ---
-7-16
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Troubleshooting Local Connectivity Problems
 •
@@ -875,10 +828,7 @@ communicate with some or all devices on the LAN segment could indicate a physica
 problem, a switch or bridge misconfiguration, or a duplicate IP address.
 
 --- Page 17 ---
-7-17
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Troubleshooting Physical Connectivity Problems
 Ruling Out Duplicate IP Addresses
@@ -923,10 +873,7 @@ connected, and is properly configured. If replacing the cable does not resolve t
 the transceiver if one is being used.
 
 --- Page 18 ---
-7-18
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Troubleshooting IP Connectivity and Routing Problems
 Check the Configuration
@@ -973,10 +920,7 @@ problematic hop. If the traceroute method does not provide an answer, you will h
 longer method.
 
 --- Page 19 ---
-7-19
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Troubleshooting IP Connectivity and Routing Problems
 When you have found a starting point, connect to that router via telnet or console, and verify that it is
@@ -1026,11 +970,6 @@ Pings with less than 100 percent success rate can also indicate problematic link
 utilization. Look at the interface statistics using show interface for outgoing interfaces to see if any have
 problems. When reviewing statistics, keep in mind that the router may have been collecting information
 
---- Page 20 ---
-7-20
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
 Troubleshooting TCP/IP
 Troubleshooting Upper-Layer Problems
 for years; always look at the uptime for the router, reported in show version, and the last time that the
@@ -1076,11 +1015,6 @@ Questions that you should answer to make certain that you understand the protoco
 •
 What IP protocols does the protocol use (TCP, UDP, ICMP, IGMP, or other)?
 
---- Page 21 ---
-7-21
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
 Troubleshooting TCP/IP
 Troubleshooting Upper-Layer Problems
 •
@@ -1134,11 +1068,6 @@ on some random port in the range 1024 through 65535. This method creates a rathe
 hole because it requires system administrators to permit inbound TCP connections to all ports
 greater than 1023. Although firewalls that monitor FTP traffic and dynamically allow inbound
 
---- Page 22 ---
-7-22
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
 Troubleshooting TCP/IP
 Troubleshooting Upper-Layer Problems
 connections help close this security hole, many corporate networks do not permit this type of traffic.
@@ -1189,10 +1118,7 @@ messages off their servers, administrators don’t often allow hosts that are no
 their SMTP server to send (or relay) mail.
 
 --- Page 23 ---
-7-23
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Troubleshooting Domain Name Server Problems
 You can test SMTP, IMAP, and POP connectivity using any Telnet application that allows a port number
@@ -1247,10 +1173,7 @@ On Windows 95 or 98, use winipcfg.exe.
 On Windows 2000 or NT, use ipconfig.exe.
 
 --- Page 24 ---
-7-24
-Internetworking Troubleshooting Handbook, Second Edition
-1-58705-005-6
-Chapter 7
+
 Troubleshooting TCP/IP
 Before Calling Cisco Systems’ Technical Assistance Center
 –

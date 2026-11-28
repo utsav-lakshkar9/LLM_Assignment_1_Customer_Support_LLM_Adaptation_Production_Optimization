@@ -14,8 +14,7 @@ computer. This article guides you through some of the most common methods to res
 connection issues.
 Summary
 ）Important
-Before you begin, take advantage of resource-specific diagnostics, with interactive step-by-
-step workflows, and detailed troubleshooting guides tailored to your Azure Windows VM
+Before you begin, take advantage of resource-specific diagnostics, with interactive step-bystep workflows, and detailed troubleshooting guides tailored to your Azure Windows VM
 connectivity issue. Go to the Azure portal
 , click the Help(?) icon, and provide your
 problem and resource details.

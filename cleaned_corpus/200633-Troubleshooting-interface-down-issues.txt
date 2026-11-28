@@ -2,7 +2,7 @@ Troubleshoot Router Interface Issues
 
 --- Page 1 ---
 Troubleshoot Router Interface Issues
-Contents
+
 Introduction
 Prerequisites
 Requirements

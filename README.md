@@ -4,7 +4,8 @@
 
 Completing this pipeline — from domain PDFs to a fine-tuned, quantized, production-benchmarked domain LLM — gives students direct, hands-on experience with the adaptation and serving workflow used by AI engineering teams building real-world LLM products. 
 
-Source Links
+## Corpus Creation using PDFs
+
 |Sr No|Organisation|Description|Link|
 |-|------------|-----------|----|
 |1|Cisco|Cisco TCP-IP Support|[CISCO Troubleshooting TCP:IP.pdf](https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1907.pdf)|
@@ -16,3 +17,11 @@ Source Links
 |7|Microsoft|Fix Wi-Fi connection issues in Windows|[Fix Wi-Fi connection issues in Windows _ Microsoft Support.pdf](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows?)|
 |8|Microsoft|Troubleshoot Remote Desktop connections to an Azure virtual machine|[Cannot connect with RDP to a Windows VM in Azure - Virtual Machines _ Microsoft Learn.pdf](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/troubleshoot-rdp-connection?)
 |9|Microsoft|How to check Microsoft 365 service health|[How to check Microsoft 365 service health - Microsoft 365 Enterprise _ Microsoft Learn.pdf](https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide)
+
+## Corpus Cleaning and Validation
+
+The domain corpus was constructed from nine technical documents covering AWS, Ubuntu, Cisco and Microsoft troubleshooting documentation. The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, document-level near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
+
+The preprocessing pipeline generated 3,658 initial chunks, of which 3,585 were retained and 73 were rejected, resulting in a chunk retention rate of 98.00%. The cleaning process reduced the original word count from 1,384,873 to 1,347,199, representing a reduction of 2.72%.
+
+A separate automated validation module was developed to verify corpus integrity, JSON structure, duplicate detection, chunk lengths, statistical reconciliation and consistency between the cleaned TXT files and JSON records. All 20 automated validation checks passed with zero failures and zero warnings. Rejected chunks were preserved separately to support manual quality assessment and reproducibility.

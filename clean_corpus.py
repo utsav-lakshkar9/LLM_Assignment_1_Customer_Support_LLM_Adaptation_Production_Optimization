@@ -12,6 +12,8 @@ import json
 from collections import Counter # Collect rejected chunks
 DetectorFactory.seed = 42
 
+NEAR_DUPLICATE_EXCLUSIONS = {"AWS support-ug.txt": {744,746},"ec2-ug.txt": {197,1581,1850,2083,2085,2102,2420,2425,3114,3138,3147,3955}}
+
 def normalize_text(text):    
     cleaned = unicodedata.normalize("NFC", text) # Unicode normalization    
     cleaned = "".join(ch for ch in cleaned if unicodedata.category(ch)[0] != "C" or ch in "\n\t")  # Remove control and zero-width characters    
@@ -81,20 +83,31 @@ def exact_deduplication(chunks, seen):
             unique_chunks.append(chunk)
     return unique_chunks
 
-def near_deduplication(chunks, threshold=0.90):
+
+def near_deduplication(chunks, source, threshold=0.90):
     if len(chunks) < 2:
         return chunks
     vectorizer = TfidfVectorizer(ngram_range=(1, 2))
     matrix = vectorizer.fit_transform(chunks)
     retained_indices = []
-    for i in range(len(chunks)):
-        if not retained_indices:
+    protected_indices = []
+    excluded_pages = NEAR_DUPLICATE_EXCLUSIONS.get(source, set())
+    for i in range(len(chunks)):        
+        page_match = re.search(r"--- Page (\d+) ---", chunks[i]) # Extract the first page marker from the chunk
+        first_page = (int(page_match.group(1)) if page_match else None)        
+        if first_page in excluded_pages: # Protect manually reviewed relevant chunks
+            protected_indices.append(i)
+            print(f"[PROTECTED] {source} | "f"Page: {first_page} | "f"Words: {len(chunks[i].split())}")
+            continue        
+        if not retained_indices: # Existing near-duplicate logic
             retained_indices.append(i)
             continue
         similarities = cosine_similarity(matrix[i],matrix[retained_indices]).ravel()
         if similarities.max() < threshold:
             retained_indices.append(i)
-    return [chunks[i] for i in retained_indices]
+    final_indices = sorted(retained_indices + protected_indices) # Combine protected and normally retained chunks
+    print("Protected Chunks:", len(protected_indices))
+    return [chunks[i] for i in final_indices]
 
 def language_filter(chunks):
     english_chunks = []
@@ -137,13 +150,12 @@ def corpus_cleaning(text_path, output_path, wb_path, seen, all_cleaned_chunks, a
                     print("Word Count:", len(chunk.split()))
                     print("Preview:", chunk[:300])
                     print("-" * 50)
+        source = Path(text_path).name
         length_filtered = length_filter(chunks)
         exact_deduplicated_chunks = exact_deduplication(length_filtered, seen)
-        near_deduplicated_chunks = near_deduplication(exact_deduplicated_chunks)
+        near_deduplicated_chunks = near_deduplication(exact_deduplicated_chunks, source)
         cleaned, language_rejected = language_filter(near_deduplicated_chunks)
         cleaned_text = "\n\n".join(cleaned)
-        
-        source = Path(text_path).name
         length_rejected = list((Counter(chunks)-Counter(length_filtered)).elements())
         exact_rejected = list((Counter(length_filtered)-Counter(exact_deduplicated_chunks)).elements())
         near_rejected = list((Counter(exact_deduplicated_chunks)-Counter(near_deduplicated_chunks)).elements())        
@@ -165,7 +177,7 @@ def corpus_cleaning(text_path, output_path, wb_path, seen, all_cleaned_chunks, a
     len(exact_deduplicated_chunks),
     len(near_deduplicated_chunks),
     len(cleaned),
-    len(all_rejected_chunks),
+    len(chunks) - len(cleaned),
     len(cleaned_text.split()),
     len(text),
     len(cleaned_text),

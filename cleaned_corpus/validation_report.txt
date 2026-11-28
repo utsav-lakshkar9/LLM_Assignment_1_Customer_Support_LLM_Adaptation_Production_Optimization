@@ -19,7 +19,7 @@
 [PASS] No empty cleaned TXT files
 Length Filtering: 5
 Exact Duplication: 0
-Near Duplication: 35
+Near Duplication: 21
 Language Filtering: 33
 [PASS] Valid rejection categories
 Language rejected chunks requiring review: 33
@@ -27,16 +27,16 @@ Language rejected chunks requiring review: 33
 ========== CORPUS SUMMARY ==========
 Total Documents: 9
 Original Chunks: 3658
-Cleaned Chunks: 3585
-Rejected Chunks: 73
-Retention Rate: 98.00%
-Rejection Rate: 2.00%
+Cleaned Chunks: 3599
+Rejected Chunks: 59
+Retention Rate: 98.39%
+Rejection Rate: 1.61%
 Original Words: 1384873
-Cleaned Words: 1347199
-Word Reduction: 2.72%
+Cleaned Words: 1352564
+Word Reduction: 2.33%
 Original Characters: 9618702
-Cleaned Characters: 9197084
-Character Reduction: 4.38%
+Cleaned Characters: 9242205
+Character Reduction: 3.91%
 
 ========== FINAL VALIDATION RESULT ==========
 Passed Checks: 20

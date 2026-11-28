@@ -24436,6 +24436,45 @@ Migration Service.
 AWS managed policies
 API Version 2026-11-20 733
 
+--- Page 744 ---
+AWS Support
+User Guide
+• ds – Allow principals to troubleshoot technical support cases related to AWS Directory Service.
+• ec2 – Allow principals to troubleshoot technical support cases related to Amazon Elastic
+Compute Cloud. This include technical support categories in EC2 (Windows and Linux), Virtual
+Private Cloud (VPC) and VPC.
+• ecs – Allow principals to troubleshoot technical support cases related to Amazon Elastic
+Container Service.
+• eks – Allow principals to troubleshoot technical support cases related to Amazon Elastic
+Kubernetes Service.
+• elasticache – Allow principals to troubleshoot technical support cases related to Amazon
+ElastiCache.
+• elasticbeanstalk – Allow principals to troubleshoot technical support cases related to AWS
+Elastic Beanstalk.
+• elasticfilesystem – Allow principals to troubleshoot technical support cases related to
+Amazon Elastic File System.
+• elasticloadbalancing – Allow principals to troubleshoot technical support cases related to
+Elastic Load Balancing.
+• emr-containers – Allow principals to troubleshoot technical support cases related to Amazon
+EMR on EKS.
+• emr-serverless – Allow principals to troubleshoot technical support cases related to Amazon
+EMR Serverless.
+• es – Allow principals to troubleshoot technical support cases related to Amazon OpenSearch
+Service. This includes technical support categories such as OpenSearch Service Managed Cluster.
+• events – Allow principals to troubleshoot technical support cases related to Amazon
+EventBridge.
+• fsx – Allow principals to troubleshoot technical support cases related to Amazon FSx. This
+includes technical support categories such as FSX for Windows File Server.
+• glue – Allow principals to troubleshoot technical support cases related to AWS Glue.
+• guardduty – Allow principals to troubleshoot technical support cases related to Amazon
+GuardDuty.
+• iam – Allow principals to troubleshoot technical support cases related to AWS Identity and
+Access Management.
+• kafka – Allow principals to troubleshoot technical support cases related to Amazon Managed
+Streaming for Apache Kafka.
+AWS managed policies
+API Version 2026-11-20 734
+
 --- Page 745 ---
 AWS Support
 User Guide
@@ -24474,6 +24513,45 @@ cases related to Amazon Route 53 Recovery Controls.
 related to Amazon Route 53 Recovery Readiness.
 AWS managed policies
 API Version 2026-11-20 735
+
+--- Page 746 ---
+AWS Support
+User Guide
+• route53resolver – Allow principals to troubleshoot technical support cases related to
+Amazon Route 53 Resolver.
+• s3 – Allow principals to troubleshoot technical support cases related to Amazon Simple Storage
+Service.
+• s3express – Allow principals to troubleshoot technical support cases related to Amazon S3
+Express.
+• sagemaker – Allow principals to troubleshoot technical support cases related to Amazon
+SageMaker AI.
+• scheduler – Allow principals to troubleshoot technical support cases related to Amazon
+EventBridge Scheduler.
+• servicequotas – Allow principals to troubleshoot technical support cases related to Service
+Quotas.
+• ses – Allow principals to troubleshoot technical support cases related to Amazon Simple Email
+Service.
+• sns – Allow principals to troubleshoot technical support cases related to Amazon Simple
+Notiﬁcation Service.
+• ssm – Allow principals to troubleshoot technical support cases related to AWS Systems Manager.
+• ssm-contacts – Allow principals to troubleshoot technical support cases related to AWS
+Systems Manager Incident Manager Contacts.
+• ssm-incidents – Allow principals to troubleshoot technical support cases related to AWS
+Systems Manager Incident Manager.
+• ssm-sap – Allow principals to troubleshoot technical support cases related to AWS Systems
+Manager for SAP.
+• swf – Allow principals to troubleshoot technical support cases related to Amazon Simple
+Workﬂow Service.
+• vpc-lattice – Allow principals to troubleshoot technical support cases related to Amazon VPC
+Lattice. This includes technical support categories such as VPC - Transit Gateway.
+• waf – Allow principals to troubleshoot technical support cases related to AWS WAF.
+• waf-regional – Allow principals to troubleshoot technical support cases related to AWS WAF
+Regional.
+• wafv2 – Allow principals to troubleshoot technical support cases related to AWS WAF V2.
+• workspaces – Allow principals to troubleshoot technical support cases related to Amazon
+WorkSpaces. This includes technical support categories such as Workspaces (Windows).
+AWS managed policies
+API Version 2026-11-20 736
 
 --- Page 747 ---
 AWS Support

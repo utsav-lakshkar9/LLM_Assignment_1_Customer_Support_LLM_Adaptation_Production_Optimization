@@ -6216,6 +6216,131 @@ The following is example output.
 AMI usage
 173
 
+--- Page 197 ---
+Amazon Elastic Compute Cloud
+User Guide
+    }
+  ],
+  "NextToken": "opaque"
+}
+PowerShell
+To list all the AMI usage reports for the speciﬁed AMI
+Use the Get-EC2ImageUsageReport cmdlet and specify the ID of the AMI to get a list of its
+reports.
+Get-EC2ImageUsageReport -ImageId ami-0abcdef1234567890
+The following is example output. Each report ID is listed along with the resource types that
+were scanned and the report creation and expiration dates. You can use this information to
+identify the reports whose entries you want to view.
+@{
+    ImageUsageReports = @(
+        @{
+            ImageId = "ami-0abcdef1234567890"
+            ReportId = "amiur-1111111111111111"
+            ResourceTypes = @(
+                @{
+                    ResourceType = "ec2:Instance"
+                }
+            )
+            State = "available"
+            CreationTime = "2025-09-29T13:27:12.322000+00:00"
+            ExpirationTime = "2025-10-28T13:27:12.322000+00:00"
+        },
+        @{
+            ImageId = "ami-0abcdef1234567890"
+            ReportId = "amiur-22222222222222222"
+            ResourceTypes = @(
+                @{
+                    ResourceType = "ec2:Instance"
+                }
+            )
+            State = "available"
+            CreationTime = "2025-09-30T13:27:12.322000+00:00"
+AMI usage
+174
+
+--- Page 198 ---
+Amazon Elastic Compute Cloud
+User Guide
+            ExpirationTime = "2025-10-29T13:27:12.322000+00:00"
+        },
+        @{
+            ImageId = "ami-0abcdef1234567890"
+            ReportId = "amiur-33333333333333333"
+            ResourceTypes = @(
+                @{
+                    ResourceType = "ec2:Instance"
+                }
+            )
+            State = "available"
+            CreationTime = "2025-10-01T13:27:12.322000+00:00"
+            ExpirationTime = "2025-10-30T13:27:12.322000+00:00"
+        }
+    )
+    NextToken = "opaque"
+}
+To view the contents of an AMI usage report for the speciﬁed AMI
+Use the Get-EC2ImageUsageReportEntry cmdlet and specify the ID of the AMI. The response
+returns all the reports for the speciﬁed AMI, showing the accounts that have used the AMI and
+their resource counts.
+Get-EC2ImageUsageReportEntry -ImageId ami-0abcdef1234567890
+The following is example output.
+ImageUsageReportEntries : {@{
+    ImageId = "ami-0abcdef1234567890"
+    ResourceType = "ec2:Instance"
+    AccountId = "123412341234"
+    UsageCount = 15
+    ReportCreationTime = "2025-09-29T13:27:12.322000+00:00"
+    ReportId = "amiur-1111111111111111"
+    }, @{
+    ImageId = "ami-0abcdef1234567890"
+    ResourceType = "ec2:Instance"
+    AccountId = "123412341234"
+    UsageCount = 7
+    ReportCreationTime = "2025-09-30T13:27:12.322000+00:00"
+    ReportId = "amiur-22222222222222222"
+AMI usage
+175
+
+--- Page 199 ---
+Amazon Elastic Compute Cloud
+User Guide
+    }...}
+NextToken : opaque
+To view the contents of an AMI usage report for the speciﬁed report
+Use the Get-EC2ImageUsageReportEntry cmdlet and specify the ID of the report. The response
+returns all the entries for the speciﬁed report, showing the accounts that have used the AMI and
+their resource counts.
+Get-EC2ImageUsageReportEntry -ReportId amiur-11111111111111111
+The following is example output.
+ImageUsageReportEntries : {@{
+    ImageId = "ami-0abcdef1234567890"
+    ResourceType = "ec2:Instance"
+    AccountId = "123412341234"
+    UsageCount = 15
+    ReportCreationTime = "2025-09-29T13:27:12.322000+00:00"
+    ReportId = "amiur-11111111111111111"
+    }, @{
+    ImageId = "ami-0abcdef1234567890"
+    ResourceType = "ec2:LaunchTemplate"
+    AccountId = "123412341234"
+    UsageCount = 4
+    ReportCreationTime = "2025-09-29T13:27:12.322000+00:00"
+    ReportId = "amiur-11111111111111111"
+    }, @{
+    ImageId = "ami-0abcdef1234567890"
+    ResourceType = "ec2:LaunchTemplate"
+    AccountId = "************"
+    UsageCount = 2
+    ReportCreationTime = "2025-09-29T13:27:12.322000+00:00"
+    ReportId = "amiur-11111111111111111"
+    }}
+NextToken : opaque
+Delete an AMI usage report
+Amazon EC2 automatically deletes a report 30 days after it was created. You can delete it manually
+before that time.
+AMI usage
+176
+
 --- Page 200 ---
 Amazon Elastic Compute Cloud
 User Guide
@@ -69943,6 +70068,73 @@ Intel/AMD (x86_64)
 Connect using a public IP and EC2 Instance Connect
 1557
 
+--- Page 1581 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-uswest-2.s3.us-west-2.amazonaws.com/latest/linux_amd64/ec2-instanceconnect-2.0.0-6.rhel8.x86_64.rpm -o /tmp/ec2-instance-connect/ec2-instanceconnect.rpm
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-us-west-2.s3.uswest-2.amazonaws.com/latest/linux_amd64/ec2-instance-connectselinux-2.0.0-6.noarch.rpm -o /tmp/ec2-instance-connect/ec2-instance-connectselinux.rpm
+[ec2-user ~]$ sudo yum install -y /tmp/ec2-instance-connect/ec2-instanceconnect.rpm /tmp/ec2-instance-connect/ec2-instance-connect-selinux.rpm
+ARM (AArch64)
+[ec2-user ~]$ mkdir /tmp/ec2-instance-connect
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-uswest-2.s3.us-west-2.amazonaws.com/latest/linux_arm64/ec2-instanceconnect-2.0.0-6.rhel8.aarch64.rpm -o /tmp/ec2-instance-connect/ec2-instanceconnect.rpm
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-us-west-2.s3.uswest-2.amazonaws.com/latest/linux_arm64/ec2-instance-connectselinux-2.0.0-6.noarch.rpm -o /tmp/ec2-instance-connect/ec2-instance-connectselinux.rpm
+[ec2-user ~]$ sudo yum install -y /tmp/ec2-instance-connect/ec2-instanceconnect.rpm /tmp/ec2-instance-connect/ec2-instance-connect-selinux.rpm
+• RHEL 9
+Intel/AMD (x86_64)
+[ec2-user ~]$ mkdir /tmp/ec2-instance-connect
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-uswest-2.s3.us-west-2.amazonaws.com/latest/linux_amd64/ec2-instanceconnect-2.0.0-6.rhel9.x86_64.rpm -o /tmp/ec2-instance-connect/ec2-instanceconnect.rpm
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-us-west-2.s3.uswest-2.amazonaws.com/latest/linux_amd64/ec2-instance-connectselinux-2.0.0-6.noarch.rpm -o /tmp/ec2-instance-connect/ec2-instance-connectselinux.rpm
+[ec2-user ~]$ sudo yum install -y /tmp/ec2-instance-connect/ec2-instanceconnect.rpm /tmp/ec2-instance-connect/ec2-instance-connect-selinux.rpm
+ARM (AArch64)
+Connect using a public IP and EC2 Instance Connect
+1558
+
+--- Page 1582 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ mkdir /tmp/ec2-instance-connect
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-uswest-2.s3.us-west-2.amazonaws.com/latest/linux_arm64/ec2-instanceconnect-2.0.0-6.rhel9.aarch64.rpm -o /tmp/ec2-instance-connect/ec2-instanceconnect.rpm
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-us-west-2.s3.uswest-2.amazonaws.com/latest/linux_arm64/ec2-instance-connectselinux-2.0.0-6.noarch.rpm -o /tmp/ec2-instance-connect/ec2-instance-connectselinux.rpm
+[ec2-user ~]$ sudo yum install -y /tmp/ec2-instance-connect/ec2-instanceconnect.rpm /tmp/ec2-instance-connect/ec2-instance-connect-selinux.rpm
+• RHEL 10
+Intel/AMD (x86_64)
+[ec2-user ~]$ mkdir /tmp/ec2-instance-connect
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-uswest-2.s3.us-west-2.amazonaws.com/latest/linux_amd64/ec2-instanceconnect-2.0.0-6.rhel10.x86_64.rpm -o /tmp/ec2-instance-connect/ec2-instanceconnect.rpm
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-us-west-2.s3.uswest-2.amazonaws.com/latest/linux_amd64/ec2-instance-connectselinux-2.0.0-6.noarch.rpm -o /tmp/ec2-instance-connect/ec2-instance-connectselinux.rpm
+[ec2-user ~]$ sudo yum install -y /tmp/ec2-instance-connect/ec2-instanceconnect.rpm /tmp/ec2-instance-connect/ec2-instance-connect-selinux.rpm
+ARM (AArch64)
+[ec2-user ~]$ mkdir /tmp/ec2-instance-connect
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-uswest-2.s3.us-west-2.amazonaws.com/latest/linux_arm64/ec2-instanceconnect-2.0.0-6.rhel10.aarch64.rpm -o /tmp/ec2-instance-connect/ec2-instanceconnect.rpm
+[ec2-user ~]$ curl https://amazon-ec2-instance-connect-us-west-2.s3.uswest-2.amazonaws.com/latest/linux_arm64/ec2-instance-connectselinux-2.0.0-6.noarch.rpm -o /tmp/ec2-instance-connect/ec2-instance-connectselinux.rpm
+[ec2-user ~]$ sudo yum install -y /tmp/ec2-instance-connect/ec2-instanceconnect.rpm /tmp/ec2-instance-connect/ec2-instance-connect-selinux.rpm
+Connect using a public IP and EC2 Instance Connect
+1559
+
+--- Page 1583 ---
+Amazon Elastic Compute Cloud
+User Guide
+You should see the following new script in the /opt/aws/bin/ folder:
+eic_run_authorized_keys
+4.
+(Optional) Verify that EC2 Instance Connect was successfully installed on your instance.
+• For RHEL 8:
+[ec2-user ~]$ sudo less /lib/systemd/system/sshd.service.d/ec2-instanceconnect.conf
+• For RHEL 9 and RHEL 10:
+[ec2-user ~]$ sudo less /etc/ssh/sshd_config.d/60-ec2-instance-connect.conf
+EC2 Instance Connect was successfully installed if the AuthorizedKeysCommand and
+AuthorizedKeysCommandUser lines contain the following values:
+AuthorizedKeysCommand /opt/aws/bin/eic_run_authorized_keys %u %f
+AuthorizedKeysCommandUser ec2-instance-connect
+• AuthorizedKeysCommand sets the eic_run_authorized_keys script to look up the
+keys from the instance metadata
+• AuthorizedKeysCommandUser sets the system user as ec2-instance-connect
+Note
+If you previously conﬁgured AuthorizedKeysCommand and
+AuthorizedKeysCommandUser, the EC2 Instance Connect installation will not
+change the values and you will not be able to use EC2 Instance Connect.
+Connect using a public IP and EC2 Instance Connect
+1560
+
 --- Page 1584 ---
 Amazon Elastic Compute Cloud
 User Guide
@@ -79549,6 +79741,90 @@ for offset in 0x0 0x4 0x8 0xc; do busybox devmem $(($VMGN_ADDR + $offset)) | sed
 Inspect the system virtual machine generation identiﬁer
 1826
 
+--- Page 1850 ---
+Amazon Elastic Compute Cloud
+User Guide
+9.
+Retrieve the virtual machine generation identiﬁer from the output ﬁle with the following
+command:
+cat vmgenid ; echo
+Your output should be similar to the following:
+EC2F335D979132C4165896753E72BD1C
+Ubuntu
+1.
+Update your existing software packages, as necessary, using the following command:
+sudo apt update
+2.
+If necessary, install the prerequisite packages using the following command:
+sudo apt install busybox iasl -y
+3.
+Run the following iasl command to produce output from the ACPI table:
+sudo iasl -p ./SSDT2 -d /sys/firmware/acpi/tables/SSDT2
+4.
+Run the following command to review the output of the iasl command:
+cat SSDT2.dsl
+The output should yield the address space required to retrieve the virtual machine
+generation identiﬁer:
+Intel ACPI Component Architecture
+ASL+ Optimizing Compiler/Disassembler version 20190509
+Copyright (c) 2000 - 2019 Intel Corporation
+File appears to be binary: found 32 non-ASCII characters, disassembling
+Binary file appears to be a valid ACPI table, disassembling
+Input file /sys/firmware/acpi/tables/SSDT2, Length 0x7B (123) bytes
+ACPI: SSDT 0x0000000000000000 00007B (v01 AMAZON AMZNSSDT 00000001 AMZN
+ 00000001)
+Inspect the system virtual machine generation identiﬁer
+1827
+
+--- Page 1851 ---
+Amazon Elastic Compute Cloud
+User Guide
+Pass 1 parse of [SSDT]
+Pass 2 parse of [SSDT]
+Parsing Deferred Opcodes (Methods/Buffers/Packages/Regions)
+Parsing completed
+Disassembly completed
+ASL Output:    ./SSDT2.dsl - 1065 bytes
+$
+/*
+* Intel ACPI Component Architecture
+* AML/ASL+ Disassembler version 20190509 (64-bit version)
+* Copyright (c) 2000 - 2019 Intel Corporation
+*
+* Disassembling to symbolic ASL+ operators
+*
+* Disassembly of /sys/firmware/acpi/tables/SSDT2, Tue Mar 29 16:15:14 2022
+*
+* Original Table Header:
+*     Signature        "SSDT"
+*     Length           0x0000007B (123)
+*     Revision         0x01
+*     Checksum         0xB8
+*     OEM ID           "AMAZON"
+*     OEM Table ID     "AMZNSSDT"
+*     OEM Revision     0x00000001 (1)
+*     Compiler ID      "AMZN"
+*     Compiler Version 0x00000001 (1)
+*/
+DefinitionBlock ("", "SSDT", 1, "AMAZON", "AMZNSSDT", 0x00000001)
+{
+Scope (\_SB)
+{
+    Device (VMGN)
+    {
+        Name (_CID, "VM_Gen_Counter")  // _CID: Compatible ID
+        Name (_DDN, "VM_Gen_Counter")  // _DDN: DOS Device Name
+        Name (_HID, "AMZN0000")  // _HID: Hardware ID
+        Name (ADDR, Package (0x02)
+        {
+             0xFED01000,
+            Zero
+        })
+    }
+}
+Inspect the system virtual machine generation identiﬁer
+1828
+
 --- Page 1852 ---
 Amazon Elastic Compute Cloud
 User Guide
@@ -87954,6 +88230,142 @@ required, see the NVIDIA documentation.
 NVIDIA drivers
 2059
 
+--- Page 2083 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ sudo touch /etc/modprobe.d/nvidia.conf
+[ec2-user ~]$ echo "options nvidia NVreg_EnableGpuFirmware=0" | sudo tee --append /
+etc/modprobe.d/nvidia.conf
+12. Reboot the instance.
+[ec2-user ~]$ sudo reboot
+13. (Optional) Depending on your use case, you might complete the following optional steps. If
+you do not require this functionality, do not complete these steps.
+a.
+To help take advantage of the four displays of up to 4K resolution, set up the highperformance display protocol Amazon DCV.
+b.
+NVIDIA Quadro Virtual Workstation mode is enabled by default. To activate GRID Virtual
+Applications for RDSH Application hosting capabilities, complete the GRID Virtual
+Application activation steps in Activate NVIDIA GRID Virtual Applications on your Amazon
+EC2 GPU-based instances.
+c.
+Install the GUI desktop/workstation package.
+[ec2-user ~]$ sudo yum groupinstall -y "Server with GUI"
+CentOS Stream 8 and Red Hat Enterprise Linux 8
+To install the NVIDIA GRID driver on your instance
+1.
+Connect to your instance. Update your package cache and get the package updates for your
+instance.
+[ec2-user ~]$ sudo yum update -y
+2.
+Install gcc and make, if they are not already installed.
+[ec2-user ~]$ sudo yum install -y gcc make
+3.
+Reboot your instance to load the latest kernel version.
+NVIDIA drivers
+2060
+
+--- Page 2084 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ sudo reboot
+4.
+Reconnect to your instance after it has rebooted.
+5.
+Install the kernel headers package for the version of the kernel that you are running.
+[ec2-user ~]$ sudo dnf install -y elfutils-libelf-devel libglvnd-devel kerneldevel-$(uname -r)
+6.
+Download the GRID driver installation utility using the following command:
+[ec2-user ~]$ aws s3 cp --recursive s3://ec2-linux-nvidia-drivers/latest/ .
+Multiple versions of the GRID driver are stored in this bucket. You can see all of the available
+versions using the following command.
+[ec2-user ~]$ aws s3 ls --recursive s3://ec2-linux-nvidia-drivers/
+7.
+Add permissions to run the driver installation utility using the following command.
+[ec2-user ~]$ chmod +x NVIDIA-Linux-x86_64*.run
+8.
+Run the self-install script as follows to install the GRID driver that you downloaded. For
+example:
+[ec2-user ~]$ sudo /bin/sh ./NVIDIA-Linux-x86_64*.run
+When prompted, accept the license agreement and specify the installation options as required
+(you can accept the default options).
+9.
+Conﬁrm that the driver is functional. The response for the following command lists the
+installed version of the NVIDIA driver and details about the GPUs.
+[ec2-user ~]$ nvidia-smi -q | head
+10. If you are using NVIDIA vGPU software version 14.x or greater on the G4dn, G5, or G5g
+instances, disable GSP with the following commands. For more information about why this is
+required, see the NVIDIA documentation.
+NVIDIA drivers
+2061
+
+--- Page 2085 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ sudo touch /etc/modprobe.d/nvidia.conf
+[ec2-user ~]$ echo "options nvidia NVreg_EnableGpuFirmware=0" | sudo tee --append /
+etc/modprobe.d/nvidia.conf
+11. Reboot the instance.
+[ec2-user ~]$ sudo reboot
+12. (Optional) Depending on your use case, you might complete the following optional steps. If
+you do not require this functionality, do not complete these steps.
+a.
+To help take advantage of the four displays of up to 4K resolution, set up the highperformance display protocol Amazon DCV.
+b.
+NVIDIA Quadro Virtual Workstation mode is enabled by default. To activate GRID Virtual
+Applications for RDSH Application hosting capabilities, complete the GRID Virtual
+Application activation steps in Activate NVIDIA GRID Virtual Applications on your Amazon
+EC2 GPU-based instances.
+c.
+Install the GUI workstation package.
+[ec2-user ~]$ sudo dnf groupinstall -y workstation
+Rocky Linux 8
+To install the NVIDIA GRID driver on your Linux instance
+1.
+Connect to your instance. Update your package cache and get the package updates for your
+instance.
+[ec2-user ~]$ sudo yum update -y
+2.
+Install gcc and make, if they are not already installed.
+[ec2-user ~]$ sudo yum install -y gcc make
+3.
+Reboot your instance to load the latest kernel version.
+NVIDIA drivers
+2062
+
+--- Page 2086 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ sudo reboot
+4.
+Reconnect to your instance after it has rebooted.
+5.
+Install the kernel headers package for the version of the kernel that you are running.
+[ec2-user ~]$ sudo dnf install -y elfutils-libelf-devel libglvnd-devel kerneldevel-$(uname -r)
+6.
+Download the GRID driver installation utility using the following command:
+[ec2-user ~]$ aws s3 cp --recursive s3://ec2-linux-nvidia-drivers/latest/ .
+Multiple versions of the GRID driver are stored in this bucket. You can see all of the available
+versions using the following command.
+[ec2-user ~]$ aws s3 ls --recursive s3://ec2-linux-nvidia-drivers/
+7.
+Add permissions to run the driver installation utility using the following command.
+[ec2-user ~]$ chmod +x NVIDIA-Linux-x86_64*.run
+8.
+Run the self-install script as follows to install the GRID driver that you downloaded. For
+example:
+[ec2-user ~]$ sudo /bin/sh ./NVIDIA-Linux-x86_64*.run
+When prompted, accept the license agreement and specify the installation options as required
+(you can accept the default options).
+9.
+Conﬁrm that the driver is functional. The response for the following command lists the
+installed version of the NVIDIA driver and details about the GPUs.
+[ec2-user ~]$ nvidia-smi -q | head
+10. If you are using NVIDIA vGPU software version 14.x or greater on the G4dn, G5, or G5g
+instances, disable GSP with the following commands. For more information about why this is
+required, see the NVIDIA documentation.
+NVIDIA drivers
+2063
+
 --- Page 2087 ---
 Amazon Elastic Compute Cloud
 User Guide
@@ -88466,6 +88878,71 @@ For version 590.48 or later:
 For version 575.64 to 580.105.08:
 NVIDIA drivers
 2078
+
+--- Page 2102 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ sudo curl -o /etc/nvidia/GridSwCert.txt "https://nvidiagaming.s3.amazonaws.com/GridSwCert-Archive/GridSwCertLinux_2025_07_01.cert"
+•
+For version 460.39 to 575.57:
+[ec2-user ~]$ sudo curl -o /etc/nvidia/GridSwCert.txt "https://nvidiagaming.s3.amazonaws.com/GridSwCert-Archive/GridSwCertLinux_2024_02_22.cert"
+•
+For version 440.68 to 445.48:
+[ec2-user ~]$ sudo curl -o /etc/nvidia/GridSwCert.txt "https://nvidiagaming.s3.amazonaws.com/GridSwCert-Archive/GridSwCert-Linux_2020_04.cert"
+•
+For earlier versions:
+[ec2-user ~]$ sudo curl -o /etc/nvidia/GridSwCert.txt "https://nvidiagaming.s3.amazonaws.com/GridSwCert-Archive/GridSwCert-Linux_2019_09.cert"
+12. If you are using NVIDIA driver version 510.x or greater on the G4dn, G5, or G5g instances,
+disable GSP with the following commands. For more information about why this is required,
+see the NVIDIA documentation.
+[ec2-user ~]$ sudo touch /etc/modprobe.d/nvidia.conf
+[ec2-user ~]$ echo "options nvidia NVreg_EnableGpuFirmware=0" | sudo tee --append /
+etc/modprobe.d/nvidia.conf
+13. Reboot the instance.
+[ec2-user ~]$ sudo reboot
+14. (Optional) To help take advantage of a single display of up to 4K resolution, set up the highperformance display protocol Amazon DCV.
+Rocky Linux 8
+To install the NVIDIA gaming driver on your instance
+1.
+Connect to your Linux instance. Install gcc and make, if they are not already installed.
+NVIDIA drivers
+2079
+
+--- Page 2103 ---
+Amazon Elastic Compute Cloud
+User Guide
+[ec2-user ~]$ sudo yum install -y gcc make
+2.
+Update your package cache and get the package updates for your instance.
+[ec2-user ~]$ sudo yum update -y
+3.
+Reboot your instance to load the latest kernel version.
+[ec2-user ~]$ sudo reboot
+4.
+Reconnect to your instance after it has rebooted.
+5.
+Install the kernel headers package for the version of the kernel you are currently running.
+[ec2-user ~]$ sudo dnf install -y unzip elfutils-libelf-devel libglvnd-devel
+ kernel-devel-$(uname -r)
+6.
+Download the gaming driver installation utility using the following command:
+[ec2-user ~]$ aws s3 cp --recursive s3://nvidia-gaming/linux/latest/ .
+Multiple versions of the gaming driver are stored in this bucket. You can see all of the available
+versions using the following command:
+[ec2-user ~]$ aws s3 ls --recursive s3://nvidia-gaming/linux/
+7.
+Extract the gaming driver installation utility from the downloaded .zip archive.
+[ec2-user ~]$ unzip *Gaming-Linux-Guest-Drivers.zip -d nvidia-drivers
+8.
+Add permissions to run the driver installation utility using the following command:
+[ec2-user ~]$ chmod +x nvidia-drivers/NVIDIA-Linux-x86_64*-grid.run
+9.
+Run the installer using the following command:
+[ec2-user ~]$ sudo nvidia-drivers/NVIDIA-Linux-x86_64*.run
+When prompted, accept the license agreement and specify the installation options as required
+(you can accept the default options).
+NVIDIA drivers
+2080
 
 --- Page 2104 ---
 Amazon Elastic Compute Cloud
@@ -100436,6 +100913,67 @@ security groups are automatically created and assigned to the instance and datab
 Option 2: Automatically connect using RDS console
 2396
 
+--- Page 2420 ---
+Amazon Elastic Compute Cloud
+User Guide
+• Security group rds-ec2-x is created and added to the RDS database. It has one inbound rule that
+references the ec2-rds-x security group as its source. This allows traﬃc from the EC2 instance
+with the ec2-rds-x security group to reach the RDS database.
+• Security group ec2-rds-x is created and added to the EC2 instance. It has one outbound rule
+that references the rds-ec2-x security group as its destination. This allows traﬃc from the EC2
+instance to reach the RDS database with the rds-ec2-x security group.
+To verify the connection conﬁguration using the console
+1.
+Open the Amazon RDS console at https://console.aws.amazon.com/rds/.
+2.
+In the navigation page, choose Databases.
+3.
+Choose the RDS database that you created for this tutorial.
+4.
+On the Connectivity & security tab, under Security, VPC security groups, verify that a
+security group called rds-ec2-x is displayed.
+5.
+Choose the rds-ec2-x security group. The Security Groups screen in the EC2 console opens.
+6.
+Choose the rds-ec2-x security group to open it.
+7.
+Choose the Inbound rules tab.
+8.
+Verify that the following security group rule exists, as follows:
+• Type: MYSQL/Aurora
+• Port range: 3306
+• Source: sg-0987654321example / ec2-rds-x – This is the security group that is assigned to
+the EC2 instance that you veriﬁed in the preceding steps.
+• Description: Rule to allow connections from EC2 instances with sg-1234567890example
+attached
+9.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+10. In the navigation pane, choose Instances.
+11. Choose the EC2 instance that you selected to connect to the RDS database in the previous
+task, and choose the Security tab.
+12. Under Security details, Security groups, verify that a security group called ec2-rds-x is in the
+list. x is a number.
+13. Choose the ec2-rds-x security group to open it.
+14. Choose the Outbound rules tab.
+Option 2: Automatically connect using RDS console
+2397
+
+--- Page 2421 ---
+Amazon Elastic Compute Cloud
+User Guide
+15. Verify that the following security group rule exists, as follows:
+• Type: MYSQL/Aurora
+• Port range: 3306
+• Destination: sg-1234567890example / rds-ec2-x
+• Description: Rule to allow connections to database-tutorial from any instances this
+security group is attached to
+By verifying that these security groups and security group rules exist and that they are assigned
+to the RDS database and EC2 instance as described in this procedure, you can verify that the
+connection was automatically conﬁgured by using the automatic connection feature.
+View an animation: Verify the connection conﬁguration
+Option 2: Automatically connect using RDS console
+2398
+
 --- Page 2423 ---
 Amazon Elastic Compute Cloud
 User Guide
@@ -100502,6 +101040,49 @@ In a production environment, you should conﬁgure your instance to meet your sp
 needs.
 Option 3: Manually connect
 2401
+
+--- Page 2425 ---
+Amazon Elastic Compute Cloud
+User Guide
+To launch an EC2 instance
+1.
+Sign in to the AWS Management Console and open the Amazon EC2 console at https://
+console.aws.amazon.com/ec2/.
+2.
+On the EC2 Dashboard, choose Launch instance.
+3.
+Under Name and tags, for Name, enter a name to identify your instance. For this tutorial,
+name the instance tutorial-instance-manual-1. While the instance name is not
+mandatory, the name will help you easily identify it.
+4.
+Under Application and OS Images, choose an AMI that meets your web server needs. This
+tutorial uses Amazon Linux.
+5.
+Under Instance type, for Instance type, select an instance type that meets your web server
+needs. This tutorial uses t2.micro.
+Note
+Depending on when you created your account, you might be eligible to use Amazon
+EC2 under the Free Tier.
+If your created your AWS account before July 15, 2025 and it's less than 12 months
+old, you can use Amazon EC2 under the Free Tier by selecting the t2.micro instance
+type, or the t3.micro instance type in Regions where t2.micro is unavailable. Be aware
+that when you launch a t3.micro instance, it defaults to Unlimited mode, which might
+incur additional charges based on CPU usage. If an instance type can be used under the
+Free Tier, it is labeled Free tier eligible.
+If you created your AWS account on or after July 15, 2025, you can use t3.micro,
+t3.small, t4g.micro, t4g.small, c7i-ﬂex.large, and m7i-ﬂex.large instance types for 6
+months or until your credits are used up.
+For more information, see Free Tier beneﬁts before and after July 15, 2025.
+6.
+Under Key pair (login), for Key pair name, choose your key pair.
+7.
+Under Network settings, do the following:
+a.
+For Network and Subnet, if you haven’t made changes to your default VPC or subnets,
+you can keep the default settings.
+If you have made changes to your default VPC or subnets, check the following:
+Option 3: Manually connect
+2402
 
 --- Page 2426 ---
 Amazon Elastic Compute Cloud
@@ -126288,6 +126869,77 @@ $ wget https://us.download.nvidia.com/tesla/580.167.08/NVIDIA-Linuxx86_64-580.16
 Get started with EFA and NIXL
 3090
 
+--- Page 3114 ---
+Amazon Elastic Compute Cloud
+User Guide
+7.
+Install the NVIDIA CUDA Toolkit and cuDNN.
+$ sudo dnf install -y cuda-toolkit-13-0 libcudnn9-cuda-13 libcudnn9-develcuda-13
+8.
+Reboot the instance and reconnect to it.
+9.
+Install and start the NVIDIA Fabric Manager on instances with NVSwitch, such as P-series
+multi-GPU instances. G-series instances do not use NVSwitch and do not require Fabric
+Manager.
+$ sudo dnf install -y https://developer.download.nvidia.com/compute/cuda/repos/
+rhel8/x86_64/nvidia-fabricmanager-580.167.08-1.el8.x86_64.rpm \
+&& sudo systemctl enable nvidia-fabricmanager && sudo systemctl start nvidiafabricmanager
+10. Ensure that the CUDA paths are set each time that the instance starts.
+• For bash shells, add the following statements to /home/username/.bashrc and /
+home/username/.bash_profile.
+export PATH=/usr/local/cuda/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/local/cuda/extras/CUPTI/
+lib64:$LD_LIBRARY_PATH
+• For tcsh shells, add the following statements to /home/username/.cshrc.
+setenv PATH /usr/local/cuda/bin:$PATH
+setenv LD_LIBRARY_PATH /usr/local/cuda/lib64:/usr/local/cuda/extras/CUPTI/
+lib64:$LD_LIBRARY_PATH
+11. To conﬁrm that the NVIDIA GPU drivers are functional, run the following command.
+$ nvidia-smi -q | head
+The command should return information about the NVIDIA GPUs, NVIDIA GPU drivers, and
+NVIDIA CUDA Toolkit.
+Get started with EFA and NIXL
+3091
+
+--- Page 3115 ---
+Amazon Elastic Compute Cloud
+User Guide
+Ubuntu 24.04 and Ubuntu 22.04
+To install the NVIDIA GPU drivers, NVIDIA CUDA Toolkit, and cuDNN
+1.
+To ensure that all of your software packages are up to date, perform a quick software
+update on your instance.
+$ sudo apt-get update && sudo apt-get upgrade -y
+2.
+Install the utilities that are needed to install the NVIDIA GPU drivers and the NVIDIA CUDA
+Toolkit.
+$ sudo apt-get update && sudo apt-get install build-essential -y
+3.
+To use the NVIDIA GPU driver, you must ﬁrst disable the nouveau open source drivers.
+a.
+Install the required utilities and the kernel headers package for the version of the
+kernel that you are currently running.
+$ sudo apt-get install -y gcc make linux-headers-$(uname -r)
+b.
+Add nouveau to the /etc/modprobe.d/blacklist.conf deny list ﬁle.
+$ cat << EOF | sudo tee --append /etc/modprobe.d/blacklist.conf
+blacklist vga16fb
+blacklist nouveau
+blacklist rivafb
+blacklist nvidiafb
+blacklist rivatv
+EOF
+c.
+Open /etc/default/grub using your preferred text editor and add the following.
+GRUB_CMDLINE_LINUX="rdblacklist=nouveau"
+d.
+Rebuild the GRUB conﬁguration.
+$ sudo update-grub
+4.
+Reboot the instance and reconnect to it.
+Get started with EFA and NIXL
+3092
+
 --- Page 3116 ---
 Amazon Elastic Compute Cloud
 User Guide
@@ -127093,6 +127745,144 @@ only" \
 Maximize network bandwidth
 3114
 
+--- Page 3138 ---
+Amazon Elastic Compute Cloud
+User Guide
+"NetworkCardIndex=14,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=15,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=16,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=17,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=18,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=19,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=20,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=21,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=22,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=23,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=24,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=25,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=26,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=27,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=28,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=29,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=30,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only" \
+"NetworkCardIndex=31,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType
+only"
+...
+Launch templates
+To add EFAs to a launch template using the Amazon EC2 console
+1.
+In the Network settings section, expand Advanced network conﬁguration.
+Maximize network bandwidth
+3115
+
+--- Page 3139 ---
+Amazon Elastic Compute Cloud
+User Guide
+2.
+For the primary network interface (network card index 0, device index 0), create an ENA
+interface. You can't use an EFA-only network interface as the primary network interface.
+3.
+If the network card index 0 supports EFA, create an EFA-only network interface for network
+card index 0, device index 1.
+4.
+For each additional network interface, use the next unused network card index, device
+index 0, for EFA-only network interface, and/or device index 1 for ENA network interface
+depending on your usecase, such as ENA bandwidth requirements or IP address space. For
+example use cases, see EFA conﬁguration for a P5 and P5e instances.
+To add EFAs to a launch template using the create-launch-template command
+For NetworkInterfaces, specify the required number of network interfaces. For
+the primary network interface, specify NetworkCardIndex=0, DeviceIndex=0,
+and InterfaceType=interface. If the network card index 0 supports EFA, specify
+NetworkCardIndex=0, DeviceIndex=1, and InterfaceType=efa-only. For any additional
+network interfaces, for NetworkCardIndex specify the next unused index, DeviceIndex=0
+for InterfaceType=efa-only, and/or DeviceIndex=1 for InterfaceType=interface.
+The following snippet shows an example with 3 network interfaces out of the possible 32
+network interfaces.
+"NetworkInterfaces":[
+{
+  "NetworkCardIndex":0,
+  "DeviceIndex":0,
+  "InterfaceType": "interface",
+  "AssociatePublicIpAddress":false,
+  "Groups":[
+    "security_group_id"
+  ],
+  "DeleteOnTermination":true
+},
+{
+  "NetworkCardIndex": 0,
+  "DeviceIndex": 1,
+  "InterfaceType": "efa-only",
+  "AssociatePublicIpAddress":false,
+  "Groups":[
+    "security_group_id"
+  ],
+Maximize network bandwidth
+3116
+
+--- Page 3140 ---
+Amazon Elastic Compute Cloud
+User Guide
+  "DeleteOnTermination":true
+},
+{
+  "NetworkCardIndex": 1,
+  "DeviceIndex": 0,
+  "InterfaceType": "efa-only",
+  "AssociatePublicIpAddress":false,
+  "Groups":[
+    "security_group_id"
+  ],
+  "DeleteOnTermination":true
+},
+{
+  "NetworkCardIndex": 2,
+  "DeviceIndex": 0,
+  "InterfaceType": "efa-only",
+  "AssociatePublicIpAddress":false,
+  "Groups":[
+    "security_group_id"
+  ],
+  "DeleteOnTermination":true
+},
+{
+  "NetworkCardIndex": 3,
+  "DeviceIndex": 0,
+  "InterfaceType": "efa-only",
+  "AssociatePublicIpAddress":false,
+  "Groups":[
+    "security_group_id"
+  ],
+  "DeleteOnTermination":true
+}
+...
+EFA conﬁguration for a P5 and P5e instances
+p5.48xlarge and p5e.48xlarge instances support 32 network cards and have a total network
+bandwidth capacity of 3,200 Gbps, of which up to 800 Gbps can be used for IP network traﬃc.
+Because EFA and IP network traﬃc share the same underlying resources, bandwidth used by one
+will reduce the bandwidth that is available to the other. This means that you can distribute the
+network bandwidth between EFA traﬃc and IP traﬃc in any combination, as long as the total
+bandwidth does not exceed 3,200 Gbps and IP bandwidth does not exceed 800 Gbps. For example,
+Maximize network bandwidth
+3117
+
 --- Page 3141 ---
 Amazon Elastic Compute Cloud
 User Guide
@@ -127312,6 +128102,125 @@ bandwidth using only the primary NCI (index 0).
 • NCI 13, device index 0
 Maximize network bandwidth
 3123
+
+--- Page 3147 ---
+Amazon Elastic Compute Cloud
+User Guide
+EFA conﬁguration for a P6-B300 instances
+P6-B300 instances have a total network bandwidth capacity of up to 6400 Gbps for EFA traﬃc,
+and up to 3870 Gbps for ENA traﬃc. They have 8 GPUs and 17 network cards, where the primary
+network card supports only an ENA network interface with up to 350 Gbps of bandwidth. The
+secondary network cards support up to 400 Gbps EFA and up to 220 Gbps of ENA bandwidth. Since
+EFA and ENA traﬃc share the same underlying resources, bandwidth used by one will reduce the
+bandwidth that is available to the other.
+Use case 1: Save IP addresses
+This conﬁguration consumes at least one private IP address per instance and supports up to 6400
+Gbps of EFA bandwidth and up to 350 Gbps of ENA bandwidth.
+• For the primary network interface (network card index 0, device index 0), use an ENA network
+interface.
+• For the remaining network cards (network card indexes 1-16, device index 0), use EFA-only
+network interfaces.
+--network-interfaces \
+"NetworkCardIndex=0,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=int
+ \
+"NetworkCardIndex=1,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=2,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+Maximize network bandwidth
+3124
+
+--- Page 3148 ---
+Amazon Elastic Compute Cloud
+User Guide
+"NetworkCardIndex=3,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=4,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=5,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=6,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=7,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=8,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=9,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=10,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=11,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=12,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=13,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=14,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=15,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=16,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only"
+Use case 2: Maximum EFA and ENA bandwidth
+This conﬁguration consumes at least 17 private IP address per instance and supports up to 6400
+Gbps of EFA bandwidth and up to 3870 Gbps of ENA bandwidth.
+• For the primary network interface (network card index 0, device index 0) use an ENA network
+interface.
+• For the remaining network cards, create an EFA-only interface (network card indexes 1-16 device
+index 0) and an ENA interface network card indexes 1-16 device index 1).
+--network-interfaces \
+Maximize network bandwidth
+3125
+
+--- Page 3149 ---
+Amazon Elastic Compute Cloud
+User Guide
+"NetworkCardIndex=0,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=int
+ \
+"NetworkCardIndex=1,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=2,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=3,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=4,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=5,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=6,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=7,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=8,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=9,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=efa
+only" \
+"NetworkCardIndex=10,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=11,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=12,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=13,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=14,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=15,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=16,DeviceIndex=0,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=ef
+only" \
+"NetworkCardIndex=1,DeviceIndex=1,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=int
+ \
+"NetworkCardIndex=2,DeviceIndex=1,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=int
+ \
+"NetworkCardIndex=3,DeviceIndex=1,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=int
+ \
+"NetworkCardIndex=4,DeviceIndex=1,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=int
+ \
+"NetworkCardIndex=5,DeviceIndex=1,Groups=security_group_id,SubnetId=subnet_id,InterfaceType=int
+ \
+Maximize network bandwidth
+3126
 
 --- Page 3150 ---
 Amazon Elastic Compute Cloud
@@ -156919,6 +157828,56 @@ is stored is attached to an instance as the root volume. You must detach the vol
 original instance before you can attach it to a temporary instance as a secondary volume.
 Reset password using EC2Launch
 3931
+
+--- Page 3955 ---
+Amazon Elastic Compute Cloud
+User Guide
+To detach the root volume from the instance
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+In the navigation pane, choose Instances.
+3.
+Select the instance that requires a password reset and choose Instance state, Stop instance.
+After the status of the instance changes to Stopped, continue with the next step.
+4.
+(Optional) If you have the private key that you speciﬁed when you launched this instance,
+continue with the next step. Otherwise, use the following steps to replace the instance with a
+new instance that you launch with a new key pair.
+a.
+Create a new key pair using the Amazon EC2 console. To give your new key pair the same
+name as the one for which you lost the private key, you must ﬁrst delete the existing key
+pair.
+b.
+Select the instance to replace. Note the instance type, VPC, subnet, security group, and
+IAM role of the instance.
+c.
+With the instance selected, choose Actions, Image and templates, Create image. Type a
+name and a description for the image and choose Create image.
+d.
+In the navigation pane, choose AMIs. Wait for the image status to change to available.
+Then, select the image and choose Launch instance from AMI.
+e.
+Complete the ﬁelds to launch an instance, making sure to select the same instance type,
+VPC, subnet, security group, and IAM role as the instance to replace, and then choose
+Launch instance.
+f.
+When prompted, choose the key pair that you created for the new instance, and then
+choose Launch instance.
+g.
+(Optional) If the original instance has an associated Elastic IP address, transfer it to the
+new instance. If the original instance has EBS volumes in addition to the root volume,
+transfer them to the new instance.
+5.
+Detach the root volume from the original instance as follows:
+a.
+Select the original instance and choose the Storage tab. Note the name of the root device
+under Root device name. Find the volume with this device name under Block devices, and
+note the volume ID.
+b.
+In the navigation pane, choose Volumes.
+Reset password using EC2Launch
+3932
 
 --- Page 3956 ---
 Amazon Elastic Compute Cloud

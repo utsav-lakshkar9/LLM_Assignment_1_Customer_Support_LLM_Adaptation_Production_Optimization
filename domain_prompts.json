@@ -1,0 +1,18 @@
+
+[
+    {
+        "prompt_id": 1,
+        "category": "Networking",
+        "prompt": "My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?"
+    },
+    {
+        "prompt_id": 2,
+        "category": "Operating System",
+        "prompt": "I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?"
+    },
+    {
+        "prompt_id": 3,
+        "category": "Cloud Infrastructure",
+        "prompt": "My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?"
+    }
+]

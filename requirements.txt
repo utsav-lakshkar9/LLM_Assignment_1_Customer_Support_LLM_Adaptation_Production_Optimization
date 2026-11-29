@@ -4,3 +4,7 @@ numpy
 pandas
 langdetect
 scikit-learn
+torch
+transformers
+accelerate
+safetensors

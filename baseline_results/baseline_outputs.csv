@@ -1,0 +1,40 @@
+﻿prompt_id,category,model_name,device,precision,decoding_strategy,max_new_tokens,system_prompt,prompt,formatted_prompt,response,input_tokens,generated_tokens,inference_time_seconds,tokens_per_second,stop_reason
+1,Networking,Qwen/Qwen2.5-3B-Instruct,mps,torch.bfloat16,Greedy Decoding,150,,My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?,"<|im_start|>user
+My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?<|im_end|>
+<|im_start|>assistant
+","Dropping your internet connection every 30 minutes is a frustrating issue, but it's definitely solvable with some troubleshooting steps. Here are several potential causes and solutions you can try:
+
+### 1. **Check for Router Firmware Updates**
+   - Ensure that your router’s firmware is up to date. Manufacturers often release updates that fix bugs and improve performance.
+   - Visit the manufacturer’s website (e.g., TP-Link, Netgear, etc.) to check for any available firmware updates.
+
+### 2. **Reset the Router**
+   - Sometimes, resetting the router to its factory settings can resolve connectivity issues.
+   - Unplug the router from power, wait about 60 seconds, then plug it back in. This will reset",30,150,10.0615,14.9084,Token Limit
+2,Operating System,Qwen/Qwen2.5-3B-Instruct,mps,torch.bfloat16,Greedy Decoding,150,,I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?,"<|im_start|>user
+I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?<|im_end|>
+<|im_start|>assistant
+","When you encounter the ""wrong filesystem type"" error while trying to mount an NTFS drive on Ubuntu, it usually indicates that the necessary kernel module for mounting NTFS partitions is not loaded or is outdated. Here are some steps you can follow to troubleshoot and resolve this issue:
+
+### Step 1: Check if the `ntfs-3g` Package is Installed
+First, ensure that the `ntfs-3g` package is installed. This package provides the necessary tools to mount NTFS drives.
+
+```bash
+sudo apt update
+sudo apt install ntfs-3g
+```
+
+### Step 2: Load the `ntfs-3g` Module
+If the `ntfs-3g` package is already installed",46,150,9.6465,15.5496,Token Limit
+3,Cloud Infrastructure,Qwen/Qwen2.5-3B-Instruct,mps,torch.bfloat16,Greedy Decoding,150,,My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?,"<|im_start|>user
+My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?<|im_end|>
+<|im_start|>assistant
+","To diagnose the issue with your AWS EC2 instance becoming unreachable after modifying its security group, you can follow these steps:
+
+### 1. **Check Security Group Rules**
+   - Ensure that the security group rules allow inbound traffic on the necessary ports (e.g., HTTP/80, HTTPS/443, SSH/22).
+   - Verify that the inbound rules are correctly configured to allow traffic from your IP address or a specific CIDR block if you're using a public IP.
+   - Check for any restrictions or exceptions that might be blocking traffic.
+
+### 2. **Review Network ACLs**
+   - If your instance is part of a VPC, ensure that the Network ACLs associated with the subnet where your instance resides",32,150,9.6052,15.6165,Token Limit

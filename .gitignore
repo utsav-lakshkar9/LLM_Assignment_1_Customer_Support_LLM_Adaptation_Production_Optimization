@@ -4,3 +4,4 @@
 /include
 *.cfg
 .DS_Store
+/share

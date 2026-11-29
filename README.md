@@ -64,11 +64,11 @@ To investigate the effect of generation length on response completeness, baselin
 
 | Domain | Generated Tokens | Inference Time (s) | Tokens/Second |
 |---|---:|---:|---:|
-| Networking | 512 | 34.2303 | 14.9575 |
-| Ubuntu NTFS | 512 | 33.6250 | 15.2268 |
-| AWS EC2 | 512 | 33.3934 | 15.3324 |
+| Networking | 512 | 34.7038 | 14.7534 |
+| Ubuntu NTFS | 512 | 34.0110 | 15.0539 |
+| AWS EC2 | 512 | 33.7456 | 15.1724 |
 
-The extended baseline experiment generated 1,536 tokens across three prompts, with an average inference time of approximately 33.75 seconds and an overall throughput of 15.17 tokens per second.
+The extended baseline experiment generated 1,536 tokens across three prompts, with an average inference time of approximately 34.15 seconds and an overall throughput of 14.99 tokens per second.
 
 Increasing the generation limit improved troubleshooting coverage while maintaining relatively consistent generation throughput. However, all three responses reached the configured token limit.
 

@@ -27,6 +27,7 @@ OUTPUT_PATH = (
 )
 PROMPTS_PATH = BASE_PATH / "domain_prompts.json"
 MODEL_REVISION = "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+LOCAL_FILES_ONLY = True
 
 def select_device():
     if torch.cuda.is_available():
@@ -72,7 +73,8 @@ def load_model(device):
 
     tokenizer = AutoTokenizer.from_pretrained(
         MODEL_NAME,
-        revision=MODEL_REVISION
+        revision=MODEL_REVISION,
+        local_files_only=LOCAL_FILES_ONLY
     )
 
     model = AutoModelForCausalLM.from_pretrained(
@@ -80,7 +82,8 @@ def load_model(device):
         revision=MODEL_REVISION,
         dtype=MODEL_DTYPE,
         low_cpu_mem_usage=True,
-        attn_implementation="eager"
+        attn_implementation="eager",
+        local_files_only=True
     )
 
     model = model.to(device)

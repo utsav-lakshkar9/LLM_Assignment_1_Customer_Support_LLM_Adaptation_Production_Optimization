@@ -13,7 +13,6 @@ import torch
 import transformers
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from transformers import GenerationConfig
-from huggingface_hub import model_info
 
 
 MODEL_NAME = "Qwen/Qwen2.5-3B-Instruct"
@@ -27,7 +26,7 @@ OUTPUT_PATH = (
     / f"max_tokens_{MAX_NEW_TOKENS}"
 )
 PROMPTS_PATH = BASE_PATH / "domain_prompts.json"
-MODEL_REVISION = model_info(MODEL_NAME).sha
+MODEL_REVISION = "aa8e72537993ba99e69dfaafa59ed015b17504d1"
 
 def select_device():
     if torch.cuda.is_available():
@@ -337,7 +336,8 @@ def run_baseline_inference(
         record = {
             "prompt_id": item["prompt_id"],
             "category": item["category"],
-            "model_name": MODEL_NAME,
+            "model_name": MODEL_NAME,            
+            "model_revision": MODEL_REVISION,
             "device": str(device),
             "precision": str(MODEL_DTYPE),
             "decoding_strategy": "Greedy Decoding",

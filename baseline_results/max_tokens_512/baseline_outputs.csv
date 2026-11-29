@@ -1,5 +1,5 @@
-﻿prompt_id,category,model_name,device,precision,decoding_strategy,max_new_tokens,system_prompt,prompt,formatted_prompt,response,input_tokens,generated_tokens,inference_time_seconds,tokens_per_second,stop_reason
-1,Networking,Qwen/Qwen2.5-3B-Instruct,mps,torch.bfloat16,Greedy Decoding,512,,My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?,"<|im_start|>user
+﻿prompt_id,category,model_name,model_revision,device,precision,decoding_strategy,max_new_tokens,system_prompt,prompt,formatted_prompt,response,input_tokens,generated_tokens,inference_time_seconds,tokens_per_second,stop_reason
+1,Networking,Qwen/Qwen2.5-3B-Instruct,aa8e72537993ba99e69dfaafa59ed015b17504d1,mps,torch.bfloat16,Greedy Decoding,512,,My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?,"<|im_start|>user
 My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?<|im_end|>
 <|im_start|>assistant
 ","Dropping your internet connection every 30 minutes is a frustrating issue, but it's definitely solvable with some troubleshooting steps. Here are several potential causes and solutions you can try:
@@ -40,8 +40,8 @@ My router drops its internet connection every 30 minutes. How can I diagnose and
    - If none of the above steps work, it might be a problem with your ISP.
    - Contact them to report the issue and ask for assistance.
 
-### 10. **Monitor",30,512,34.2303,14.9575,Token Limit
-2,Operating System,Qwen/Qwen2.5-3B-Instruct,mps,torch.bfloat16,Greedy Decoding,512,,I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?,"<|im_start|>user
+### 10. **Monitor",30,512,34.7038,14.7534,Token Limit
+2,Operating System,Qwen/Qwen2.5-3B-Instruct,aa8e72537993ba99e69dfaafa59ed015b17504d1,mps,torch.bfloat16,Greedy Decoding,512,,I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?,"<|im_start|>user
 I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?<|im_end|>
 <|im_start|>assistant
 ","When you encounter the ""wrong filesystem type"" error while trying to mount an NTFS drive on Ubuntu, it usually indicates that the necessary kernel module for mounting NTFS partitions is not loaded or is outdated. Here are some steps you can follow to troubleshoot and resolve this issue:
@@ -94,8 +94,8 @@ sudo apt update && sudo apt upgrade
 Make sure you have the correct device identifier for your external NTFS drive. You can use the `lsblk` or `fdisk -l` commands to find the correct device name.
 
 ### Step 7: Check for Disk Errors
-Sometimes, disk errors can cause issues when",46,512,33.625,15.2268,Token Limit
-3,Cloud Infrastructure,Qwen/Qwen2.5-3B-Instruct,mps,torch.bfloat16,Greedy Decoding,512,,My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?,"<|im_start|>user
+Sometimes, disk errors can cause issues when",46,512,34.011,15.0539,Token Limit
+3,Cloud Infrastructure,Qwen/Qwen2.5-3B-Instruct,aa8e72537993ba99e69dfaafa59ed015b17504d1,mps,torch.bfloat16,Greedy Decoding,512,,My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?,"<|im_start|>user
 My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?<|im_end|>
 <|im_start|>assistant
 ","To diagnose the issue with your AWS EC2 instance becoming unreachable after modifying its security group, you can follow these steps:
@@ -135,4 +135,4 @@ My AWS EC2 instance became unreachable after I modified its security group. How 
 ### 9. **Test Connectivity from Another Machine**
    - From another machine within the same VPC or from outside the VPC, test connectivity to the instance using tools like `telnet`, `nc`, or `curl`.
 
-### 10. **Revert Security Group Changes",32,512,33.3934,15.3324,Token Limit
+### 10. **Revert Security Group Changes",32,512,33.7456,15.1724,Token Limit

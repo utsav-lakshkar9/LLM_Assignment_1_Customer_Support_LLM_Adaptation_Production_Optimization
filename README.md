@@ -57,3 +57,23 @@ The networking response confused power cycling with factory resetting, while the
 All three responses reached the configured 150-token generation limit. Therefore, response incompleteness cannot be attributed solely to limitations in the model's domain knowledge.
 
 The baseline results and model architecture were preserved in JSON and CSV formats to support reproducibility and subsequent comparison with the domain-adapted model.
+
+### Extended Baseline Evaluation
+
+To investigate the effect of generation length on response completeness, baseline inference was repeated with a maximum generation limit of 512 tokens while retaining the same model, prompts, BF16 precision and greedy decoding strategy.
+
+| Domain | Generated Tokens | Inference Time (s) | Tokens/Second |
+|---|---:|---:|---:|
+| Networking | 512 | 34.2303 | 14.9575 |
+| Ubuntu NTFS | 512 | 33.6250 | 15.2268 |
+| AWS EC2 | 512 | 33.3934 | 15.3324 |
+
+The extended baseline experiment generated 1,536 tokens across three prompts, with an average inference time of approximately 33.75 seconds and an overall throughput of 15.17 tokens per second.
+
+Increasing the generation limit improved troubleshooting coverage while maintaining relatively consistent generation throughput. However, all three responses reached the configured token limit.
+
+The extended responses also revealed additional technical inaccuracies. In particular, the Ubuntu troubleshooting response incorrectly recommended loading ntfs-3g as a kernel module and adding it to the system's boot-time module configuration.
+
+These findings demonstrate that increasing generation length alone does not guarantee improved factual accuracy or domain-specific reliability, highlighting the need for domain adaptation.
+
+Both the 150-token and 512-token baseline results were preserved separately to support controlled comparisons during fine-tuning, decoding and production optimization experiments.

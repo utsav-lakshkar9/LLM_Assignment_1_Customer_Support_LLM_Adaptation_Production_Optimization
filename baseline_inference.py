@@ -83,7 +83,7 @@ def load_model(device):
         dtype=MODEL_DTYPE,
         low_cpu_mem_usage=True,
         attn_implementation="eager",
-        local_files_only=True
+        local_files_only=LOCAL_FILES_ONLY
     )
 
     model = model.to(device)

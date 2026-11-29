@@ -20,8 +20,6 @@ Completing this pipeline — from domain PDFs to a fine-tuned, quantized, produc
 
 ## Corpus Cleaning and Validation
 
-## Corpus Cleaning and Validation
-
 The domain corpus was constructed from nine technical documents covering AWS, Ubuntu, Cisco and Microsoft troubleshooting documentation. The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, document-level near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
 
 A near-duplicate review module was developed to identify the closest retained chunks for each rejected near-duplicate chunk. The review revealed that high textual similarity could result in the removal of distinct technical procedures, commands and configuration information. A human-in-the-loop refinement approach was therefore implemented using a predefined exclusion list to protect 14 relevant technical chunks from near-duplicate rejection.
@@ -31,3 +29,31 @@ The final preprocessing pipeline generated 3,658 initial chunks, of which 3,599 
 A separate automated validation module was developed to verify corpus integrity, JSON structure, duplicate detection, chunk lengths, statistical reconciliation and consistency between the cleaned TXT files and JSON records. All 20 automated validation checks passed with zero failures and zero warnings.
 
 Rejected chunks and near-duplicate comparison reports were preserved separately to support manual quality assessment, transparency and reproducibility.
+
+## Baseline Model Inference
+
+The Qwen2.5-3B-Instruct model was selected as the baseline model for the Customer Support Troubleshooting Assistant. The model contains approximately 3.086 billion parameters, 36 decoder layers, a hidden size of 2,048 and a vocabulary size of 151,936.
+
+Baseline inference was performed locally on an Apple MacBook Air M4 with 16 GB of unified memory using PyTorch, Hugging Face Transformers and Metal Performance Shaders (MPS) acceleration. The model was loaded in bfloat16 precision without quantization or domain-specific fine-tuning.
+
+Three domain-specific prompts covering networking, Ubuntu filesystem troubleshooting and AWS EC2 connectivity were evaluated using greedy decoding without a system prompt.
+
+### Initial Baseline Results
+
+| Domain | Generated Tokens | Inference Time (s) | Tokens/Second |
+|---|---:|---:|---:|
+| Networking | 150 | 10.0615 | 14.9084 |
+| Ubuntu NTFS | 150 | 9.6465 | 15.5496 |
+| AWS EC2 | 150 | 9.6052 | 15.6165 |
+
+The model generated 450 tokens across three prompts, with an average inference time of approximately 9.77 seconds per prompt and an overall generation throughput of 15.35 tokens per second.
+
+### Baseline Observations
+
+The baseline model demonstrated general troubleshooting knowledge and the ability to generate structured technical responses. However, limitations were observed in technical precision, domain-specific diagnostic depth and response completeness.
+
+The networking response confused power cycling with factory resetting, while the Ubuntu response inaccurately described the ntfs-3g userspace filesystem driver as a kernel module. The AWS EC2 response correctly identified security group rules and network ACLs as relevant troubleshooting areas.
+
+All three responses reached the configured 150-token generation limit. Therefore, response incompleteness cannot be attributed solely to limitations in the model's domain knowledge.
+
+The baseline results and model architecture were preserved in JSON and CSV formats to support reproducibility and subsequent comparison with the domain-adapted model.

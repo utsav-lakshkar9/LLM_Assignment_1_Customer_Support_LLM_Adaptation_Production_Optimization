@@ -13,16 +13,21 @@ import torch
 import transformers
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from transformers import GenerationConfig
+from huggingface_hub import model_info
 
 
 MODEL_NAME = "Qwen/Qwen2.5-3B-Instruct"
 MODEL_DTYPE = torch.bfloat16
-MAX_NEW_TOKENS = 150
+MAX_NEW_TOKENS = 512
 
 BASE_PATH = Path(__file__).resolve().parent
-OUTPUT_PATH = BASE_PATH / "baseline_results"
+OUTPUT_PATH = (
+    BASE_PATH
+    / "baseline_results"
+    / f"max_tokens_{MAX_NEW_TOKENS}"
+)
 PROMPTS_PATH = BASE_PATH / "domain_prompts.json"
-
+MODEL_REVISION = model_info(MODEL_NAME).sha
 
 def select_device():
     if torch.cuda.is_available():
@@ -67,14 +72,16 @@ def load_model(device):
     print("Loading Model:", MODEL_NAME)
 
     tokenizer = AutoTokenizer.from_pretrained(
-        MODEL_NAME
+        MODEL_NAME,
+        revision=MODEL_REVISION
     )
 
     model = AutoModelForCausalLM.from_pretrained(
-    MODEL_NAME,
-    dtype=MODEL_DTYPE,
-    low_cpu_mem_usage=True,
-    attn_implementation="eager"
+        MODEL_NAME,
+        revision=MODEL_REVISION,
+        dtype=MODEL_DTYPE,
+        low_cpu_mem_usage=True,
+        attn_implementation="eager"
     )
 
     model = model.to(device)
@@ -100,9 +107,7 @@ def generate_architecture_report(model, tokenizer, device):
 
     architecture = {
         "model_name": MODEL_NAME,
-        "model_revision": getattr(
-            config, "_commit_hash", None
-        ),
+        "model_revision": MODEL_REVISION,
         "architecture": config.architectures,
         "model_type": config.model_type,
         "total_parameters": total_parameters,
@@ -141,7 +146,8 @@ def generate_architecture_report(model, tokenizer, device):
         "decoding_strategy": "Greedy Decoding",
         "max_new_tokens": MAX_NEW_TOKENS,
         "system_prompt": None,
-        "fine_tuned": False
+        "fine_tuned": False,
+        "python_version": platform.python_version()
     }
 
     report_path = OUTPUT_PATH / "model_architecture.json"
@@ -232,18 +238,20 @@ def generate_response(prompt, model, tokenizer, device):
 
     # Explicit configuration avoids inherited sampling settings
     generation_config = GenerationConfig(
-    max_new_tokens=MAX_NEW_TOKENS,
-    do_sample=False,
-    num_beams=1,
-    temperature=None,
-    top_p=None,
-    top_k=None,
-    use_cache=True,
-    eos_token_id=model.generation_config.eos_token_id,
-    pad_token_id=tokenizer.pad_token_id
-    if tokenizer.pad_token_id is not None
-    else tokenizer.eos_token_id
-    )
+        max_new_tokens=MAX_NEW_TOKENS,
+        do_sample=False,
+        num_beams=1,
+        temperature=None,
+        top_p=None,
+        top_k=None,
+        use_cache=True,
+        eos_token_id=model.generation_config.eos_token_id,
+        pad_token_id=(
+            tokenizer.pad_token_id
+            if tokenizer.pad_token_id is not None
+            else tokenizer.eos_token_id
+        )
+    )   
 
     synchronize_device(device)
 

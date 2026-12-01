@@ -31,17 +31,17 @@ Language Filtering: 33
 Language rejected chunks requiring review: 33
 
 ========== CORPUS SUMMARY ==========
-Total Documents: 9
-Original Chunks: 3658
-Cleaned Chunks: 3599
+Total Documents: 11
+Original Chunks: 3666
+Cleaned Chunks: 3607
 Rejected Chunks: 59
 Retention Rate: 98.39%
 Rejection Rate: 1.61%
-Original Words: 1384873
-Cleaned Words: 1352564
+Original Words: 1388256
+Cleaned Words: 1355942
 Word Reduction: 2.33%
-Original Characters: 9618702
-Cleaned Characters: 9242205
+Original Characters: 9639536
+Cleaned Characters: 9262991
 Character Reduction: 3.91%
 
 ========== FINAL VALIDATION RESULT ==========

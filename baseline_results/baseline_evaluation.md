@@ -44,6 +44,10 @@ The 150-token response covers firmware and restart advice, then truncates. The 5
 
 ### P2 — Ubuntu NTFS
 
+The 150-token response correctly identifies package installation as a possible troubleshooting step but incorrectly describes ntfs-3g as a kernel module. The 512-token response provides manual mounting and device identification commands but incorrectly recommends executing `sudo modprobe ntfs-3g` and adding `ntfs-3g` to `/etc/modules`. These recommendations are technically incorrect because ntfs-3g is a userspace filesystem driver rather than a kernel module.
+
+Although the extended response provides broader troubleshooting coverage, it introduces additional factual inaccuracies, resulting in a reduction in the manual evaluation score from 15/25 to 13/25. This demonstrates that increasing the generation token limit does not necessarily improve technical correctness or factual reliability.
+
 The initial corpus coverage assessment identified insufficient direct technical documentation for Ubuntu NTFS troubleshooting. To address this gap, the official Ubuntu 22.04 LTS ntfs-3g and ntfsfix manpages were incorporated into the domain corpus.
 
 The updated corpus provides direct technical references for NTFS mounting, FUSE-related functionality, read-only access, Windows hibernation, filesystem inconsistencies and recovery limitations.

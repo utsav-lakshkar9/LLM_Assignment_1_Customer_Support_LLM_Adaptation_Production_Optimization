@@ -72,7 +72,7 @@ The final corpus contains 3,607 retained chunks and 1,355,942 words. All 20 auto
 
 The incorporation of the additional technical documents resulted in a net increase of eight retained chunks without increasing the total number of rejected chunks.
 
-These statistics were obtained from the committed [validation report](../cleaned_corpus/validation_report.txt). Automated validation establishes structural consistency but does not independently establish semantic completeness or technical correctness.
+These statistics were obtained from the committed [validation report](validation_report.txt). Automated validation establishes structural consistency but does not independently establish semantic completeness or technical correctness.
 
 ## 3. Corpus Coverage Summary
 

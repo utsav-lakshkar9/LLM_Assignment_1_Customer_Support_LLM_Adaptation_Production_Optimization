@@ -6,7 +6,7 @@ from collections import defaultdict, Counter
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-
+VERIFICATION_PATH = Path("./verification")
 CORPUS_PATH = Path("./cleaned_corpus")
 SIMILARITY_THRESHOLD = 0.90
 TOP_MATCHES = 3
@@ -20,7 +20,7 @@ def load_json_files():
         cleaned = json.load(file)
 
     with open(
-        CORPUS_PATH / "rejected_chunks.json",
+        VERIFICATION_PATH / "rejected_chunks.json",
         "r", encoding="utf-8"
     ) as file:
         rejected = json.load(file)
@@ -185,7 +185,7 @@ def find_near_duplicate_matches(cleaned, rejected):
 
 def generate_json_report(review_results):
     report_path = (
-        CORPUS_PATH / "near_duplicate_review.json"
+        VERIFICATION_PATH / "near_duplicate_review.json"
     )
 
     with open(
@@ -204,7 +204,7 @@ def generate_json_report(review_results):
 
 def generate_text_report(review_results):
     report_path = (
-        CORPUS_PATH / "near_duplicate_review.txt"
+        VERIFICATION_PATH / "near_duplicate_review.txt"
     )
 
     lines = [

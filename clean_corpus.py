@@ -178,7 +178,7 @@ def main():
     files_path = "./domain_corpus/"
     Path("./cleaned_corpus").mkdir(parents=True, exist_ok=True)
     wb = Workbook()
-    wb_path = "./cleaned_corpus/corpus_statistics.xlsx"
+    wb_path = "./verification/corpus_statistics.xlsx"
     ws = wb.active
     ws.title = "Corpus Statistics"
     ws.append([
@@ -207,7 +207,7 @@ def main():
             corpus_cleaning(files_path+path,"./cleaned_corpus",wb_path,seen,all_cleaned_chunks,all_rejected_chunks)
     with open("./cleaned_corpus/cleaned_chunks.json","w",encoding="utf-8") as file: # Generate cleaned chunks JSON
         json.dump(all_cleaned_chunks,file,indent=4,ensure_ascii=False)    
-    with open("./cleaned_corpus/rejected_chunks.json","w",encoding="utf-8") as file: # Generate rejected chunks JSON
+    with open("./verification/rejected_chunks.json","w",encoding="utf-8") as file: # Generate rejected chunks JSON
         json.dump(all_rejected_chunks,file,indent=4,ensure_ascii=False)
     print("\nFinal Corpus Statistics")
     print("Total Cleaned Chunks:", len(all_cleaned_chunks))

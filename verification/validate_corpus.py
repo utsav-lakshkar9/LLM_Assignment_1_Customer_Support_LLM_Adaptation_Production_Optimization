@@ -8,6 +8,7 @@ from openpyxl import load_workbook
 
 CORPUS_PATH = Path("./cleaned_corpus")
 RAW_CORPUS_PATH = Path("./domain_corpus")
+VERIFICATION_PATH = Path("./verification")
 
 MIN_WORDS = 50
 TARGET_WORDS = 500
@@ -34,7 +35,7 @@ def load_json_files():
         cleaned = json.load(file)
 
     with open(
-        CORPUS_PATH / "rejected_chunks.json",
+        VERIFICATION_PATH / "rejected_chunks.json",
         "r", encoding="utf-8"
     ) as file:
         rejected = json.load(file)
@@ -44,7 +45,7 @@ def load_json_files():
 
 def load_excel_statistics():
     wb = load_workbook(
-        CORPUS_PATH / "corpus_statistics.xlsx",
+        VERIFICATION_PATH / "corpus_statistics.xlsx",
         data_only=True,
         read_only=True
     )
@@ -595,7 +596,7 @@ def generate_validation_report():
 
     validation_results.extend(final_summary)
 
-    report_path = CORPUS_PATH / "validation_report.txt"
+    report_path = VERIFICATION_PATH / "validation_report.txt"
 
     report_path.write_text(
         "\n".join(validation_results),

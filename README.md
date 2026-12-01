@@ -55,7 +55,7 @@ Following corpus regeneration, the number of source documents increased from 9 t
 
 All 20 automated corpus validation checks passed after incorporating the additional documents.
 
-Detailed findings are available in the [Corpus Coverage Report](baseline_results/corpus_coverage_report.md) and [Baseline Evaluation Report](baseline_results/baseline_evaluation.md).
+Detailed findings are available in the [Corpus Coverage Report](verification/corpus_coverage_report.md) and [Baseline Evaluation Report](baseline_results/baseline_evaluation.md).
 
 ## Baseline Model Inference
 
@@ -104,3 +104,11 @@ The extended responses also revealed additional technical inaccuracies. In parti
 These findings demonstrate that increasing generation length alone does not guarantee improved factual accuracy or domain-specific reliability, highlighting the need for domain adaptation.
 
 Both the 150-token and 512-token baseline results were preserved separately to support controlled comparisons during fine-tuning, decoding and production optimization experiments.
+
+## Verification and Audit
+
+Corpus validation scripts, preprocessing statistics, extraction metadata, rejected chunks, near-duplicate review reports and manual corpus coverage assessments are maintained in the `verification/` directory.
+
+These files support reproducibility, quality assurance and assignment evaluation. They are not required for routine instruction dataset generation, model fine-tuning, decoding experiments or production optimization.
+
+The final cleaned corpus, baseline inference scripts, evaluation prompts and baseline results remain available in their respective directories for subsequent assignment stages.

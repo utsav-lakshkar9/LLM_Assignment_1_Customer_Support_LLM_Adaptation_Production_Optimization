@@ -69,7 +69,7 @@ def main():
     Path("./domain_corpus").mkdir(parents=True, exist_ok=True)
 
     wb = Workbook()
-    wb_path = "./domain_corpus/metadata.xlsx"
+    wb_path = "./verification/metadata.xlsx"
 
     ws = wb.active
     ws.title = "Metadata"

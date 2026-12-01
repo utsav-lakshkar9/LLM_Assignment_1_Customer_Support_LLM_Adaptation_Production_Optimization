@@ -5,3 +5,4 @@
 *.cfg
 .DS_Store
 /share
+/etc/*

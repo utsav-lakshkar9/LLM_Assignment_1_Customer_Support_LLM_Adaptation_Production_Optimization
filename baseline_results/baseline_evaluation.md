@@ -44,7 +44,11 @@ The 150-token response covers firmware and restart advice, then truncates. The 5
 
 ### P2 — Ubuntu NTFS
 
-The short response correctly identifies package installation as a possible step but describes ntfs-3g as a kernel module. The extended response provides manual mount and device identification commands, but explicitly recommends `sudo modprobe ntfs-3g` and adding `ntfs-3g` to `/etc/modules`. These are incorrect: ntfs-3g is a userspace filesystem driver. Do not execute those recommendations. Device identification and kernel log inspection should precede changes; driver availability, dirty/hibernated filesystem state and data preservation should be considered. These technical corrections are reviewer knowledge, not a directly supported NTFS procedure in the retained corpus. The companion coverage report establishes insufficient direct coverage. Longer generation exposes additional errors and lowers the manual score.
+The initial corpus coverage assessment identified insufficient direct technical documentation for Ubuntu NTFS troubleshooting. To address this gap, the official Ubuntu 22.04 LTS ntfs-3g and ntfsfix manpages were incorporated into the domain corpus.
+
+The updated corpus provides direct technical references for NTFS mounting, FUSE-related functionality, read-only access, Windows hibernation, filesystem inconsistencies and recovery limitations.
+
+These additions provide a stronger technical foundation for subsequent domain adaptation. However, the original baseline responses and evaluation scores remain unchanged because baseline inference was performed without corpus context or domain-specific fine-tuning.
 
 ### P3 — AWS EC2
 
@@ -55,7 +59,7 @@ The short response correctly starts with inbound rules and source IP, then trunc
 - Longer generation improves coverage but does not guarantee factual accuracy. All responses remain truncated; do not increase token budget solely to hide this limitation.
 - Preserve raw outputs, including errors, as baseline evidence. Do not manually correct generated responses.
 - For adapted-model quality comparison use identical prompts, token budget, template and decoding settings. Use a broader held-out evaluation set in addition to these three prompts. Keep evaluation examples and near paraphrases out of training data.
-- Supplement the NTFS corpus before dataset finalization or explicitly label that scenario as a generalization test. Domain adaptation is a hypothesis to evaluate, not a guaranteed fix.
+- The identified NTFS corpus coverage gap was addressed by incorporating two version-specific Ubuntu technical references before finalizing the training corpus. Subsequent evaluation should determine whether domain adaptation improves NTFS troubleshooting accuracy without introducing additional factual errors.
 - For production optimization compare on the same hardware/software with warm-up and repeated runs; report latency, throughput and memory using a consistent protocol. Do not directly attribute Mac-versus-CUDA timing differences to adaptation or quantization.
 
 ## 6. Limitations

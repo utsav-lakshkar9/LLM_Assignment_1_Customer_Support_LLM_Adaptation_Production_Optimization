@@ -17,20 +17,45 @@ Completing this pipeline — from domain PDFs to a fine-tuned, quantized, produc
 |7|AWS|AWS User Support Guide|[AWS support-ug.pdf](https://docs.aws.amazon.com/pdfs/awssupport/latest/user/support-ug.pdf#troubleshooting)|
 |8|AWS|Amazon Elastic Compute Cloud|[ec2-ug.pdf](https://docs.aws.amazon.com/pdfs/AWSEC2/latest/UserGuide/ec2-ug.pdf#TroubleshootingInstancesConnecting)|
 |9|Microsoft|Fix Wi-Fi connection issues in Windows|[Fix Wi-Fi connection issues in Windows _ Microsoft Support.pdf](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows?)|
-|10|Microsoft|Troubleshoot Remote Desktop connections to an Azure virtual machine|[Cannot connect with RDP to a Windows VM in Azure - Virtual Machines _ Microsoft Learn.pdf](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/troubleshoot-rdp-connection?)
-|11|Microsoft|How to check Microsoft 365 service health|[How to check Microsoft 365 service health - Microsoft 365 Enterprise _ Microsoft Learn.pdf](https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide)
+|10|Microsoft|Troubleshoot Remote Desktop connections to an Azure virtual machine|[Cannot connect with RDP to a Windows VM in Azure - Virtual Machines _ Microsoft Learn.pdf](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/troubleshoot-rdp-connection?)|
+|11|Microsoft|How to check Microsoft 365 service health|[How to check Microsoft 365 service health - Microsoft 365 Enterprise _ Microsoft Learn.pdf](https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide)|
 
 ## Corpus Cleaning and Validation
 
-The domain corpus was constructed from nine technical documents covering AWS, Ubuntu, Cisco and Microsoft troubleshooting documentation. The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, document-level near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
+The domain corpus was constructed from eleven technical documents covering AWS, Ubuntu, Cisco and Microsoft troubleshooting documentation. The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, document-level near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
 
 A near-duplicate review module was developed to identify the closest retained chunks for each rejected near-duplicate chunk. The review revealed that high textual similarity could result in the removal of distinct technical procedures, commands and configuration information. A human-in-the-loop refinement approach was therefore implemented using a predefined exclusion list to protect 14 relevant technical chunks from near-duplicate rejection.
 
-The final preprocessing pipeline generated 3,658 initial chunks, of which 3,599 were retained and 59 were rejected, resulting in a chunk retention rate of 98.39%. The cleaning process reduced the original word count from 1,384,873 to 1,352,564, representing a reduction of 2.33%.
+The final preprocessing pipeline generated 3,666 initial chunks, of which 3,607 were retained and 59 were rejected, resulting in a chunk retention rate of 98.39%. The cleaning process reduced the original word count from 1,388,256 to 1,355,942, representing a reduction of 2.33%.
 
 A separate automated validation module was developed to verify corpus integrity, JSON structure, duplicate detection, chunk lengths, statistical reconciliation and consistency between the cleaned TXT files and JSON records. All 20 automated validation checks passed with zero failures and zero warnings.
 
 Rejected chunks and near-duplicate comparison reports were preserved separately to support manual quality assessment, transparency and reproducibility.
+
+## Corpus Coverage Verification
+
+A manual corpus coverage assessment was performed to determine whether the retained technical documentation adequately supported the three domain-specific baseline prompts.
+
+The initial assessment identified moderate coverage for networking troubleshooting, insufficient coverage for Ubuntu NTFS filesystem troubleshooting, and strong coverage for AWS EC2 connectivity troubleshooting.
+
+To address the identified Ubuntu coverage gap, two additional technical documents were incorporated from the official Ubuntu 22.04 LTS (Jammy) manpages:
+
+- ntfs-3g — Third Generation Read/Write NTFS Driver
+- ntfsfix — Fix Common Errors and Force Windows to Check NTFS
+
+These documents provide targeted information on NTFS mounting, read-only access, Windows hibernation, Fast Startup, filesystem inconsistencies, dirty volume handling and recovery limitations.
+
+Following corpus regeneration, the number of source documents increased from 9 to 11, and the number of retained chunks increased from 3,599 to 3,607 without increasing the total number of rejected chunks.
+
+| Domain | Initial Coverage | Final Coverage |
+|---|---|---|
+| Networking | Moderate | Moderate |
+| Ubuntu NTFS | Insufficient | Strong |
+| AWS EC2 | Strong | Strong |
+
+All 20 automated corpus validation checks passed after incorporating the additional documents.
+
+Detailed findings are available in the [Corpus Coverage Report](baseline_results/corpus_coverage_report.md) and [Baseline Evaluation Report](baseline_results/baseline_evaluation.md).
 
 ## Baseline Model Inference
 

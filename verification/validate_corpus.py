@@ -68,19 +68,23 @@ def load_excel_statistics():
 
 def validate_files():
     required_files = [
-        "cleaned_chunks.json",
-        "rejected_chunks.json",
-        "corpus_statistics.xlsx"
+        CORPUS_PATH / "cleaned_chunks.json",
+        VERIFICATION_PATH / "rejected_chunks.json",
+        VERIFICATION_PATH / "corpus_statistics.xlsx",
     ]
+
+    missing_files = [
+        file for file in required_files
+        if not file.is_file()
+    ]
+    
+    for file in missing_files:
+        print(f"Missing file: {file}")
 
     return record_result(
         "Required corpus files exist",
-        all(
-            (CORPUS_PATH / file).is_file()
-            for file in required_files
-        )
+        all(file.is_file() for file in required_files)
     )
-
 
 def validate_json_structure(cleaned, rejected):
     required_fields = {

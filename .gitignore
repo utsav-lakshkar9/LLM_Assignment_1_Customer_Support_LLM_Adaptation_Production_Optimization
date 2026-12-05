@@ -5,4 +5,6 @@
 *.cfg
 .DS_Store
 /share
-/etc/*
+/etc/*.ipynb_checkpoints/
+__pycache__/
+*.log

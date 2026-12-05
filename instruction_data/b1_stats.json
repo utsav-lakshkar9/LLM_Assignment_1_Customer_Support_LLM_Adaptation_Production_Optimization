@@ -1,0 +1,119 @@
+{
+  "seed": 42,
+  "generator_model": "Qwen/Qwen2.5-3B-Instruct",
+  "pairs_per_chunk_requested": 3,
+  "temperature": 0.3,
+  "chunks_in_corpus": 3607,
+  "chunks_selected": 426,
+  "raw_pairs_generated": 1104,
+  "pairs_after_per_pair_filters": 712,
+  "final_pairs": 708,
+  "acceptance_rate": 0.641,
+  "train_examples": 566,
+  "eval_examples": 142,
+  "rejection_reasons": {
+    "ungrounded": 304,
+    "meta_reference": 9,
+    "response_length": 78,
+    "exact_duplicate": 1,
+    "unparseable_json": 3,
+    "near_duplicate": 4
+  },
+  "filters": {
+    "min_chunk_words": 80,
+    "grounding_threshold": 0.6,
+    "eval_leakage_threshold": 0.5,
+    "near_duplicate_threshold": 0.85
+  },
+  "selection_by_source": {
+    "200633-Troubleshooting-interface-down-issues.txt": {
+      "chunks_total": 4,
+      "chunks_usable": 2,
+      "chunks_selected": 2
+    },
+    "AWS support-ug.txt": {
+      "chunks_total": 506,
+      "chunks_usable": 299,
+      "chunks_selected": 80
+    },
+    "About debuginfod - Ubuntu Server documentation.txt": {
+      "chunks_total": 2,
+      "chunks_usable": 2,
+      "chunks_selected": 2
+    },
+    "CISCO Troubleshooting TCP:IP.txt": {
+      "chunks_total": 24,
+      "chunks_usable": 18,
+      "chunks_selected": 18
+    },
+    "Cannot connect with RDP to a Windows VM in Azure - Virtual Machines _ Microsoft Learn.txt": {
+      "chunks_total": 5,
+      "chunks_usable": 5,
+      "chunks_selected": 5
+    },
+    "Fix Wi-Fi connection issues in Windows _ Microsoft Support.txt": {
+      "chunks_total": 8,
+      "chunks_usable": 6,
+      "chunks_selected": 6
+    },
+    "How to check Microsoft 365 service health - Microsoft 365 Enterprise _ Microsoft Learn.txt": {
+      "chunks_total": 5,
+      "chunks_usable": 5,
+      "chunks_selected": 5
+    },
+    "Ubuntu Manpage_ ntfs-3g - Third Generation Read_Write NTFS Driver.txt": {
+      "chunks_total": 7,
+      "chunks_usable": 7,
+      "chunks_selected": 7
+    },
+    "Ubuntu Manpage_ ntfsfix - fix common errors and force Windows to check NTFS.txt": {
+      "chunks_total": 1,
+      "chunks_usable": 1,
+      "chunks_selected": 1
+    },
+    "canonical-ubuntu-server-documentation-readthedocs-hosted-com-en-latest.txt": {
+      "chunks_total": 814,
+      "chunks_usable": 569,
+      "chunks_selected": 130
+    },
+    "ec2-ug.txt": {
+      "chunks_total": 2231,
+      "chunks_usable": 1434,
+      "chunks_selected": 170
+    }
+  },
+  "final_pairs_by_source": {
+    "200633-Troubleshooting-interface-down-issues.txt": 5,
+    "AWS support-ug.txt": 128,
+    "About debuginfod - Ubuntu Server documentation.txt": 2,
+    "CISCO Troubleshooting TCP:IP.txt": 21,
+    "Cannot connect with RDP to a Windows VM in Azure - Virtual Machines _ Microsoft Learn.txt": 11,
+    "Fix Wi-Fi connection issues in Windows _ Microsoft Support.txt": 18,
+    "How to check Microsoft 365 service health - Microsoft 365 Enterprise _ Microsoft Learn.txt": 12,
+    "Ubuntu Manpage_ ntfs-3g - Third Generation Read_Write NTFS Driver.txt": 11,
+    "Ubuntu Manpage_ ntfsfix - fix common errors and force Windows to check NTFS.txt": 1,
+    "canonical-ubuntu-server-documentation-readthedocs-hosted-com-en-latest.txt": 196,
+    "ec2-ug.txt": 303
+  },
+  "tokens": {
+    "instruction_tokens": {
+      "mean": 16.1,
+      "median": 15,
+      "p95": 26,
+      "max": 42
+    },
+    "response_tokens": {
+      "mean": 81.5,
+      "median": 68,
+      "p95": 176,
+      "max": 351
+    },
+    "full_sequence_tokens_with_chat_template": {
+      "mean": 128.6,
+      "median": 115,
+      "p95": 228,
+      "max": 403
+    },
+    "total_training_tokens": 91048
+  }
+}

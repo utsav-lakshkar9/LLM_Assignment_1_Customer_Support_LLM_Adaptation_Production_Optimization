@@ -1,0 +1,17 @@
+You are building a training dataset for a Tier-1 technical support troubleshooting assistant.
+
+Read the documentation excerpt below and write {n} instruction-response pairs based ONLY on this text.
+
+Rules:
+- "instruction": a realistic question or problem description that a user or support agent would type (a symptom, an error message, or "how do I ..."). It must be answerable from the excerpt alone.
+- "response": a concise, step-by-step troubleshooting answer (use numbered steps when there is a procedure). Use the exact commands, settings, ports and names that appear in the excerpt. Do not add facts, commands or version numbers that are not in the excerpt.
+- Do not mention "the excerpt", "the text" or "the document".
+- If the excerpt has no troubleshooting or procedural content (for example a table of contents, legal notice or index), return [].
+
+Return ONLY a JSON array and no other text, in this format:
+[{{"instruction": "...", "response": "..."}}]
+
+Documentation excerpt (source: {source}):
+"""
+{text}
+"""

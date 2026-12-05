@@ -11,3 +11,4 @@ safetensors
 jupyter 
 ipykernel 
 matplotlib
+nbconvert

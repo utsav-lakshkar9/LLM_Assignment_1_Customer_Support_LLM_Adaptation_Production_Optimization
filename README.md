@@ -4,6 +4,17 @@
 
 Completing this pipeline — from domain PDFs to a fine-tuned, quantized, production-benchmarked domain LLM — gives students direct, hands-on experience with the adaptation and serving workflow used by AI engineering teams building real-world LLM products. 
 
+## Progress Overview
+
+| Part | Component | Marks | Status | Notebook |
+|---|---|---:|---|---|
+| A1 | Domain data collection & cleaning | 1 | Complete | [Part A](notebooks/Part_A_Domain_Corpus_and_Baseline.ipynb) ([HTML](notebooks/Part_A_Domain_Corpus_and_Baseline.html)) |
+| A2 | Baseline model output | 1 | Complete | [Part A](notebooks/Part_A_Domain_Corpus_and_Baseline.ipynb) |
+| B1 | Instruction dataset creation | 2 | Complete | [Part B1](Part_B1_Instruction_Dataset.ipynb) ([HTML](Part_B1_Instruction_Dataset.html)) |
+| B2 | QLoRA fine-tuning (Adapter C) | 2 | Complete | [Part B2/B3](Part_B2_B3_QLoRA_FineTuning.ipynb) ([HTML](Part_B2_B3_QLoRA_FineTuning.html)) |
+| B3 | Baseline vs adapter evaluation | 1 | Complete | [Part B2/B3](Part_B2_B3_QLoRA_FineTuning.ipynb) |
+| C | Inference optimization & production metrics | 8 | Pending | — |
+
 ## Corpus Creation using PDFs
 
 |Sr No|Organisation|Description|Link|
@@ -112,3 +123,86 @@ Corpus validation scripts, preprocessing statistics, extraction metadata, reject
 These files support reproducibility, quality assurance and assignment evaluation. They are not required for routine instruction dataset generation, model fine-tuning, decoding experiments or production optimization.
 
 The final cleaned corpus, baseline inference scripts, evaluation prompts and baseline results remain available in their respective directories for subsequent assignment stages.
+
+## Instruction Dataset Creation (Part B1)
+
+The cleaned corpus was converted into a supervised fine-tuning dataset by synthetic generation with **Qwen2.5-3B-Instruct** — the same base model and tokenizer used throughout the assignment — run locally on the BITS Prayogshala remote lab (NVIDIA RTX PRO 6000 Blackwell, 96 GB). The exact generation prompt is stored in [`instruction_data/generation_prompt.txt`](instruction_data/generation_prompt.txt).
+
+Because the EC2 user guide alone contributes 62% of the corpus chunks, 426 chunks were selected per document: every usable chunk from the small Cisco, Microsoft and Ubuntu documents, and a capped, troubleshooting-weighted sample from the three large guides. Three instruction–response pairs were requested per chunk and every pair was passed through rule-based quality filters:
+
+| Filter | Rule | Rejected |
+|---|---|---:|
+| Groundedness | at least 60% of the response's content words must appear in the source chunk | 304 |
+| Response length | 12–300 words | 78 |
+| Meta-references | no "the excerpt" / "the text" wording | 9 |
+| Near-duplicates | TF-IDF cosine ≥ 0.85 between instructions | 4 |
+| Exact duplicates | identical normalized instruction | 1 |
+| Evaluation leakage | TF-IDF cosine ≥ 0.50 to the three domain prompts | 0 |
+| Unparseable output | invalid JSON (chunks) | 3 |
+
+| Statistic | Value |
+|---|---:|
+| Raw pairs generated | 1,104 |
+| Final pairs | **708** (acceptance rate 64.1%) |
+| Train / eval split (seed 42) | **566 / 142** |
+| Mean tokens per example (with chat template) | 128.6 (max 403) |
+| Source documents represented | 11 of 11 |
+
+Pairs supporting the three evaluation topics: networking 44, Ubuntu NTFS 12, AWS EC2 303. Manual inspection found a mix of strong, grounded procedures and weaker pairs that are short, partial or mismatched to their question — a limitation of using a 3B generator with a lexical groundedness check.
+
+Files: [`build_instruction_dataset.py`](build_instruction_dataset.py), [`instruction_dataset.jsonl`](instruction_dataset.jsonl), [`instruction_data/`](instruction_data/) (train/eval split, statistics, raw generations, rejected pairs).
+
+## QLoRA Fine-Tuning (Part B2)
+
+Qwen2.5-3B-Instruct was loaded in 4-bit NF4 (double quantization, bf16 compute) and fine-tuned with **Adapter C (high capacity)**. The training data uses the same prompt format as the baseline (Qwen chat template, no system prompt), and loss is computed only on response tokens.
+
+| Hyperparameter | Value |
+|---|---|
+| LoRA rank / alpha / dropout | 32 / 32 / 0.05 |
+| Target modules | q_proj, v_proj, o_proj |
+| Trainable parameters | 12.09M (0.39% of 3.09B) |
+| Batch size / learning rate | 16 / 2e-4, cosine schedule, 5 warm-up steps |
+| Epochs / max sequence length | 3 / 512 |
+| Optimizer | paged AdamW 8-bit |
+
+| Metric | Before | After |
+|---|---:|---:|
+| Held-out eval loss | 2.4175 | **1.5726** |
+| Perplexity | 11.22 | **4.82** (−57%) |
+
+Eval loss decreased in every epoch (1.615 → 1.580 → 1.573), so three epochs did not overfit. Training took 44 seconds. The adapter weights (~48 MB) are stored on the lab data volume rather than in this repository.
+
+Results: [`b2_results/`](b2_results/) (training summary, loss log, loss curves).
+
+## Baseline vs Fine-Tuned Evaluation (Part B3)
+
+The base model and the fine-tuned model were run on the same three domain prompts with the baseline settings (bf16, greedy decoding, `max_new_tokens=150`, no system prompt). The baseline was re-run on the lab GPU so that speed figures are comparable.
+
+| Metric | Baseline | Fine-tuned (Adapter C) |
+|---|---|---|
+| Stop reason | token limit ×3 | **EOS ×3** |
+| Generated tokens (P1 / P2 / P3) | 150 / 150 / 150 | 135 / 137 / 122 |
+| Throughput (lab GPU) | ~49 tok/s | ~33 tok/s (unmerged LoRA) |
+| Manual rubric total | 47/75 | 47/75 |
+
+Fine-tuning changed how the model answers more than what it knows. Every answer became a complete, concise numbered procedure, and both factual errors identified in the baseline evaluation disappeared (power cycling described as a factory reset; ntfs-3g described as a kernel module). Cisco IOS terminology from the corpus now appears. However, the adapter introduced new inaccuracies (`ls` presented as a mount command; an invalid IOS interface name) and lost breadth on the EC2 prompt (no network ACL check), so the rubric total is unchanged. Higher-quality training pairs and a larger evaluation set would be needed to improve and measure factual coverage.
+
+Results: [`b3_results/`](b3_results/) (baseline and adapter outputs in CSV and JSON).
+
+## Lab Environment
+
+Parts B1–B3 were run on the BITS Prayogshala remote lab (Kubeflow, NVIDIA RTX PRO 6000 Blackwell, 96 GB) with PyTorch 2.15.0 (CUDA 13.2), Transformers 5.26.0, PEFT 0.22.0 and bitsandbytes 0.50.2, installed in a virtual environment on the persistent data volume. Models are loaded with `use_kernels=False` because the lab image has no C compiler for Hugging Face Hub (Triton) kernels. See [`requirements.txt`](requirements.txt).
+
+## Repository Structure
+
+| Path | Contents |
+|---|---|
+| `Reference_Docs/` | Source PDFs |
+| `domain_corpus/` | Raw text extracted from the PDFs (`pdf_to_txt.py`) |
+| `cleaned_corpus/` | Cleaned corpus (`clean_corpus.py`) and `cleaned_chunks.json` — the Part A cleaned deliverable |
+| `notebooks/` | Part A notebook and HTML export |
+| `baseline_results/` | Baseline outputs and architecture reports (150 and 512 tokens) |
+| `verification/` | Corpus validation, statistics and coverage reports |
+| `instruction_dataset.jsonl`, `instruction_data/` | Part B1 dataset and supporting files |
+| `b2_results/`, `b3_results/` | Part B2 training results and Part B3 evaluation outputs |
+| `Part_B1_*.ipynb/.html`, `Part_B2_B3_*.ipynb/.html` | Part B notebooks and HTML exports |

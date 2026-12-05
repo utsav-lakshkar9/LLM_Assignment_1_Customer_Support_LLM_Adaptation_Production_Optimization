@@ -1,0 +1,49 @@
+model,prompt_id,category,prompt,response,generated_tokens,time_s,tokens_per_s,stop_reason
+baseline (base model),1,Networking,My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?,"Dropping your internet connection every 30 minutes is a frustrating issue, but it's definitely solvable with some troubleshooting steps. Here are several potential causes and solutions you can try:
+
+### 1. **Check for Router Firmware Updates**
+   - Ensure that your router’s firmware is up to date. Manufacturers often release updates that fix bugs and improve performance.
+   - Visit the manufacturer’s website (e.g., TP-Link, Netgear, etc.) to check for any available firmware updates.
+
+### 2. **Reset the Router**
+   - Sometimes, resetting the router to its factory settings can resolve connectivity issues.
+   - Unplug the router from power, wait about 60 seconds, plug it back in, and then turn it",150,3.127,47.96,token limit
+baseline (base model),2,Operating System,I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?,"When you encounter the ""wrong filesystem type"" error while trying to mount an NTFS drive on Ubuntu, it usually indicates that the necessary kernel module for mounting NTFS partitions is not loaded or is outdated. Here are some steps to troubleshoot and resolve this issue:
+
+### Step 1: Check if the ntfs-3g Module is Loaded
+First, check if the `ntfs-3g` module is loaded by running:
+```bash
+lsmod | grep ntfs
+```
+If the module is not loaded, you need to load it.
+
+### Step 2: Load the ntfs-3g Module
+You can load the `ntfs-3g` module manually by running:
+```bash
+sudo modprobe nt",150,3.056,49.08,token limit
+baseline (base model),3,Cloud Infrastructure,My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?,"To diagnose the issue with your AWS EC2 instance becoming unreachable after modifying its security group, you can follow these steps:
+
+### 1. **Check Security Group Rules**
+   - Ensure that the security group rules allow inbound traffic on the necessary ports (e.g., HTTP/80, HTTPS/443, SSH/22).
+   - Verify that the inbound rules are correctly configured to allow traffic from your IP address or a specific range of IPs if you're using a public IP.
+   - Check for any restrictive rules that might be blocking traffic.
+
+### 2. **Verify Network ACLs**
+   - If your instance is part of a VPC, ensure that the Network ACLs associated with the subnet where your instance resides allow",150,3.055,49.11,token limit
+fine-tuned (adapter C),1,Networking,My router drops its internet connection every 30 minutes. How can I diagnose and troubleshoot this issue?,"1. Check the status of your router's WAN port using the command 'show interface wan'. Ensure that the link is up and the speed is correct.
+2. Verify the IP address assigned to your router by running 'show ip interface brief'. Confirm that it matches the expected address for your ISP.
+3. Examine the routing table with 'show ip route'. Look for any routes pointing to your ISP's network and ensure they are correctly configured.
+4. If the problem persists, consider checking the firewall settings on your router. Disable any unnecessary rules and test the connection again.
+5. If the issue still exists, consult your ISP's support team for further assistance.",135,4.116,32.8,EOS
+fine-tuned (adapter C),2,Operating System,I am using Ubuntu 22.04 and my external NTFS drive fails to mount with a 'wrong filesystem type' error. How can I troubleshoot and resolve this issue?,"1. Check if the NTFS-3G package is installed: $ sudo apt install ntfs-3g
+2. If it's not installed, install it: $ sudo apt install ntfs-3g
+3. Mount the NTFS drive manually: $ sudo mount -t ntfs-3g /dev/sdX1 /mnt/ntfs
+4. Verify the mount point: $ ls /mnt/ntfs
+5. If the mount fails, check the kernel log for more details: $ dmesg | grep ntfs
+6. If the issue persists, consider updating your kernel or checking the NTFS-3G configuration.",137,4.183,32.75,EOS
+fine-tuned (adapter C),3,Cloud Infrastructure,My AWS EC2 instance became unreachable after I modified its security group. How can I diagnose the issue and restore connectivity?,"1. Check if the security group rules allow inbound traffic on port 22 (SSH) from your local IP address.
+2. Verify that the security group is not blocking any necessary ports or protocols.
+3. Ensure that the security group is correctly configured to allow traffic from your local network.
+4. If the issue persists, consider checking the firewall settings on your local machine to ensure they are not blocking SSH connections.
+5. If you're using a bastion host, ensure it's properly configured and reachable from your local network.
+6. Contact your network administrator for further assistance if the problem persists.",122,3.71,32.88,EOS

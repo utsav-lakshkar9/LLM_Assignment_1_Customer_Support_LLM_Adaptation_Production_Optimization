@@ -1,14 +1,39 @@
-openpyxl
-pymupdf
+# Assignment 1B — Variant 2: Troubleshooting Assistant for Customer Support
+# Python 3.11+
+#
+# Tested environments
+#   Part A (corpus + baseline):  Apple M4 / MPS — torch 2.15.0, transformers 5.24.1
+#   Parts B1–B3 (dataset, QLoRA, evaluation): BITS Prayogshala lab, NVIDIA RTX PRO 6000 Blackwell
+#       torch 2.15.0 (CUDA 13.x build), transformers 5.26.0, bitsandbytes 0.50.2
+#
+# Install (Linux + NVIDIA GPU):  pip install -r requirements.txt
+# Blackwell GPUs (sm_120) need a CUDA >= 12.8 build of torch; the default PyPI wheel works.
+# bitsandbytes (4-bit QLoRA) requires an NVIDIA GPU — Parts B2/B3 do not run on Apple MPS.
+
+# --- Core model stack ---------------------------------------------------------
+torch>=2.15.0
+transformers>=5.24.1
+accelerate>=1.0
+safetensors
+huggingface_hub
+hf_xet                 # faster Hugging Face downloads
+
+# --- QLoRA fine-tuning (Part B2) ---------------------------------------------
+peft>=0.13
+bitsandbytes>=0.45.3   # 0.45.3+ needed for Blackwell; tested with 0.50.2
+
+# --- Corpus processing (Part A) ----------------------------------------------
+pymupdf                # PDF -> text extraction
+langdetect             # language filter
+scikit-learn           # TF-IDF near-duplicate detection (Part A) and B1 filters
+openpyxl               # corpus statistics spreadsheets
+
+# --- Data, analysis and plots ------------------------------------------------
 numpy
 pandas
-langdetect
-scikit-learn
-torch==2.15.0
-transformers==5.24.1
-accelerate
-safetensors
-jupyter 
-ipykernel 
 matplotlib
-nbconvert
+
+# --- Notebooks ---------------------------------------------------------------
+jupyter
+ipykernel
+nbconvert              # export notebooks to HTML for submission

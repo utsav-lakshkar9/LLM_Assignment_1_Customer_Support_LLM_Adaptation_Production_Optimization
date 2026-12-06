@@ -33,7 +33,19 @@ Completing this pipeline — from domain PDFs to a fine-tuned, quantized, produc
 
 ## Corpus Cleaning and Validation
 
-The domain corpus was constructed from eleven technical documents covering AWS, Ubuntu, Cisco and Microsoft troubleshooting documentation. The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, document-level near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
+The domain corpus was constructed from eleven technical documents covering AWS, Ubuntu, Cisco and Microsoft troubleshooting documentation. The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, within-document chunk-level near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
+
+### Document-level retention and filtering scope
+
+At the document level, the source selection criteria were relevance to customer-support troubleshooting, English-language technical documentation, and sufficient substantive extracted text to support instruction generation. A retrospective file-level length check uses a minimum of 1,000 bytes of extracted TXT as a coarse screening threshold for empty or unusually short files, rather than a measure of semantic quality. All 11 extracted TXT files exceed this threshold (2,569–6,116,397 bytes), and all 11 have corresponding cleaned TXT files. The source titles and official documentation links identify English-language sources; no separate automated whole-document language classification was performed.
+
+| Document-level measure | Before | After |
+|---|---:|---:|
+| Source PDFs / corresponding extracted TXT files | 11 | 11 |
+| Documents retained after file-level length screening | 11 | 11 |
+| Documents represented in the cleaned corpus | 11 | 11 |
+
+No entire document was removed. The implemented minimum-length filter (50 words), near-duplicate filtering and automated English-language detection operate on chunks within documents, preserving useful sections even when other sections are rejected. The 33 language-rejected chunks remain excluded; technical identifiers and tabular content can cause language-detection false positives, and these rejections have not been exhaustively manually reviewed. The cleaned corpus used for Part B remains unchanged.
 
 A near-duplicate review module was developed to identify the closest retained chunks for each rejected near-duplicate chunk. The review revealed that high textual similarity could result in the removal of distinct technical procedures, commands and configuration information. A human-in-the-loop refinement approach was therefore implemented using a predefined exclusion list to protect 14 relevant technical chunks from near-duplicate rejection.
 

@@ -3,8 +3,29 @@
 /lib
 /include
 *.cfg
-.DS_Store
 /share
-/etc/*.ipynb_checkpoints/
 __pycache__/
+
+# Python
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local configuration and logs
+.env
+.env.*
 *.log
+
+# Temporary ML training artifacts
+checkpoint-*/
+wandb/
+.cache/

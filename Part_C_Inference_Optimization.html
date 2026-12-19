@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Assignment 1B ��� Part C: Inference Optimization &amp; Production Metrics</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Assignment 1B ��� Part C: Inference Optimization &amp;
+Production Metrics</h1>
+</header>
+<div class="cell markdown" data-colab_type="text" id="view-in-github">
+<p><a href="https://colab.research.google.com/github/utsav-lakshkar9/LLM_Assignment_1_Customer_Support_LLM_Adaptation_Production_Optimization/blob/main/Part_C_Inference_Optimization.ipynb" target="_parent">Open in Colab</a></p>
+</div>
+<div id="fuY4mk56qGFa" class="cell code" data-execution_count="13" id="fuY4mk56qGFa">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">&quot;display.max_colwidth&quot;</span>, <span class="va">None</span>)</span></code></pre></div>
+</div>
+<div id="ZTu2aVVXaBb0" class="cell code" data-execution_count="1" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}" id="ZTu2aVVXaBb0" data-outputId="e071b3c2-050b-4f93-c295-96c020b65b6a">
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>nvidia<span class="op">-</span>smi</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>df <span class="op">-</span>h <span class="op">/</span>content</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch:&quot;</span>, torch.__version__)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CUDA available:&quot;</span>, torch.cuda.is_available())</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Native BF16 support:&quot;</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      torch.cuda.is_bf16_supported(including_emulation<span class="op">=</span><span class="va">False</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>Sat Dec 19 09:03:35 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   39C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         113G   86M  113G   1% /
+PyTorch: 2.14.1+cu130
+CUDA available: True
+Native BF16 support: False
+</code></pre>
+</div>
+</div>
+<div id="uc_5RttgjAbO" class="cell code" data-execution_count="2" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}" id="uc_5RttgjAbO" data-outputId="7b3279c2-ad42-40f1-cd65-1f1c66f701c8">
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>cd <span class="op">/</span>content</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git clone <span class="op">--</span>depth <span class="dv">1</span> https:<span class="op">//</span>github.com<span class="op">/</span>utsav<span class="op">-</span>lakshkar9<span class="op">/</span>LLM_Assignment_1_Customer_Support_LLM_Adaptation_Production_Optimization.git LLM_Assignment</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>cd <span class="op">/</span>content<span class="op">/</span>LLM_Assignment</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>/content
+Cloning into &#39;LLM_Assignment&#39;...
+remote: Enumerating objects: 101, done.ote: Counting objects: 100% (101/101), done.ote: Compressing objects: 100% (89/89), done.ote: Total 101 (delta 27), reused 59 (delta 11), pack-reused 0 (from 0)ent
+</code></pre>
+</div>
+</div>
+<div id="8Wnw67ScjEjN" class="cell code" data-execution_count="3" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}" id="8Wnw67ScjEjN" data-outputId="c2434de5-48da-4ff7-c9aa-5c47d15f75d8">
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q transformers<span class="op">==</span><span class="fl">5.26.0</span> <span class="op">\</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    bitsandbytes<span class="op">==</span><span class="fl">0.50.2</span> <span class="op">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    accelerate safetensors huggingface_hub</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>ERROR: pip&#39;s dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+datasets 5.0.1 requires huggingface-hub&lt;2.0,&gt;=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.
+</code></pre>
+</div>
+</div>
+<div id="xDhkLOM5jLM_" class="cell code" data-execution_count="4" id="xDhkLOM5jLM_">
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>os.environ[<span class="st">&quot;HF_HOME&quot;</span>] <span class="op">=</span> <span class="st">&quot;/content/hf_cache&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>os.environ[<span class="st">&quot;HF_HUB_OFFLINE&quot;</span>] <span class="op">=</span> <span class="st">&quot;0&quot;</span></span></code></pre></div>
+</div>
+<div id="TayrvHbkZ2Rl" class="cell markdown" id="TayrvHbkZ2Rl">
+<h1 id="assignment-1b--part-c-inference-optimization--production-metrics">Assignment
+1B — Part C: Inference Optimization &amp; Production Metrics</h1>
+<p>This notebook benchmarks the Part A base model
+(<code>Qwen/Qwen2.5-3B-Instruct</code>) with the same tokenizer and Part
+A prompts. It runs the seven requested decoding settings, compares
+target-only and speculative generation, then measures BF16, NF4, and NF4
++ speculative configurations on ten fixed domain prompts.</p>
+<p><strong>Execution environment.</strong> This notebook was executed on
+<strong>Google Colab with an NVIDIA Tesla T4 (15 GB)</strong>, PyTorch
+2.14.1+cu130, Transformers 5.26.0 and bitsandbytes 0.50.2. The Part C
+implementation is in <code>part_c_benchmark.py</code>; result files were
+written to <code>part_c_results/</code> in the Colab workspace. The
+benchmark reports generated-token throughput, end-to-end generation
+latency and peak allocated CUDA VRAM; model loading and the warm-up call
+are excluded from timing.</p>
+<p><strong>Precision.</strong> All models are loaded with
+<code>dtype=torch.bfloat16</code> (NF4 uses
+<code>bnb_4bit_compute_dtype=torch.bfloat16</code>), as the assignment
+specifies. The BF16 peak of 6.19 GB matches 3.09 B parameters × 2 bytes,
+confirming 16-bit weights. The T4 has <strong>no native BF16
+support</strong> (printed above), so BF16 arithmetic runs through
+emulation; absolute throughput is therefore lower than on GPUs with
+native BF16, and FP16 would be the natural choice for a production T4
+deployment.</p>
+<p><strong>Cost rate.</strong> The setup cell below uses ₹12/hour (the
+assignment&#39;s A100 reference) because the notebook was first prepared for
+an A100. Since the run used a T4, the final cost table is recalculated
+at the assignment&#39;s <strong>T4 rate of ₹3.50/hour</strong> directly
+after the C3 benchmark; all conclusions use ₹3.50/hour.</p>
+</div>
+<div id="y8AqEAgDZ2Rn" class="cell code" data-execution_count="5" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}" id="y8AqEAgDZ2Rn" data-outputId="4973866c-d347-498e-ef80-7bd409740745">
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, json, os, subprocess, sys</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> torch</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ModuleNotFoundError</span>:</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    torch <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> Path.cwd()</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> (ROOT <span class="op">/</span> <span class="st">&quot;part_c_benchmark.py&quot;</span>).exists():</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    ROOT <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> Path.cwd().parents <span class="cf">if</span> (p <span class="op">/</span> <span class="st">&quot;part_c_benchmark.py&quot;</span>).exists())</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>SCRIPT <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">&quot;part_c_benchmark.py&quot;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>RESULTS <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">&quot;part_c_results&quot;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>BEST_STRATEGY <span class="op">=</span> <span class="st">&quot;greedy&quot;</span>  <span class="co"># Update after reviewing the Part C1 outputs.</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>HOURLY_RATE_INR <span class="op">=</span> <span class="fl">12.00</span>   <span class="co"># Assignment A100 reference rate; this is an assumption for the RTX PRO 6000 lab GPU.</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>DRAFT_MODEL <span class="op">=</span> <span class="st">&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>ALLOW_HF_DOWNLOAD <span class="op">=</span> <span class="va">True</span>  <span class="co"># Required if the smaller draft model is not already cached.</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Workspace:&quot;</span>, ROOT)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;PyTorch is not installed in this notebook kernel. Part C benchmarks require the CUDA lab kernel.&quot;</span>)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;PyTorch:&quot;</span>, torch.__version__, <span class="st">&quot;CUDA available:&quot;</span>, torch.cuda.is_available())</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;GPU:&quot;</span>, torch.cuda.get_device_name(<span class="dv">0</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>Workspace: /content/LLM_Assignment
+PyTorch: 2.14.1+cu130 CUDA available: True
+GPU: Tesla T4
+</code></pre>
+</div>
+</div>
+<div id="Cfymo6DUZ2Ro" class="cell markdown" id="Cfymo6DUZ2Ro">
+<h2 id="fixed-prompts-and-benchmark-settings">Fixed prompts and
+benchmark settings</h2>
+<p>C1 and C2 use the three Part A evaluation prompts. C3 uses those same
+prompts plus seven additional troubleshooting prompts. All generations
+use <code>max_new_tokens=150</code>; the sampling seed is fixed at 42.
+The draft uses the smaller Qwen2.5-0.5B-Instruct model from the same
+family.</p>
+</div>
+<div id="gXXgzmKLZ2Rp" class="cell code" data-execution_count="6" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:363}" id="gXXgzmKLZ2Rp" data-outputId="44ab2ba0-61e2-452a-b7b3-8f4707beae4a">
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>prompts_3 <span class="op">=</span> json.loads((ROOT <span class="op">/</span> <span class="st">&quot;domain_prompts.json&quot;</span>).read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>prompts_10 <span class="op">=</span> json.loads((ROOT <span class="op">/</span> <span class="st">&quot;part_c_prompts_10.json&quot;</span>).read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(prompts_3) <span class="op">==</span> <span class="dv">3</span> <span class="kw">and</span> <span class="bu">len</span>(prompts_10) <span class="op">==</span> <span class="dv">10</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [p[<span class="st">&quot;prompt&quot;</span>] <span class="cf">for</span> p <span class="kw">in</span> prompts_10[:<span class="dv">3</span>]] <span class="op">==</span> [p[<span class="st">&quot;prompt&quot;</span>] <span class="cf">for</span> p <span class="kw">in</span> prompts_3]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(prompts_10)[[<span class="st">&quot;prompt_id&quot;</span>, <span class="st">&quot;category&quot;</span>, <span class="st">&quot;prompt&quot;</span>]]</span></code></pre></div>
+<div class="output execute_result" data-execution_count="6">
+
+  <div id="df-5b8125be-6abf-4a10-a85b-09147f104057" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>prompt_id</th>
+      <th>category</th>
+      <th>prompt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>Networking</td>
+      <td>My router drops its internet connection every ...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>Operating System</td>
+      <td>I am using Ubuntu 22.04 and my external NTFS d...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>Cloud Infrastructure</td>
+      <td>My AWS EC2 instance became unreachable after I...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>Networking</td>
+      <td>A router interface is down. Which link paramet...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>Networking</td>
+      <td>How can I use Cisco IOS show commands to inspe...</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>6</td>
+      <td>Operating System</td>
+      <td>How do I manually mount an NTFS volume with nt...</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>7</td>
+      <td>Operating System</td>
+      <td>What should I check if Windows hibernation or ...</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>8</td>
+      <td>Operating System</td>
+      <td>What can ntfsfix do for an inconsistent NTFS v...</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>9</td>
+      <td>Cloud Infrastructure</td>
+      <td>An EC2 instance has no public connectivity. Wh...</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>10</td>
+      <td>Cloud Infrastructure</td>
+      <td>How should I check security group rules and ne...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-5b8125be-6abf-4a10-a85b-09147f104057&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-5b8125be-6abf-4a10-a85b-09147f104057 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-5b8125be-6abf-4a10-a85b-09147f104057');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+</div>
+<div id="jYD3OesaZ2Rp" class="cell markdown" id="jYD3OesaZ2Rp">
+<h2 id="c1--decoding-strategies">C1 — Decoding strategies</h2>
+<p>Run one generation for each of the seven table columns per Part A
+prompt: greedy, beam search (4 beams), top-k (k=50), top-p (p=0.9), and
+temperatures 0.2, 0.7, and 1.2. The script saves the full text and
+per-run latency/throughput in JSONL and CSV. Inspect the text for
+correctness, completeness, terminology, repetition, and unsupported
+claims before selecting <code>BEST_STRATEGY</code> for C2/C3.</p>
+</div>
+<div id="InIn36DgZ2Rp" class="cell code" data-execution_count="7" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:746}" id="InIn36DgZ2Rp" data-outputId="b3417f4b-ae45-4505-d1c0-b05cf2fec60b">
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_part_c(stage, best_strategy<span class="op">=</span>BEST_STRATEGY):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> torch <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> <span class="kw">not</span> torch.cuda.is_available():</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">&quot;This kernel has no CUDA-enabled PyTorch. Switch to the CUDA lab Jupyter kernel and rerun the setup cell.&quot;</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    command <span class="op">=</span> [sys.executable, <span class="bu">str</span>(SCRIPT), <span class="st">&quot;--stage&quot;</span>, stage,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;--best-strategy&quot;</span>, best_strategy,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;--hourly-rate&quot;</span>, <span class="bu">str</span>(HOURLY_RATE_INR),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;--draft-model&quot;</span>, DRAFT_MODEL]</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ALLOW_HF_DOWNLOAD:</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        command.append(<span class="st">&quot;--allow-download&quot;</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot; &quot;</span>.join(command))</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    env <span class="op">=</span> os.environ.copy()</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ALLOW_HF_DOWNLOAD:</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>        env[<span class="st">&quot;HF_HUB_OFFLINE&quot;</span>] <span class="op">=</span> <span class="st">&quot;0&quot;</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    subprocess.run(command, cwd<span class="op">=</span>ROOT, check<span class="op">=</span><span class="va">True</span>, env<span class="op">=</span>env)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>run_part_c(<span class="st">&quot;decoding&quot;</span>)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>decoding <span class="op">=</span> pd.read_json(RESULTS <span class="op">/</span> <span class="st">&quot;decoding_results.jsonl&quot;</span>, lines<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>display(decoding[[<span class="st">&quot;prompt_id&quot;</span>, <span class="st">&quot;strategy_label&quot;</span>, <span class="st">&quot;generated_tokens&quot;</span>, <span class="st">&quot;latency_seconds&quot;</span>, <span class="st">&quot;tokens_per_second&quot;</span>, <span class="st">&quot;response&quot;</span>]])</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>/usr/bin/python3 /content/LLM_Assignment/part_c_benchmark.py --stage decoding --best-strategy greedy --hourly-rate 12.0 --draft-model Qwen/Qwen2.5-0.5B-Instruct --allow-download
+</code></pre>
+</div>
+<div class="output display_data">
+
+  <div id="df-c0b49164-7f6e-411d-9712-a7e752205231" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>prompt_id</th>
+      <th>strategy_label</th>
+      <th>generated_tokens</th>
+      <th>latency_seconds</th>
+      <th>tokens_per_second</th>
+      <th>response</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>Greedy</td>
+      <td>150</td>
+      <td>8.606184</td>
+      <td>17.429328</td>
+      <td>Dropping your internet connection every 30 min...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>Greedy</td>
+      <td>150</td>
+      <td>8.096624</td>
+      <td>18.526240</td>
+      <td>When you encounter the &quot;wrong filesystem type&quot;...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>Greedy</td>
+      <td>150</td>
+      <td>8.778038</td>
+      <td>17.088101</td>
+      <td>To diagnose the issue with your AWS EC2 instan...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>Beam Search (4)</td>
+      <td>150</td>
+      <td>25.234013</td>
+      <td>5.944358</td>
+      <td>When your router drops its internet connection...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2</td>
+      <td>Beam Search (4)</td>
+      <td>150</td>
+      <td>26.308311</td>
+      <td>5.701620</td>
+      <td>When you encounter a &quot;wrong filesystem type&quot; e...</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>3</td>
+      <td>Beam Search (4)</td>
+      <td>150</td>
+      <td>27.349317</td>
+      <td>5.484598</td>
+      <td>To diagnose the issue and restore connectivity...</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>1</td>
+      <td>Top-K (k=50)</td>
+      <td>150</td>
+      <td>8.829426</td>
+      <td>16.988646</td>
+      <td>When your router starts dropping its internet ...</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>2</td>
+      <td>Top-K (k=50)</td>
+      <td>150</td>
+      <td>7.934615</td>
+      <td>18.904509</td>
+      <td>The &quot;wrong filesystem type&quot; error typically in...</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>3</td>
+      <td>Top-K (k=50)</td>
+      <td>150</td>
+      <td>8.470218</td>
+      <td>17.709108</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>1</td>
+      <td>Top-P (p=0.9)</td>
+      <td>150</td>
+      <td>8.527383</td>
+      <td>17.590391</td>
+      <td>When your router starts dropping its internet ...</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>2</td>
+      <td>Top-P (p=0.9)</td>
+      <td>150</td>
+      <td>7.880286</td>
+      <td>19.034842</td>
+      <td>The &quot;wrong filesystem type&quot; error typically in...</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>3</td>
+      <td>Top-P (p=0.9)</td>
+      <td>150</td>
+      <td>8.489150</td>
+      <td>17.669614</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>1</td>
+      <td>Temperature 0.2</td>
+      <td>150</td>
+      <td>8.540273</td>
+      <td>17.563841</td>
+      <td>Dropping your internet connection every 30 min...</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>2</td>
+      <td>Temperature 0.2</td>
+      <td>150</td>
+      <td>7.809973</td>
+      <td>19.206212</td>
+      <td>When you encounter the &quot;wrong filesystem type&quot;...</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>3</td>
+      <td>Temperature 0.2</td>
+      <td>150</td>
+      <td>8.537177</td>
+      <td>17.570211</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>1</td>
+      <td>Temperature 0.7</td>
+      <td>150</td>
+      <td>8.677726</td>
+      <td>17.285634</td>
+      <td>Dropping your internet connection every 30 min...</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>2</td>
+      <td>Temperature 0.7</td>
+      <td>150</td>
+      <td>7.850404</td>
+      <td>19.107296</td>
+      <td>The &quot;wrong filesystem type&quot; error typically in...</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>3</td>
+      <td>Temperature 0.7</td>
+      <td>150</td>
+      <td>8.602320</td>
+      <td>17.437156</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>1</td>
+      <td>Temperature 1.2</td>
+      <td>150</td>
+      <td>8.532202</td>
+      <td>17.580455</td>
+      <td>When your router starts dropping its Internet ...</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>2</td>
+      <td>Temperature 1.2</td>
+      <td>150</td>
+      <td>8.377386</td>
+      <td>17.905348</td>
+      <td>The &quot;wrong filesystem&quot; error usually occurs wh...</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>3</td>
+      <td>Temperature 1.2</td>
+      <td>150</td>
+      <td>8.756271</td>
+      <td>17.130581</td>
+      <td>When an Amazon EC2 instance becomes unreachabl...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-c0b49164-7f6e-411d-9712-a7e752205231&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-c0b49164-7f6e-411d-9712-a7e752205231 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-c0b49164-7f6e-411d-9712-a7e752205231');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+</div>
+<div id="Wgph7GT4Z2Rp" class="cell markdown" id="Wgph7GT4Z2Rp">
+<p><strong>C1 comparison table.</strong> The full responses are retained
+in the preceding result table and output file; this pivot highlights the
+measured throughput for each fixed prompt.</p>
+</div>
+<div id="L4-9ZV81Z2Rq" class="cell code" data-execution_count="10" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:454}" id="L4-9ZV81Z2Rq" data-outputId="952eeb80-8e5c-4746-d2ff-1ad782004959">
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>display(decoding.pivot(index<span class="op">=</span><span class="st">&quot;prompt_id&quot;</span>, columns<span class="op">=</span><span class="st">&quot;strategy_label&quot;</span>, values<span class="op">=</span><span class="st">&quot;tokens_per_second&quot;</span>).<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>display(decoding.pivot(index<span class="op">=</span><span class="st">&quot;prompt_id&quot;</span>, columns<span class="op">=</span><span class="st">&quot;strategy_label&quot;</span>, values<span class="op">=</span><span class="st">&quot;response&quot;</span>))</span></code></pre></div>
+<div class="output display_data">
+
+  <div id="df-5fb8542f-f766-4418-a40e-078150ebee47" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>strategy_label</th>
+      <th>Beam Search (4)</th>
+      <th>Greedy</th>
+      <th>Temperature 0.2</th>
+      <th>Temperature 0.7</th>
+      <th>Temperature 1.2</th>
+      <th>Top-K (k=50)</th>
+      <th>Top-P (p=0.9)</th>
+    </tr>
+    <tr>
+      <th>prompt_id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>5.94</td>
+      <td>17.43</td>
+      <td>17.56</td>
+      <td>17.29</td>
+      <td>17.58</td>
+      <td>16.99</td>
+      <td>17.59</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>5.70</td>
+      <td>18.53</td>
+      <td>19.21</td>
+      <td>19.11</td>
+      <td>17.91</td>
+      <td>18.90</td>
+      <td>19.03</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>5.48</td>
+      <td>17.09</td>
+      <td>17.57</td>
+      <td>17.44</td>
+      <td>17.13</td>
+      <td>17.71</td>
+      <td>17.67</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-5fb8542f-f766-4418-a40e-078150ebee47&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-5fb8542f-f766-4418-a40e-078150ebee47 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-5fb8542f-f766-4418-a40e-078150ebee47');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+<div class="output display_data">
+
+  <div id="df-0d80f812-1f71-4e7b-979c-0e6070c589c4" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>strategy_label</th>
+      <th>Beam Search (4)</th>
+      <th>Greedy</th>
+      <th>Temperature 0.2</th>
+      <th>Temperature 0.7</th>
+      <th>Temperature 1.2</th>
+      <th>Top-K (k=50)</th>
+      <th>Top-P (p=0.9)</th>
+    </tr>
+    <tr>
+      <th>prompt_id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>When your router drops its internet connection...</td>
+      <td>Dropping your internet connection every 30 min...</td>
+      <td>Dropping your internet connection every 30 min...</td>
+      <td>Dropping your internet connection every 30 min...</td>
+      <td>When your router starts dropping its Internet ...</td>
+      <td>When your router starts dropping its internet ...</td>
+      <td>When your router starts dropping its internet ...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>When you encounter a &quot;wrong filesystem type&quot; e...</td>
+      <td>When you encounter the &quot;wrong filesystem type&quot;...</td>
+      <td>When you encounter the &quot;wrong filesystem type&quot;...</td>
+      <td>The &quot;wrong filesystem type&quot; error typically in...</td>
+      <td>The &quot;wrong filesystem&quot; error usually occurs wh...</td>
+      <td>The &quot;wrong filesystem type&quot; error typically in...</td>
+      <td>The &quot;wrong filesystem type&quot; error typically in...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>To diagnose the issue and restore connectivity...</td>
+      <td>To diagnose the issue with your AWS EC2 instan...</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+      <td>When an Amazon EC2 instance becomes unreachabl...</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-0d80f812-1f71-4e7b-979c-0e6070c589c4&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-0d80f812-1f71-4e7b-979c-0e6070c589c4 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-0d80f812-1f71-4e7b-979c-0e6070c589c4');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+</div>
+<div id="veQBcJLsZ2Rq" class="cell markdown" id="veQBcJLsZ2Rq">
+<h3 id="c1-analysis">C1 analysis</h3>
+<p>All 21 responses reached the 150-token limit, so completeness is
+judged on what each strategy covered within that budget. The saved
+output tables above show truncated previews; the <strong>full responses
+are reproduced in the appendix at the end of this notebook</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th>Router (P1)</th>
+<th>Ubuntu NTFS (P2)</th>
+<th>AWS EC2 (P3)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Greedy</strong></td>
+<td>Hardware, power and cable checks, then recommends a <strong>factory
+reset</strong></td>
+<td>❌ Describes ntfs-3g as a <strong>kernel module</strong>
+(<code>lsmod | grep ntfs</code>, load it manually) — the Part A
+baseline error</td>
+<td>✅ Security-group inbound rules for the client IP, then
+<strong>network ACLs</strong></td>
+<td>Fast and reproducible; repeats the base model&#39;s errors</td>
+</tr>
+<tr class="even">
+<td><strong>Beam Search (4)</strong></td>
+<td>Physical checks, power, firmware — sensible</td>
+<td>✅ Only deterministic strategy to treat ntfs-3g correctly as a
+<strong>package</strong> (<code>dpkg -l</code>,
+<code>apt install</code>)</td>
+<td>✅ Detailed console steps for security groups; no NACLs within 150
+tokens</td>
+<td>Most correct on P2, but ~3× slower</td>
+</tr>
+<tr class="odd">
+<td><strong>Top-K (k=50)</strong></td>
+<td>✅ Power cycle (unplug 30 s), cables, Wi-Fi test</td>
+<td>⚠️ Muddled tooling (<code>sudo gnome-disks</code>, &quot;parted magic&quot;)
+but harmless</td>
+<td>✅ Security-group console steps</td>
+<td>Reasonable</td>
+</tr>
+<tr class="even">
+<td><strong>Top-P (p=0.9)</strong></td>
+<td>✅ Cables, <strong>power cycle</strong> kept separate from a reset,
+firmware</td>
+<td>✅ <code>lsblk</code> partition check</td>
+<td>✅ Security groups, NACLs at subnet level, VPC peering</td>
+<td>Reasonable</td>
+</tr>
+<tr class="odd">
+<td><strong>Temperature 0.2</strong></td>
+<td>Firmware, then reset (correctly says it clears settings)</td>
+<td>❌ Same kernel-module error as greedy</td>
+<td>⚠️ Says NACLs are attached to an <strong>ENI</strong> (they are
+associated with subnets)</td>
+<td>Nearly identical to greedy</td>
+</tr>
+<tr class="even">
+<td><strong>Temperature 0.7</strong></td>
+<td>Recommends <strong>factory defaults</strong> as step 2</td>
+<td>✅ <code>lsblk</code> / <code>fdisk -l</code> checks</td>
+<td>✅ Security groups, then NACLs</td>
+<td>Varied, mostly correct</td>
+</tr>
+<tr class="odd">
+<td><strong>Temperature 1.2</strong></td>
+<td>❌ Invented tool &quot;NetClouds&quot;; irrelevant DynDNS point</td>
+<td>❌ <strong>Unsafe:</strong> blames <code>/etc/fstab</code> and
+suggests <code>mkfs.ntfs</code>, which would erase the drive</td>
+<td>❌ Invented &quot;tags, pseudonyms&quot; rules</td>
+<td>Hallucinations and risky advice</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th style="text-align: right;">Mean latency (s)</th>
+<th style="text-align: right;">Mean throughput (tok/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Greedy</td>
+<td style="text-align: right;">8.49</td>
+<td style="text-align: right;">17.68</td>
+</tr>
+<tr class="even">
+<td>Beam Search (4)</td>
+<td style="text-align: right;">26.30</td>
+<td style="text-align: right;">5.71</td>
+</tr>
+<tr class="odd">
+<td>Top-K (k=50)</td>
+<td style="text-align: right;">8.41</td>
+<td style="text-align: right;">17.87</td>
+</tr>
+<tr class="even">
+<td>Top-P (p=0.9)</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">18.10</td>
+</tr>
+<tr class="odd">
+<td>Temperature 0.2</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">18.11</td>
+</tr>
+<tr class="even">
+<td>Temperature 0.7</td>
+<td style="text-align: right;">8.38</td>
+<td style="text-align: right;">17.94</td>
+</tr>
+<tr class="odd">
+<td>Temperature 1.2</td>
+<td style="text-align: right;">8.56</td>
+<td style="text-align: right;">17.54</td>
+</tr>
+</tbody>
+</table>
+<p>No strategy used the &quot;every 30 minutes&quot; clue (e.g. DHCP lease
+renewal). Greedy and temperature 0.2 make the <strong>same</strong>
+ntfs-3g error, which shows it comes from the base model&#39;s knowledge
+rather than from the decoding strategy — the same error the fine-tuned
+adapter removed in Part B3. All sampling strategies ran at essentially
+the same speed as greedy; only beam search was materially slower,
+because it keeps four candidate sequences.</p>
+<p><strong>Selected strategy and deployment analysis (≈100
+words).</strong> Greedy decoding is recommended for deployment. It is
+deterministic and fast (17.68 tok/s), and on AWS EC2 it covered
+security-group source IPs and network ACLs within 150 tokens. Its
+errors—ntfs-3g described as a kernel module and an early factory reset
+for the router—also appear at temperature 0.2, so they reflect the base
+model&#39;s knowledge rather than the decoder; Part B showed fine-tuning
+removes the ntfs-3g error. Beam search avoided that error but was 3×
+slower (5.71 tok/s) and cannot be used with speculative decoding.
+Temperature 1.2 was unsafe, suggesting formatting the drive with
+mkfs.ntfs and inventing &quot;NetClouds&quot;.</p>
+</div>
+<div id="H99KEvyYZ2Rq" class="cell markdown" id="H99KEvyYZ2Rq">
+<h2 id="c2--speculative-decoding">C2 — Speculative decoding</h2>
+<p>Set <code>BEST_STRATEGY</code> above to a supported strategy selected
+from C1, then run this cell. The script benchmarks ordinary BF16 target
+generation against the same target assisted by the 0.5B draft model on
+the three fixed prompts. It saves both complete responses, latency,
+throughput, percentage changes, and an exact-text equality indicator.
+Both models must fit in VRAM simultaneously. Transformers assisted
+generation supports greedy or sampling modes, not beam search; if beam
+search is selected in C1, choose a supported strategy for C2/C3 and
+state that choice.</p>
+</div>
+<div id="lqZWStuaZ2Rq" class="cell code" data-execution_count="8" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:308}" id="lqZWStuaZ2Rq" data-outputId="1c6b4f8c-6f2d-470a-edb0-9d8c2b7bd0d7">
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>run_part_c(<span class="st">&quot;speculative&quot;</span>, BEST_STRATEGY)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>speculative <span class="op">=</span> pd.read_json(RESULTS <span class="op">/</span> <span class="st">&quot;speculative_results.jsonl&quot;</span>, lines<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>display(speculative[[<span class="st">&quot;prompt_id&quot;</span>, <span class="st">&quot;plain_tokens_per_second&quot;</span>, <span class="st">&quot;speculative_tokens_per_second&quot;</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>                     <span class="st">&quot;throughput_change_percent&quot;</span>, <span class="st">&quot;plain_latency_seconds&quot;</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>                     <span class="st">&quot;speculative_latency_seconds&quot;</span>, <span class="st">&quot;responses_identical&quot;</span>]])</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>display(speculative[[<span class="st">&quot;prompt_id&quot;</span>, <span class="st">&quot;plain_response&quot;</span>, <span class="st">&quot;speculative_response&quot;</span>]])</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>/usr/bin/python3 /content/LLM_Assignment/part_c_benchmark.py --stage speculative --best-strategy greedy --hourly-rate 12.0 --draft-model Qwen/Qwen2.5-0.5B-Instruct --allow-download
+</code></pre>
+</div>
+<div class="output display_data">
+
+  <div id="df-b596c1d1-95f2-430f-87b3-11f86fc826fe" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>prompt_id</th>
+      <th>plain_tokens_per_second</th>
+      <th>speculative_tokens_per_second</th>
+      <th>throughput_change_percent</th>
+      <th>plain_latency_seconds</th>
+      <th>speculative_latency_seconds</th>
+      <th>responses_identical</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>18.062832</td>
+      <td>8.193234</td>
+      <td>-54.640369</td>
+      <td>8.304346</td>
+      <td>18.307790</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>17.779454</td>
+      <td>11.077034</td>
+      <td>-37.697562</td>
+      <td>8.436704</td>
+      <td>13.541532</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>18.022788</td>
+      <td>7.996147</td>
+      <td>-55.633128</td>
+      <td>8.322797</td>
+      <td>18.759034</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-b596c1d1-95f2-430f-87b3-11f86fc826fe&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-b596c1d1-95f2-430f-87b3-11f86fc826fe button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-b596c1d1-95f2-430f-87b3-11f86fc826fe');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+<div class="output display_data">
+
+  <div id="df-772cd081-595c-4526-b9f2-1b01a28094ac" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>prompt_id</th>
+      <th>plain_response</th>
+      <th>speculative_response</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>Dropping your internet connection every 30 min...</td>
+      <td>Dropping your internet connection every 30 min...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>When you encounter the &quot;wrong filesystem type&quot;...</td>
+      <td>When you encounter the &quot;wrong filesystem type&quot;...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>To diagnose the issue with your AWS EC2 instan...</td>
+      <td>To diagnose the issue with your AWS EC2 instan...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-772cd081-595c-4526-b9f2-1b01a28094ac&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-772cd081-595c-4526-b9f2-1b01a28094ac button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-772cd081-595c-4526-b9f2-1b01a28094ac');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+</div>
+<div id="i9rF3y1qZ2Rr" class="cell markdown" id="i9rF3y1qZ2Rr">
+<h3 id="c2-observations">C2 observations</h3>
+<p>Speculative decoding reduced mean throughput from 17.96 to 9.09 tok/s
+(−49.4 %) and increased mean latency from 8.35 s to 16.87 s; it was
+slower on every prompt (speedup 0.45×, 0.62×, 0.44×). With a 3B target
+and a 0.5B draft, drafting and verification overhead outweighed the
+savings from accepted tokens on this single-request workload (acceptance
+rates were not recorded, so this explanation is not directly measured).
+Both models fitted in the T4&#39;s VRAM together.</p>
+<p>Speculative decoding did not preserve the greedy output exactly (0/3
+identical), and the differences are partly content-level (full texts in
+the appendix):</p>
+<ul>
+<li><strong>P1 (router):</strong> the assisted response follows a
+different path (firmware update first, then reset) and repeats the
+baseline confusion of power cycling with a factory reset (&quot;Unplug the
+router … This will reset the&quot;). It matches the original Part A baseline
+text, whereas plain greedy on the T4 opens with hardware checks.</li>
+<li><strong>P2 (Ubuntu NTFS):</strong> nearly identical, including the
+same kernel-module error, so speculative decoding neither fixed nor
+introduced it.</li>
+<li><strong>P3 (AWS EC2):</strong> identical until the NACL step, where
+the assisted output wrongly says a security group is &quot;associated with a
+Network ACL&quot; (NACLs are associated with subnets); plain greedy correctly
+refers to the subnet.</li>
+</ul>
+<p>In theory, greedy speculative decoding reproduces the target model&#39;s
+output exactly. The divergences are consistent with small numerical
+differences when the target verifies several draft tokens in one batched
+pass under emulated BF16 on the T4, which can flip near-tied token
+choices; this cause was not isolated experimentally. Given ~49 % lower
+throughput and no quality gain, speculative decoding is not recommended
+for this deployment.</p>
+</div>
+<div id="UpRurq_bZ2Rr" class="cell markdown" id="UpRurq_bZ2Rr">
+<h2 id="c3--nf4-quantization-and-cost-per-million-tokens">C3 — NF4
+quantization and cost per million tokens</h2>
+<p>The next cell measures the same ten prompts with BF16, 4-bit NF4, and
+4-bit NF4 plus speculative decoding using the selected supported
+strategy. The script records peak allocated VRAM and aggregate
+generated-token throughput, then computes cost using the assignment
+formula and the stated hourly-rate assumption. C3 results are in
+<code>part_c_results/cost_summary.csv</code> and <code>.md</code>;
+hardware/software settings are recorded in
+<code>run_metadata.json</code>.</p>
+</div>
+<div id="bU5PwJAVZ2Rr" class="cell code" data-execution_count="9" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}" id="bU5PwJAVZ2Rr" data-outputId="9c603e2e-87e8-4538-febf-e8c061bf9073">
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>run_part_c(<span class="st">&quot;quantization&quot;</span>, BEST_STRATEGY)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>costs <span class="op">=</span> pd.read_csv(RESULTS <span class="op">/</span> <span class="st">&quot;cost_summary.csv&quot;</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>display(costs[[<span class="st">&quot;configuration&quot;</span>, <span class="st">&quot;peak_vram_gb&quot;</span>, <span class="st">&quot;throughput_tokens_per_second&quot;</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;hourly_rate_inr&quot;</span>, <span class="st">&quot;cost_per_1m_tokens_inr&quot;</span>]].<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>quantization <span class="op">=</span> pd.read_json(RESULTS <span class="op">/</span> <span class="st">&quot;quantization_results.jsonl&quot;</span>, lines<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>display(quantization[[<span class="st">&quot;configuration&quot;</span>, <span class="st">&quot;prompt_id&quot;</span>, <span class="st">&quot;generated_tokens&quot;</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>                      <span class="st">&quot;latency_seconds&quot;</span>, <span class="st">&quot;tokens_per_second&quot;</span>, <span class="st">&quot;response&quot;</span>]])</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>/usr/bin/python3 /content/LLM_Assignment/part_c_benchmark.py --stage quantization --best-strategy greedy --hourly-rate 12.0 --draft-model Qwen/Qwen2.5-0.5B-Instruct --allow-download
+</code></pre>
+</div>
+<div class="output display_data">
+
+  <div id="df-7251be18-d7ae-4ca9-b0c9-f4e609c7240d" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>configuration</th>
+      <th>peak_vram_gb</th>
+      <th>throughput_tokens_per_second</th>
+      <th>hourly_rate_inr</th>
+      <th>cost_per_1m_tokens_inr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>bfloat16</td>
+      <td>6.194</td>
+      <td>18.465</td>
+      <td>12.0</td>
+      <td>180.521</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>4-bit NF4</td>
+      <td>2.255</td>
+      <td>13.574</td>
+      <td>12.0</td>
+      <td>245.566</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>4-bit NF4 + speculative</td>
+      <td>3.293</td>
+      <td>9.729</td>
+      <td>12.0</td>
+      <td>342.623</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-7251be18-d7ae-4ca9-b0c9-f4e609c7240d&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-7251be18-d7ae-4ca9-b0c9-f4e609c7240d button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-7251be18-d7ae-4ca9-b0c9-f4e609c7240d');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+<div class="output display_data">
+
+  <div id="df-33f5e531-86b1-4040-80e2-4fcabbeb75ef" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>configuration</th>
+      <th>prompt_id</th>
+      <th>generated_tokens</th>
+      <th>latency_seconds</th>
+      <th>tokens_per_second</th>
+      <th>response</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>bf16</td>
+      <td>1</td>
+      <td>150</td>
+      <td>8.507071</td>
+      <td>17.632391</td>
+      <td>Dropping your internet connection every 30 min...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>bf16</td>
+      <td>2</td>
+      <td>150</td>
+      <td>7.813875</td>
+      <td>19.196621</td>
+      <td>When you encounter the &quot;wrong filesystem type&quot;...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>bf16</td>
+      <td>3</td>
+      <td>150</td>
+      <td>8.432912</td>
+      <td>17.787450</td>
+      <td>To diagnose the issue with your AWS EC2 instan...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>bf16</td>
+      <td>4</td>
+      <td>150</td>
+      <td>8.320426</td>
+      <td>18.027923</td>
+      <td>When a router interface goes down, you should ...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>bf16</td>
+      <td>5</td>
+      <td>150</td>
+      <td>7.738560</td>
+      <td>19.383451</td>
+      <td>When troubleshooting connectivity issues, usin...</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>bf16</td>
+      <td>6</td>
+      <td>150</td>
+      <td>8.395615</td>
+      <td>17.866470</td>
+      <td>To manually mount an NTFS volume using `ntfs-3...</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>bf16</td>
+      <td>7</td>
+      <td>150</td>
+      <td>7.871533</td>
+      <td>19.056008</td>
+      <td>If Windows hibernation or Fast Startup leaves ...</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>bf16</td>
+      <td>8</td>
+      <td>150</td>
+      <td>8.087860</td>
+      <td>18.546314</td>
+      <td>`ntfsfix` is a command-line tool included in t...</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>bf16</td>
+      <td>9</td>
+      <td>150</td>
+      <td>8.406115</td>
+      <td>17.844152</td>
+      <td>To diagnose why an EC2 instance has no public ...</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>bf16</td>
+      <td>10</td>
+      <td>150</td>
+      <td>7.660394</td>
+      <td>19.581237</td>
+      <td>When troubleshooting an EC2 connection failure...</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>nf4</td>
+      <td>1</td>
+      <td>150</td>
+      <td>11.152344</td>
+      <td>13.450088</td>
+      <td>When your router drops its internet connection...</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>nf4</td>
+      <td>2</td>
+      <td>150</td>
+      <td>11.135056</td>
+      <td>13.470969</td>
+      <td>The &quot;wrong filesystem type&quot; error typically oc...</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>nf4</td>
+      <td>3</td>
+      <td>150</td>
+      <td>10.745769</td>
+      <td>13.958982</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>nf4</td>
+      <td>4</td>
+      <td>150</td>
+      <td>11.010448</td>
+      <td>13.623424</td>
+      <td>When a router interface is reported as &quot;down,&quot;...</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>nf4</td>
+      <td>5</td>
+      <td>150</td>
+      <td>11.153748</td>
+      <td>13.448395</td>
+      <td>When troubleshooting connectivity issues using...</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>nf4</td>
+      <td>6</td>
+      <td>150</td>
+      <td>11.186598</td>
+      <td>13.408902</td>
+      <td>To manually mount an NTFS volume with `ntfs-ml...</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>nf4</td>
+      <td>7</td>
+      <td>150</td>
+      <td>11.084419</td>
+      <td>13.532509</td>
+      <td>When Windows hibernation or Fast Startup leave...</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>nf4</td>
+      <td>8</td>
+      <td>150</td>
+      <td>11.196088</td>
+      <td>13.397536</td>
+      <td>`ntfsfix` is a command-line utility included i...</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>nf4</td>
+      <td>9</td>
+      <td>150</td>
+      <td>11.147230</td>
+      <td>13.456257</td>
+      <td>When an EC2 instance does not have public conn...</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>nf4</td>
+      <td>10</td>
+      <td>150</td>
+      <td>10.693196</td>
+      <td>14.027612</td>
+      <td>When you encounter issues with an EC2 instance...</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>nf4_speculative</td>
+      <td>1</td>
+      <td>150</td>
+      <td>16.058426</td>
+      <td>9.340891</td>
+      <td>When your router drops its internet connection...</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>nf4_speculative</td>
+      <td>2</td>
+      <td>150</td>
+      <td>18.481286</td>
+      <td>8.116318</td>
+      <td>The &quot;wrong filesystem type&quot; error typically oc...</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>nf4_speculative</td>
+      <td>3</td>
+      <td>150</td>
+      <td>12.732419</td>
+      <td>11.780951</td>
+      <td>When your AWS EC2 instance becomes unreachable...</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>nf4_speculative</td>
+      <td>4</td>
+      <td>150</td>
+      <td>15.496738</td>
+      <td>9.679456</td>
+      <td>When a router interface is reported as &quot;down,&quot;...</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>nf4_speculative</td>
+      <td>5</td>
+      <td>150</td>
+      <td>17.205404</td>
+      <td>8.718191</td>
+      <td>When troubleshooting connectivity issues using...</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>nf4_speculative</td>
+      <td>6</td>
+      <td>150</td>
+      <td>16.082892</td>
+      <td>9.326681</td>
+      <td>To manually mount an NTFS volume with `ntfs-ml...</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>nf4_speculative</td>
+      <td>7</td>
+      <td>150</td>
+      <td>17.076346</td>
+      <td>8.784081</td>
+      <td>When Windows hibernation or Fast Startup leave...</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>nf4_speculative</td>
+      <td>8</td>
+      <td>150</td>
+      <td>12.897198</td>
+      <td>11.630433</td>
+      <td>`ntfsfix` is a command-line utility included i...</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>nf4_speculative</td>
+      <td>9</td>
+      <td>150</td>
+      <td>14.236846</td>
+      <td>10.536041</td>
+      <td>When an EC2 instance does not have public conn...</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>nf4_speculative</td>
+      <td>10</td>
+      <td>150</td>
+      <td>13.912675</td>
+      <td>10.781536</td>
+      <td>When you encounter issues with an EC2 instance...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-33f5e531-86b1-4040-80e2-4fcabbeb75ef&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-33f5e531-86b1-4040-80e2-4fcabbeb75ef button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-33f5e531-86b1-4040-80e2-4fcabbeb75ef');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+</div>
+<div id="67ca351b9010" class="cell markdown">
+<p><strong>Cost at the assignment T4 rate.</strong> The table above was
+produced with the notebook&#39;s initial ₹12/hour setting. Because the
+benchmark ran on a Tesla T4, the next cell recalculates cost per 1M
+tokens with the assignment&#39;s <strong>T4 rate of ₹3.50/hour</strong>,
+using <code>Cost = (1,000,000 ÷ throughput) ÷ 3600 × 3.50</code>. The
+₹3.50 figures are the final results used in the recommendation
+below.</p>
+</div>
+<div id="F04tcEKVptRo" class="cell code" data-execution_count="11" data-colab="{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:181}" id="F04tcEKVptRo" data-outputId="52290614-7864-4380-fea1-faddc319302e">
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>HOURLY_RATE_INR <span class="op">=</span> <span class="fl">3.50</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>costs[<span class="st">&quot;hourly_rate_inr&quot;</span>] <span class="op">=</span> HOURLY_RATE_INR</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>costs[<span class="st">&quot;cost_per_1m_tokens_inr&quot;</span>] <span class="op">=</span> (</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1_000_000</span> <span class="op">/</span> costs[<span class="st">&quot;throughput_tokens_per_second&quot;</span>]</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">/</span> <span class="dv">3600</span> <span class="op">*</span> HOURLY_RATE_INR</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>display(costs.<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>costs.to_csv(RESULTS <span class="op">/</span> <span class="st">&quot;cost_summary.csv&quot;</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div>
+<div class="output display_data">
+
+  <div id="df-c178b4bb-457e-404c-b668-c5851468391f" class="colab-df-container">
+    <div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>configuration</th>
+      <th>peak_vram_gb</th>
+      <th>total_generated_tokens</th>
+      <th>total_generation_seconds</th>
+      <th>throughput_tokens_per_second</th>
+      <th>hourly_rate_inr</th>
+      <th>cost_per_1m_tokens_inr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>bfloat16</td>
+      <td>6.194</td>
+      <td>1500</td>
+      <td>81.234</td>
+      <td>18.465</td>
+      <td>3.5</td>
+      <td>52.652</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>4-bit NF4</td>
+      <td>2.255</td>
+      <td>1500</td>
+      <td>110.505</td>
+      <td>13.574</td>
+      <td>3.5</td>
+      <td>71.624</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>4-bit NF4 + speculative</td>
+      <td>3.293</td>
+      <td>1500</td>
+      <td>154.180</td>
+      <td>9.729</td>
+      <td>3.5</td>
+      <td>99.932</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive(&#39;df-c178b4bb-457e-404c-b668-c5851468391f&#39;)" title="Convert this dataframe to an interactive table." style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+  </svg>
+    </button>
+
+  <style>
+.colab-df-container {
+display:flex;
+gap: 12px;
+}
+.colab-df-convert {
+background-color: #E8F0FE;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+display: none;
+fill: #1967D2;
+height: 32px;
+padding: 0 0 0 0;
+width: 32px;
+}
+.colab-df-convert:hover {
+background-color: #E2EBFA;
+box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+fill: #174EA6;
+}
+.colab-df-buttons div {
+margin-bottom: 4px;
+}
+[theme=dark] .colab-df-convert {
+background-color: #3B4455;
+fill: #D2E3FC;
+}
+[theme=dark] .colab-df-convert:hover {
+background-color: #434B5C;
+box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+fill: #FFFFFF;
+}
+</style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-c178b4bb-457e-404c-b668-c5851468391f button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-c178b4bb-457e-404c-b668-c5851468391f');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+
+</div>
+</div>
+<div id="dc0f30b9a164" class="cell markdown">
+<h3 id="c3-inference">C3 inference</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Configuration</th>
+<th style="text-align: right;">Peak VRAM (GB)</th>
+<th style="text-align: right;">Throughput (tok/s)</th>
+<th style="text-align: right;">Cost / 1M tokens (₹, T4 rate)</th>
+<th>vs BF16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BF16 (Part A baseline configuration)</td>
+<td style="text-align: right;">6.194</td>
+<td style="text-align: right;">18.465</td>
+<td style="text-align: right;">52.652</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4-bit NF4</td>
+<td style="text-align: right;">2.255</td>
+<td style="text-align: right;">13.574</td>
+<td style="text-align: right;">71.624</td>
+<td>VRAM −63.59 %, throughput −26.49 %, cost +36.03 %</td>
+</tr>
+<tr class="odd">
+<td>4-bit NF4 + speculative</td>
+<td style="text-align: right;">3.293</td>
+<td style="text-align: right;">9.729</td>
+<td style="text-align: right;">99.932</td>
+<td>VRAM −46.84 %, throughput −47.31 %, cost +89.80 %</td>
+</tr>
+</tbody>
+</table>
+<p>Each configuration generated 1,500 tokens over the ten prompts (81.2
+s, 110.5 s and 154.2 s). NF4 cut memory sharply but was slower: on this
+small model and single-request workload, dequantising the 4-bit weights
+at every step costs more time than the reduced memory traffic saves.
+Adding the draft model raised memory by about 1 GB (both models
+resident) and slowed generation further, consistent with C2. Because
+cost is inversely proportional to throughput at a fixed hourly rate, the
+fastest configuration is also the cheapest.</p>
+</div>
+<div id="BpNzJiQQZ2Rr" class="cell markdown" id="BpNzJiQQZ2Rr">
+<h3 id="deployment-recommendation">Deployment recommendation</h3>
+<p>BF16 is recommended for deployment on the tested NVIDIA Tesla T4 GPU,
+as it achieved the highest throughput of 18.465 tokens/sec, with a peak
+VRAM usage of 6.194 GB and the lowest estimated cost of ₹52.65 per
+million tokens.</p>
+<p>Although 4-bit NF4 reduced VRAM consumption by 63.59%, it achieved
+lower throughput and a higher estimated cost. Combining NF4 with
+speculative decoding further reduced throughput without demonstrating a
+consistent quality improvement. Technical terminology also varied across
+configurations, particularly in the NTFS mounting prompt, suggesting
+potential degradation in technical precision. BF16 is therefore
+preferred for the tested environment, while NF4 remains a viable
+alternative for memory-constrained deployments.</p>
+<p><strong>Test environment:</strong></p>
+<ul>
+<li>Google Colab</li>
+<li>NVIDIA Tesla T4, 15 GB VRAM</li>
+<li>PyTorch 2.14.1+cu130</li>
+<li>CUDA 13.0 (reported by NVIDIA-SMI)</li>
+<li>No native BF16 Tensor Core support</li>
+<li>₹3.50/hour is the assumed hourly GPU rate</li>
+</ul>
+<p>The production cost estimates use the assignment-prescribed T4
+reference rate of ₹3.50/hour, rather than actual Google Colab billing.
+The observed performance is hardware-specific and may differ on GPUs
+supporting native BF16 acceleration.</p>
+</div>
+<div id="e198097ee4d2" class="cell markdown">
+<h2 id="appendix--full-c1-and-c2-responses">Appendix — Full C1 and C2
+responses</h2>
+<p>The saved output tables above display truncated previews. The
+complete 150-token responses below were exported from the interactive
+output tables of this same execution (seed 42,
+<code>max_new_tokens=150</code>), so the C1 and C2 analysis can be
+checked against the full text. Each response ends where the 150-token
+limit was reached. The same responses are also stored as data files in
+<a href="part_c_results/recovered/README.md"><code>part_c_results/recovered/</code></a>.</p>
+</div>
+<div id="b14d0d420d99" class="cell markdown">
+<h3 id="c1--greedy">C1 — Greedy</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<pre class="text"><code>Dropping your internet connection every 30 minutes could be due to several potential causes. Here are some steps you can take to diagnose and troubleshoot the issue:
+
+### 1. **Check for Hardware Issues**
+   - **Power Supply:** Ensure that your router is receiving a stable power supply. Try plugging it into a different outlet or using an uninterruptible power supply (UPS).
+   - **Physical Damage:** Check if there are any physical damages to the router, such as dust buildup or water damage.
+   - **Cable Connections:** Verify that all cables connecting the router to the modem, devices, and power source are securely connected.
+
+### 2. **Router Configuration**
+   - **Reset Router:** Perform a factory reset on</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<pre class="text"><code>When you encounter the &quot;wrong filesystem type&quot; error while trying to mount an NTFS drive on Ubuntu, it usually indicates that the necessary kernel module for mounting NTFS partitions is not loaded or is outdated. Here are some steps you can follow to troubleshoot and resolve this issue:
+
+### Step 1: Check if the ntfs-3g Module is Loaded
+First, check if the `ntfs-3g` module is loaded by running:
+```bash
+lsmod | grep ntfs
+```
+If the module is not loaded, you need to load it manually.
+
+### Step 2: Load the ntfs-3g Module
+You can load the `ntfs-3g` module using the following command:
+```bash</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<pre class="text"><code>To diagnose the issue with your AWS EC2 instance becoming unreachable after modifying its security group, you can follow these steps:
+
+### 1. **Check Security Group Rules**
+   - Ensure that the security group rules allow inbound traffic on the necessary ports (e.g., HTTP/80, HTTPS/443, SSH/22).
+   - Verify that the inbound rules are correctly configured to allow traffic from your IP address or a specific range of IPs if you&#39;re using a public IP.
+   - Check for any restrictive rules that might be blocking traffic.
+
+### 2. **Verify Network ACLs**
+   - If your instance is part of a VPC, ensure that the Network ACLs associated with the subnet where your instance resides allow</code></pre>
+</div>
+<div id="c81963d6748a" class="cell markdown">
+<h3 id="c1--beam-search-4">C1 — Beam Search (4)</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<pre class="text"><code>When your router drops its internet connection every 30 minutes, there are several steps you can take to diagnose and troubleshoot the issue. Here’s a step-by-step guide to help you identify and potentially resolve the problem:
+
+### 1. **Check for Physical Issues**
+   - **Power Supply:** Ensure that the power supply to the router is stable. Try plugging it into a different outlet or using a surge protector.
+   - **Physical Damage:** Check if there are any signs of physical damage to the router, such as water damage or dust accumulation.
+
+### 2. **Check for Software Issues**
+   - **Router Firmware:** Ensure that your router’s firmware is up to date. Visit the manufacturer’s website to check for any available</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<pre class="text"><code>When you encounter a &quot;wrong filesystem type&quot; error while trying to mount an external NTFS drive on Ubuntu 22.04, it usually indicates that the necessary NTFS support is missing or not properly installed. Here are the steps you can follow to troubleshoot and resolve this issue:
+
+### Step 1: Check if NTFS-3G is Installed
+First, you need to ensure that the `ntfs-3g` package is installed on your system. You can check this by running:
+
+```bash
+dpkg -l | grep ntfs-3g
+```
+
+If `ntfs-3g` is not installed, you can install it using the following command:
+
+```bash
+sudo apt update
+sudo apt</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<pre class="text"><code>To diagnose the issue and restore connectivity to your AWS EC2 instance after modifying its security group, follow these steps:
+
+### Step 1: Verify the Security Group Changes
+1. **Check the Security Group Rules**: Ensure that the rules you added or modified in the security group allow inbound traffic on the necessary ports (e.g., SSH for port 22, HTTP for port 80, HTTPS for port 443).
+   - Go to the EC2 Dashboard.
+   - Navigate to the &quot;Security Groups&quot; section.
+   - Select the security group associated with your EC2 instance.
+   - Click on the &quot;Inbound&quot; tab to review the rules.
+   - Ensure that the rules allow traffic from your IP address or the</code></pre>
+</div>
+<div id="4881d477f04c" class="cell markdown">
+<h3 id="c1--top-k-k50">C1 — Top-K (k=50)</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<pre class="text"><code>When your router starts dropping its internet connection every 30 minutes, diagnosing and troubleshooting the issue can be approached in a structured manner. Here are several steps you can take to identify the problem:
+
+### Step 1: Check Physical Interactions
+1. **Power Cable**: Ensure that your router is receiving stable power. Unplug it for at least 30 seconds before plugging it back in.
+2. **Physical Connection**: Make sure there are no loose cables between the router and the modem/ISP. Swap them to see if they need replacement or adjustment.
+
+### Step 2: Test Internet Availability
+1. **Wi-Fi Quality**: Use another device (e.g., smartphone) on WiFi to verify whether your Wi-Fi network itself</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<pre class="text"><code>The &quot;wrong filesystem type&quot; error typically indicates that the system doesn&#39;t know how to handle a particular file system, which could be due to a variety of reasons such as incorrect partitions being mounted, missing filesystem tools, or compatibility issues between your storage device and the operating system.
+
+Here are some steps you can take to troubleshoot and potentially resolve the issue:
+
+### 1. Verify Disk Partitions
+Ensure that your external drive is correctly formatted and recognized by your system.
+
+- **Open Disk Utility:** You can use `gnome-disks` (parted magic for older versions) to view and manage disk partitions.
+  
+  ```bash
+  sudo gnome-disks
+  ```
+ 
+- **Check for unrecognized partitions:** Make sure the partition table</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<pre class="text"><code>When your AWS EC2 instance becomes unreachable after modifying its security group, diagnosing and restoring connectivity generally involves several steps:
+
+### Step 1: Verify Security Group Changes
+Ensure that the security groups associated with your EC2 instance still allow inbound traffic on necessary ports.
+
+1. **Check Allowed Inbound Traffic**: Make sure the inbound rules in your security group allow traffic to the appropriate ports from where your application is trying to connect.
+    - Go to the EC2 Dashboard &gt; Network &amp; Security &gt; Security Groups.
+    - Select your EC2 instance’s security group, then go to the ‘Inbound Rules’ tab.
+    - Ensure that allowed incoming traffic matches what your application needs (e.g., HTTP or HTTPS traffic).
+
+2. **Check Out</code></pre>
+</div>
+<div id="9bb315d82319" class="cell markdown">
+<h3 id="c1--top-p-p09">C1 — Top-P (p=0.9)</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<pre class="text"><code>When your router starts dropping its internet connection every 30 minutes, diagnosing and troubleshooting the issue can be approached in a structured manner. Here are several steps you can take to identify the problem:
+
+### Step 1: Check Physical Connections
+Ensure that all cables connecting your router to your modem and devices are secure. Loose or damaged cables could cause intermittent connectivity issues.
+
+### Step 2: Power Cycle Devices
+Sometimes, simply powering off and then back on all devices connected to the router and modem can resolve connectivity problems. This includes turning off your computer, tablet, smartphone, etc., for a few minutes before trying again.
+
+### Step 3: Firmware Update
+Check if there is an available firmware update for your router. Manufacturers often release updates</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<pre class="text"><code>The &quot;wrong filesystem type&quot; error typically indicates that the system doesn&#39;t know how to handle a particular file system, which could be due to a variety of reasons such as incorrect partitions being mounted, missing filesystem tools, or compatibility issues between your Ubuntu version and the file system.
+
+Here are some steps you can take to troubleshoot and potentially resolve the issue:
+
+### 1. Verify Disk Partitions
+Ensure that your external NTFS drive is correctly recognized by your system. Run the following commands in a terminal to see if it is listed under `/dev`.
+
+```bash
+lsblk
+```
+
+Look for any device names (like `/dev/sdb`) related to your external NTFS drive. If it&#39;s not listed, your external drive might need</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<pre class="text"><code>When your AWS EC2 instance becomes unreachable after modifying its security group, diagnosing and restoring connectivity involves several steps. Here’s a guide to help you through:
+
+### 1. **Check Security Group Rules**
+   - Ensure that your EC2 instance has inbound rules allowing traffic on necessary ports.
+   - Verify that the public IP or CIDR ranges from which you are trying to connect to your instance are allowed.
+
+### 2. **Verify Network ACLs (if applicable)**
+   - If your VPC has Network ACLs, ensure they allow the correct traffic to the subnet where your EC2 instance resides.
+
+### 3. **Review Your Network Settings**
+   - Check if there are any VPC peering connections or VPC endpoints</code></pre>
+</div>
+<div id="049d03268e0a" class="cell markdown">
+<h3 id="c1--temperature-02">C1 — Temperature 0.2</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<pre class="text"><code>Dropping your internet connection every 30 minutes could be due to several potential causes. Here are some steps you can take to diagnose and troubleshoot the issue:
+
+### 1. **Check for Router Firmware Updates**
+   - Ensure that your router’s firmware is up-to-date. Manufacturers often release updates that fix bugs or improve performance.
+   - Visit the manufacturer&#39;s website (e.g., TP-Link, Netgear, etc.) to check for any available firmware updates.
+
+### 2. **Reset the Router**
+   - Sometimes, a simple reset can resolve connectivity issues. Resetting the router clears all settings and configurations, which might help if there are any corrupted settings causing the problem.
+   - To reset your router, follow these general</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<pre class="text"><code>When you encounter the &quot;wrong filesystem type&quot; error while trying to mount an NTFS drive on Ubuntu, it usually indicates that the necessary kernel module for mounting NTFS partitions is not loaded or there might be issues with the file system itself. Here are some steps you can follow to troubleshoot and resolve the issue:
+
+### Step 1: Check if the ntfs-3g Module is Loaded
+First, check if the `ntfs-3g` module is loaded. You can do this by running:
+
+```bash
+lsmod | grep ntfs
+```
+
+If `ntfs-3g` is not listed, you need to load it manually.
+
+### Step 2: Load the ntfs-3g Module
+You can</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<pre class="text"><code>When your AWS EC2 instance becomes unreachable after modifying its security group, diagnosing and restoring connectivity involves several steps. Here’s a structured approach to help you troubleshoot:
+
+### 1. **Check Security Group Rules**
+- Ensure that your security group rules are correctly configured.
+- Verify that the inbound rules allow traffic on the necessary ports (e.g., HTTP/HTTPS, SSH, etc.).
+- Check if any outbound rules are blocking traffic.
+
+### 2. **Review Network ACLs**
+- If your security group is associated with an Elastic Network Interface (ENI), ensure that the Network ACLs attached to the ENI are not blocking traffic.
+- Review the Network ACLs to make sure they allow traffic on the necessary ports.
+
+###</code></pre>
+</div>
+<div id="0905ba7efa39" class="cell markdown">
+<h3 id="c1--temperature-07">C1 — Temperature 0.7</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<pre class="text"><code>Dropping your internet connection every 30 minutes could be due to several factors, including hardware issues, software problems, or connectivity issues with your ISP (Internet Service Provider). Here’s a step-by-step guide to help you diagnose and troubleshoot the problem:
+
+### Step 1: Check for Common Issues
+1. **Check Your ISP:**
+   - If your ISP is responsible for the outage, they should have an update about service disruptions. You can check their website or social media pages.
+
+2. **Router Reset:**
+   - Sometimes resetting your router can fix temporary issues.
+     - For most routers, go into settings, find &quot;Reset&quot; or &quot;Factory Defaults,&quot; and follow the on-screen instructions.
+   
+3. **Check for</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<pre class="text"><code>The &quot;wrong filesystem type&quot; error typically indicates that the system doesn&#39;t recognize your NTFS partition as an NTFS filesystem, which could be due to several reasons such as incorrect partitions being mounted, missing NTFS support, or issues with your disk drivers.
+
+Here are some steps you can follow to troubleshoot and resolve the issue:
+
+### Step 1: Verify Disk Partition Information
+
+Ensure that your external NTFS drive is correctly recognized by the system. You can check the partitions using `lsblk` or `fdisk -l`.
+
+```bash
+lsblk
+```
+
+or
+
+```bash
+sudo fdisk -l
+```
+
+Make sure that the partition of your external drive is listed and starts with `sdaX` where `X</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<pre class="text"><code>When your AWS EC2 instance becomes unreachable after modifying its security group, diagnosing and restoring connectivity generally involves several steps:
+
+### Step 1: Verify Security Group Changes
+1. **Check Security Group Rules:** Ensure that the rules in your security group allow inbound traffic on the necessary ports for your application (e.g., HTTP, HTTPS, SSH, etc.). If you made changes, ensure that these new rules are correctly configured.
+2. **Confirm Inbound Rules:** Make sure that any inbound rules are correct and that they match the IPs or CIDRs you expect to be able to access your instance from.
+
+### Step 2: Check Network ACLs
+AWS VPCs also have Network Access Control Lists (NACLs) which can further</code></pre>
+</div>
+<div id="0f14b5bdca05" class="cell markdown">
+<h3 id="c1--temperature-12">C1 — Temperature 1.2</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<pre class="text"><code>When your router starts dropping its Internet connection every 30 minutes, diagnosing and troubleshooting the issue can be approached in a structured manner. Here are several common steps and tips to consider:
+
+### 1. **Check Bandwidth Demand:**
+   - Ensure that devices connecting to your internet are neither overloading your service nor requesting excessive bandwidth.
+   - Use tools like NetClouds to measure and manage bandwidth consumption if needed.
+
+### 2. **Router Configuration:**
+   - **Reset:** Temporarily reset your router back to its factory settings. Then, compare what you&#39;re seeking with a new router&#39;s feature setup.
+   - Ensure that DynDNS or similar dynamic domain name services compatibility are crucial for remote management.
+
+### 3. **</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<pre class="text"><code>The &quot;wrong filesystem&quot; error usually occurs when the file system specified in your `/etc/fstab` does not match the actual file system format of your disk. You should first check the file system type of your external NTFS drive by formatting it if necessary, so you have an exact match.
+
+Here is a suggested troubleshooting process:
+
+### Step 1: Verify Disk File System
+
+The easiest way to verify which file system is on your external NTFS drive is to create a new partition using the same file system. Use the `mkfs.ntfs` command to format a new partition with NTFS:
+
+```bash
+sudo mkfs.ntfs /dev/sdXn  # where /dev/sdXn is your external drive partition</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<pre class="text"><code>When an Amazon EC2 instance becomes unreachable after modifying its security group, diagnosing and restoring connectivity generally involves several steps:
+
+### Step 1: Verify Security Group Modifications
+Ensure that the security groups configured for your EC2 instance still allow inbound traffic on necessary ports.
+
+1. **Check Allowed Inbound Traffic:** Make sure public-ranges or specific IPs/ports are allowed by default in the Security Group inbound rules.
+2. **Review Conditionals Rules:** Check if there are any extra security group rules (e.g., tags, pseudonyms) which might allow specific types of traffic.
+
+### Step 2: SSH Session Timeout or Connection Rate Limits
+Sometimes, attempting to connect through a command line source such as `ssh` from your machine may time</code></pre>
+</div>
+<div id="05e29f0380e9" class="cell markdown">
+<h3 id="c2--plain-greedy-vs-speculative-draft-assisted-greedy">C2 —
+Plain greedy vs speculative (draft-assisted) greedy</h3>
+<p><strong>P1 · Networking — router drops connection every 30
+minutes</strong></p>
+<p><em>Plain greedy:</em></p>
+<pre class="text"><code>Dropping your internet connection every 30 minutes could be due to several potential causes. Here are some steps you can take to diagnose and troubleshoot the issue:
+
+### 1. **Check for Hardware Issues**
+   - **Power Supply:** Ensure that your router is receiving a stable power supply. Try plugging it into a different outlet or using an uninterruptible power supply (UPS).
+   - **Physical Damage:** Check if there are any physical damages to the router, such as dust buildup or water damage.
+   - **Cable Connections:** Verify that all cables connecting the router to the modem, devices, and power source are securely connected.
+
+### 2. **Router Configuration**
+   - **Reset Router:** Perform a factory reset on</code></pre>
+<p><em>Speculative (Qwen2.5-0.5B draft):</em></p>
+<pre class="text"><code>Dropping your internet connection every 30 minutes is a frustrating issue, but it&#39;s definitely solvable with some troubleshooting steps. Here are several potential causes and solutions you can try:
+
+### 1. **Check for Router Firmware Updates**
+   - Ensure your router’s firmware is up to date. Manufacturers often release updates that fix bugs and improve performance.
+   - Visit the manufacturer’s website (e.g., TP-Link, Netgear, etc.) to check for any available firmware updates.
+
+### 2. **Reset the Router**
+   - Sometimes, resetting the router to its factory settings can resolve connectivity issues.
+   - Unplug the router from power, wait about 60 seconds, then plug it back in. This will reset the</code></pre>
+<p><strong>P2 · Operating System — Ubuntu 22.04 NTFS &#39;wrong filesystem
+type&#39;</strong></p>
+<p><em>Plain greedy:</em></p>
+<pre class="text"><code>When you encounter the &quot;wrong filesystem type&quot; error while trying to mount an NTFS drive on Ubuntu, it usually indicates that the necessary kernel module for mounting NTFS partitions is not loaded or is outdated. Here are some steps you can follow to troubleshoot and resolve this issue:
+
+### Step 1: Check if the ntfs-3g Module is Loaded
+First, check if the `ntfs-3g` module is loaded by running:
+```bash
+lsmod | grep ntfs
+```
+If the module is not loaded, you need to load it manually.
+
+### Step 2: Load the ntfs-3g Module
+You can load the `ntfs-3g` module using the following command:
+```bash</code></pre>
+<p><em>Speculative (Qwen2.5-0.5B draft):</em></p>
+<pre class="text"><code>When you encounter the &quot;wrong filesystem type&quot; error while trying to mount an NTFS drive on Ubuntu, it usually indicates that the necessary kernel module for mounting NTFS partitions is not loaded or is outdated. Here are some steps to troubleshoot and resolve this issue:
+
+### Step 1: Check if the ntfs-3g Module is Loaded
+First, check if the `ntfs-3g` module is loaded by running:
+```bash
+lsmod | grep ntfs-3g
+```
+If the module is not loaded, you need to load it.
+
+### Step 2: Load the ntfs-3g Module
+You can load the `ntfs-3g` module manually by running:
+```bash
+sudo</code></pre>
+<p><strong>P3 · Cloud Infrastructure — EC2 unreachable after
+security-group change</strong></p>
+<p><em>Plain greedy:</em></p>
+<pre class="text"><code>To diagnose the issue with your AWS EC2 instance becoming unreachable after modifying its security group, you can follow these steps:
+
+### 1. **Check Security Group Rules**
+   - Ensure that the security group rules allow inbound traffic on the necessary ports (e.g., HTTP/80, HTTPS/443, SSH/22).
+   - Verify that the inbound rules are correctly configured to allow traffic from your IP address or a specific range of IPs if you&#39;re using a public IP.
+   - Check for any restrictive rules that might be blocking traffic.
+
+### 2. **Verify Network ACLs**
+   - If your instance is part of a VPC, ensure that the Network ACLs associated with the subnet where your instance resides allow</code></pre>
+<p><em>Speculative (Qwen2.5-0.5B draft):</em></p>
+<pre class="text"><code>To diagnose the issue with your AWS EC2 instance becoming unreachable after modifying its security group, you can follow these steps:
+
+### 1. **Check Security Group Rules**
+   - Ensure that the security group rules allow inbound traffic on the necessary ports (e.g., HTTP/80, HTTPS/443, SSH/22).
+   - Verify that the inbound rules are correctly configured to allow traffic from your IP address or a specific range of IPs if you&#39;re using a public IP.
+   - Check for any restrictions or blockages in the inbound rules.
+
+### 2. **Verify Network ACLs**
+   - If your security group is associated with a Network ACL, ensure that the Network ACL rules allow traffic through the appropriate subnets</code></pre>
+</div>
+</body>
+</html>

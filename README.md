@@ -1,926 +1,722 @@
-Variant 2 — Troubleshooting Assistant for Customer Support
+# Variant 2 — Troubleshooting Assistant for Customer Support
 
-Assignment 1B — Domain LLM Adaptation & Production Optimization
+**Assignment 1 — Domain LLM Adaptation & Production Optimization**
 
-Birla Institute of Technology and Science, Pilani
-
-M.Tech — Artificial Intelligence and Machine Learning
-
-Academic Year: 2026–2027
+BITS Pilani — M.Tech Artificial Intelligence and Machine Learning
 
 Group Number: 160
 
-Group Member	Student ID
-Aparna G	2025aa05690
-Akesh John Koshy	2025ab05181
-Sandya B K	2025aa05827
-Utsav Lakshkar	2025aa05700
+| Group Member | Student ID |
+|---|---|
+| Aparna G | 2025AA05690 |
+| Akesh John Koshy | 2025AB05181 |
+| Sandya B K | 2025AA05827 |
+| Utsav Lakshkar | 2025AA05700 |
 
-Assignment Report: Report.pdf
+## Project Overview
 
-Project Overview
+This project implements an end-to-end domain adaptation and inference optimization pipeline for a technical customer support troubleshooting assistant using Qwen2.5-3B-Instruct.
 
-This project presents an end-to-end pipeline for developing a domain-adapted troubleshooting assistant using Qwen2.5-3B-Instruct.
-
-General-purpose Large Language Models (LLMs) can generate technically inaccurate, incomplete or insufficiently domain-specific troubleshooting recommendations. Domain adaptation and inference optimization are therefore essential for developing reliable and computationally efficient enterprise assistants.
-
-The project investigates domain-specific corpus preparation, synthetic instruction dataset generation, parameter-efficient fine-tuning using QLoRA, decoding strategies, speculative decoding, NF4 quantization and production cost estimation.
+The pipeline covers domain-specific corpus preparation, baseline model evaluation, synthetic instruction dataset generation, parameter-efficient fine-tuning using QLoRA, decoding strategy evaluation, speculative decoding, NF4 quantization and production cost estimation.
 
 Completing this pipeline — from domain PDFs to a fine-tuned, quantized and production-benchmarked domain LLM — provides hands-on experience with the adaptation and serving workflows used by AI engineering teams building real-world LLM products.
 
-Progress Overview
-
-Part	Component	Marks	Status	Notebook
-A1	Domain data collection & cleaning	1	Complete	Part A (HTML)
-A2	Baseline model output	1	Complete	Part A
-B1	Instruction dataset creation	2	Complete	Part B1 (HTML)
-B2	QLoRA fine-tuning — Adapter C	2	Complete	Part B2/B3 (HTML)
-B3	Baseline vs adapter evaluation	1	Complete	Part B2/B3
-C1	Decoding strategies and sampling	3	Benchmarked	Part C
-C2	Speculative decoding	2	Benchmarked	Part C
-C3	Quantization and production cost	3	Benchmarked	Part C
-Total		15		
-
-Key Experimental Findings
-
-Metric	Result
-Source technical documents	11
-Initial corpus chunks	3,666
-Retained corpus chunks	3,607
-Corpus retention rate	98.39%
-Automated corpus validation checks	20 passed
-Accepted instruction–response pairs	708
-Training / evaluation split	566 / 142
-Trainable parameters	12.09M
-Percentage of trainable parameters	0.39%
-Evaluation loss reduction	34.95%
-Perplexity reduction	57.04%
-Natural response completion after fine-tuning	3/3
-Part C benchmark generations	57
-Selected decoding strategy	Greedy
-Highest production benchmark throughput	18.465 tokens/s
-NF4 peak VRAM reduction	63.59%
-Lowest estimated cost per million tokens	₹52.652
-
-End-to-End Architecture
-
-Part A — Domain Data Preparation
-Technical PDF Documents
-        ↓
-Text Extraction
-        ↓
-Text Normalization and Cleaning
-        ↓
-Paragraph-Based Chunking
-        ↓
-Length Filtering
-        ↓
-Deduplication
-        ↓
-Language Filtering
-        ↓
-Validated Domain Corpus
-        ↓
-Baseline Model Evaluation
-Part B — Domain Adaptation
-Cleaned Domain Corpus
-        ↓
-Synthetic Instruction Generation
-        ↓
-Groundedness and Quality Filtering
-        ↓
-Instruction Dataset
-        ↓
-80:20 Training and Evaluation Split
-        ↓
-4-bit NF4 Base Model
-        ↓
-QLoRA Fine-Tuning — Adapter C
-        ↓
-Baseline vs Fine-Tuned Evaluation
-Part C — Production Optimization
-Qwen2.5-3B-Instruct Base Model
-        ↓
-Decoding Strategy Evaluation
-        ↓
-Speculative Decoding
-        ↓
-4-bit NF4 Quantization
-        ↓
-Latency, Throughput and VRAM Measurement
-        ↓
-Production Cost Estimation
-        ↓
-Deployment Recommendation
-
-⸻
-
-Part A1 — Domain Data Collection and Cleaning
-
-Domain Selection
-
-The selected enterprise domain is IT troubleshooting and customer support.
-
-Technical troubleshooting requires accurate diagnostic reasoning, appropriate command usage, structured instructions and reliable recommendations.
-
-The corpus covers network connectivity, router troubleshooting, Ubuntu filesystem issues, AWS cloud infrastructure, EC2 connectivity, Windows networking and Microsoft enterprise services.
-
-Corpus Creation Using PDFs
-
-Eleven technical documents were collected from official documentation sources.
-
-Sr. No.	Organisation	Description	Source
-1	Cisco	TCP/IP Troubleshooting	Cisco TCP/IP Support
-2	Cisco	Router Interface Troubleshooting	Router Interface Issues
-3	Ubuntu	Ubuntu Server Documentation	Ubuntu Server Guide
-4	Ubuntu	About Debuginfod	Ubuntu Debuginfod Documentation
-5	Ubuntu	NTFS Error Recovery — ntfsfix	ntfsfix
-6	Ubuntu	NTFS Read/Write Driver — ntfs-3g	ntfs-3g
-7	AWS	AWS Support User Guide	AWS Support Guide
-8	AWS	Amazon EC2 User Guide	EC2 Troubleshooting
-9	Microsoft	Windows Wi-Fi Troubleshooting	Windows Wi-Fi Support
-10	Microsoft	Azure Virtual Machine RDP Troubleshooting	Azure RDP Troubleshooting
-11	Microsoft	Microsoft 365 Service Health	Microsoft 365 Service Health
+## Progress Overview
 
-The corpus exceeds the assignment requirement of five source documents.
+| Part | Component | Marks | Status | Notebook |
+|---|---|---|---|---|
+| A1 | Domain data collection & cleaning | 1 | Complete | [Part A](notebooks/Part_A_Domain_Corpus_and_Baseline.ipynb) ([HTML](notebooks/Part_A_Domain_Corpus_and_Baseline.html)) |
+| A2 | Baseline model output | 1 | Complete | [Part A](notebooks/Part_A_Domain_Corpus_and_Baseline.ipynb) |
+| B1 | Instruction dataset creation | 2 | Complete | [Part B1](Part_B1_Instruction_Dataset.ipynb) ([HTML](Part_B1_Instruction_Dataset.html)) |
+| B2 | QLoRA fine-tuning (Adapter C) | 2 | Complete | [Part B2/B3](Part_B2_B3_QLoRA_FineTuning.ipynb) ([HTML](Part_B2_B3_QLoRA_FineTuning.html)) |
+| B3 | Baseline vs adapter evaluation | 1 | Complete | [Part B2/B3](Part_B2_B3_QLoRA_FineTuning.ipynb) |
+| C1 | Decoding strategies and sampling | 3 | Benchmarked | [Part C](Part_C_Inference_Optimization.ipynb) ([HTML](Part_C_Inference_Optimization.html)) |
+| C2 | Speculative decoding | 2 | Benchmarked | [Part C](Part_C_Inference_Optimization.ipynb) ([HTML](Part_C_Inference_Optimization.html)) |
+| C3 | Quantization and production cost | 3 | Benchmarked | [Part C](Part_C_Inference_Optimization.ipynb) ([HTML](Part_C_Inference_Optimization.html)) |
+| Total |  | 15 |  |  |
+
+## Key Experimental Findings
+
+| Metric | Result |
+|---|---|
+| Source technical documents | 11 |
+| Retained corpus chunks | 3,607 |
+| Corpus retention rate | 98.39% |
+| Accepted instruction–response pairs | 708 |
+| Training / evaluation split | 566 / 142 |
+| Trainable parameters using QLoRA | 12.09M (0.39%) |
+| Evaluation loss reduction | 34.95% |
+| Perplexity reduction | 57.04% |
+| Natural response completion after fine-tuning | 3/3 |
+| Selected decoding strategy | Greedy |
+| Highest C3 throughput | 18.465 tokens/s |
+| NF4 peak VRAM reduction | 63.59% |
+| Lowest estimated cost per million tokens | ₹52.652 |
 
-Corpus Cleaning and Validation
+---
 
-The extracted text underwent Unicode normalization, noise removal, paragraph-based chunking, minimum-length filtering, corpus-wide exact deduplication, within-document near-duplicate detection using TF-IDF and cosine similarity, and automated language filtering.
+## Part A — Domain Corpus and Baseline Evaluation
 
-Length Filtering
+### Corpus Creation Using PDFs
 
-A retrospective document-level minimum threshold of 1,000 bytes was applied to identify empty or unusually short extracted documents.
+The domain corpus was constructed using official technical documentation covering networking, operating systems, cloud infrastructure and enterprise customer support.
 
-All eleven documents satisfied this threshold.
+| Sr. No. | Organisation | Description | Source |
+|---|---|---|---|
+| 1 | Cisco | Cisco TCP/IP Support | [TCP/IP Troubleshooting](https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1907.pdf) |
+| 2 | Cisco | Troubleshoot Router Interface Issues | [Router Interface Troubleshooting](https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/200633-Troubleshooting-interface-down-issues.pdf) |
+| 3 | Ubuntu | Ubuntu User Support Guide | [Ubuntu Server Documentation](https://ubuntu.com/server/docs/_/downloads/en/latest/pdf/) |
+| 4 | Ubuntu | About debuginfod | [About debuginfod](https://ubuntu.com/server/docs/how-to/debugging/about-debuginfod/#about-debuginfod) |
+| 5 | Ubuntu | Fix common errors and force Windows to check NTFS | [ntfsfix](https://manpages.ubuntu.com/manpages/jammy/man8/ntfsfix.8.html) |
+| 6 | Ubuntu | Third Generation Read/Write NTFS Driver | [ntfs-3g](https://manpages.ubuntu.com/manpages/jammy/man8/ntfs-3g.8.html) |
+| 7 | AWS | AWS User Support Guide | [AWS Support User Guide](https://docs.aws.amazon.com/pdfs/awssupport/latest/user/support-ug.pdf#troubleshooting) |
+| 8 | AWS | Amazon Elastic Compute Cloud | [Amazon EC2 User Guide](https://docs.aws.amazon.com/pdfs/AWSEC2/latest/UserGuide/ec2-ug.pdf#TroubleshootingInstancesConnecting) |
+| 9 | Microsoft | Fix Wi-Fi connection issues in Windows | [Windows Wi-Fi Troubleshooting](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows?) |
+| 10 | Microsoft | Troubleshoot Remote Desktop connections to an Azure virtual machine | [Azure VM RDP Troubleshooting](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/troubleshoot-rdp-connection?) |
+| 11 | Microsoft | How to check Microsoft 365 service health | [Microsoft 365 Service Health](https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide) |
 
-At the chunk level, a minimum length of 50 words was used to remove sections containing insufficient technical information.
+### Corpus Cleaning and Validation
 
-Very short fragments may contain headings, navigation elements or incomplete procedures. Removing such fragments improves the suitability of the corpus for instruction generation.
+The extracted text underwent the following preprocessing operations:
 
-Deduplication
+* Unicode normalization and noise removal.
+* Paragraph-based chunking.
+* Minimum-length filtering.
+* Corpus-wide exact deduplication.
+* Within-document chunk-level near-duplicate detection using TF-IDF and cosine similarity.
+* Automated language filtering.
+* Manual review of technically significant near-duplicate passages.
+* Corpus integrity validation.
 
-Exact duplicate detection was performed across the corpus.
+### Document-Level Retention and Filtering Scope
 
-Near-duplicate detection was performed using TF-IDF representations and cosine similarity within documents.
+At the document level, the source selection criteria were relevance to customer support troubleshooting, English-language technical documentation and sufficient substantive extracted text to support instruction generation.
 
-Manual review identified cases where highly similar technical passages contained different commands or configuration details.
+A retrospective file-level length check uses a minimum of 1,000 bytes of extracted TXT as a coarse screening threshold for empty or unusually short files rather than a measure of semantic quality.
 
-Fourteen technically useful chunks were protected from near-duplicate rejection using a predefined exclusion list.
+All 11 extracted TXT files exceed this threshold, with sizes ranging from 2,569 to 6,116,397 bytes. All 11 have corresponding cleaned TXT files.
 
-Language Filtering
+The source titles and official documentation links identify English-language sources. No separate automated whole-document language classification was performed.
 
-Automated language filtering was applied at the chunk level to retain English-language technical content.
+| Document-Level Measure | Before | After |
+|---|---|---|
+| Source PDFs / corresponding extracted TXT files | 11 | 11 |
+| Documents retained after file-level length screening | 11 | 11 |
+| Documents represented in the cleaned corpus | 11 | 11 |
 
-Thirty-three chunks were excluded by the language filter.
+No entire document was removed.
 
-Technical commands, configuration identifiers and tabular content may cause false-positive language classifications. Automated language filtering therefore has limitations when applied to technical documentation.
+The implemented minimum-length filter of 50 words, near-duplicate filtering and automated English-language detection operate on chunks within documents, preserving useful sections even when other sections are rejected.
 
-The source documents were selected from official English-language documentation. A separate automated whole-document language classification was not performed.
+The 33 language-rejected chunks remain excluded. Technical identifiers and tabular content can cause language-detection false positives, and these rejections have not been exhaustively manually reviewed.
 
-Document-Level Retention
+The cleaned corpus used for Part B remains unchanged.
 
-Document-Level Measure	Before	After
-Source PDFs / extracted TXT files	11	11
-Documents retained after length screening	11	11
-Documents represented in the cleaned corpus	11	11
+### Near-Duplicate Review
 
-No entire document was removed. Filtering primarily operates on chunks within documents to preserve useful technical sections.
+A near-duplicate review module was developed to identify the closest retained chunks for each rejected near-duplicate chunk.
 
-Corpus Statistics
+The review revealed that high textual similarity could result in the removal of distinct technical procedures, commands and configuration information.
 
-Metric	Value
-Source documents	11
-Extracted text files	11
-Retained documents	11
-Initial chunks	3,666
-Retained chunks	3,607
-Rejected chunks	59
-Chunk retention rate	98.39%
-Original word count	1,388,256
-Cleaned word count	1,355,942
-Word count reduction	2.33%
-Protected technical chunks	14
-Language-rejected chunks	33
-Automated validation checks	20
-Validation failures	0
+A human-in-the-loop refinement approach was therefore implemented using a predefined exclusion list to protect 14 relevant technical chunks from near-duplicate rejection.
 
-Corpus Cleaning Inference
+### Corpus Statistics
 
-The preprocessing pipeline retained 98.39% of the original chunks, indicating that most extracted content was suitable for domain adaptation.
+| Metric | Value |
+|---|---|
+| Source documents | 11 |
+| Initial chunks | 3,666 |
+| Retained chunks | 3,607 |
+| Rejected chunks | 59 |
+| Chunk retention rate | 98.39% |
+| Original word count | 1,388,256 |
+| Cleaned word count | 1,355,942 |
+| Word count reduction | 2.33% |
+| Protected technical chunks | 14 |
+| Language-rejected chunks | 33 |
+| Automated validation checks | 20 |
+| Validation failures | 0 |
+| Validation warnings | 0 |
 
-The word count decreased by 32,314 words, representing a reduction of approximately 2.33%.
+The relatively high retention rate reflects the use of official technical documentation as the primary corpus source.
 
-Language filtering accounted for 33 of the 59 rejected chunks, making it the largest rejection category.
+Language filtering accounted for the largest number of rejected chunks. Manual review of near-duplicate passages helped preserve distinct troubleshooting procedures that would otherwise have been removed due to high textual similarity.
 
-The relatively high retention rate is consistent with the use of official technical documentation rather than unstructured web content.
+A separate automated validation module was developed to verify corpus integrity, JSON structure, duplicate detection, chunk lengths, statistical reconciliation and consistency between the cleaned TXT files and JSON records.
 
-Manual review of near-duplicate chunks was particularly valuable because small differences in technical commands can represent substantially different troubleshooting procedures.
+All 20 automated validation checks passed with zero failures and zero warnings.
 
-All twenty automated validation checks passed, providing evidence of structural consistency and preprocessing integrity.
+Rejected chunks and near-duplicate comparison reports were preserved separately to support manual quality assessment, transparency and reproducibility.
 
-Corpus Coverage Verification
+### Corpus Coverage Verification
 
-The initial corpus was manually evaluated against the three selected domain evaluation topics.
+A manual corpus coverage assessment was performed to determine whether the retained technical documentation adequately supported the three domain-specific baseline prompts.
 
-Domain	Initial Coverage	Final Coverage
-Networking	Moderate	Moderate
-Ubuntu NTFS	Insufficient	Strong
-AWS EC2	Strong	Strong
+The initial assessment identified moderate coverage for networking troubleshooting, insufficient coverage for Ubuntu NTFS filesystem troubleshooting and strong coverage for AWS EC2 connectivity troubleshooting.
 
-The initial Ubuntu corpus did not adequately cover NTFS-specific troubleshooting.
+To address the identified Ubuntu coverage gap, two additional technical documents were incorporated from the official Ubuntu 22.04 LTS (Jammy) manpages:
 
-Two additional official Ubuntu documents, ntfsfix and ntfs-3g, were incorporated to address this gap.
+* ntfs-3g — Third Generation Read/Write NTFS Driver.
+* ntfsfix — Fix Common Errors and Force Windows to Check NTFS.
 
-The corpus expanded from nine to eleven documents, while the retained chunk count increased from 3,599 to 3,607.
+These documents provide targeted information on NTFS mounting, read-only access, Windows hibernation, Fast Startup, filesystem inconsistencies, dirty volume handling and recovery limitations.
 
-Corpus size alone does not guarantee adequate domain coverage. Targeted inclusion of relevant technical documents is more valuable than indiscriminately increasing training data volume.
+Following corpus regeneration, the number of source documents increased from 9 to 11, and the number of retained chunks increased from 3,599 to 3,607 without increasing the total number of rejected chunks.
 
-Detailed findings are available in the Corpus Coverage Report and Baseline Evaluation Report.
+| Domain | Initial Coverage | Final Coverage |
+|---|---|---|
+| Networking | Moderate | Moderate |
+| Ubuntu NTFS | Insufficient | Strong |
+| AWS EC2 | Strong | Strong |
 
-⸻
+All 20 automated corpus validation checks passed after incorporating the additional documents.
 
-Part A2 — Baseline Model Evaluation
+Detailed findings are available in the [Corpus Coverage Report](verification/corpus_coverage_report.md) and [Baseline Evaluation Report](baseline_results/baseline_evaluation.md).
 
-Model Selection
+---
 
-Qwen2.5-3B-Instruct was selected as the base model because it provides a practical balance between model capacity, computational requirements and instruction-following capabilities.
+## Baseline Model Inference — Part A2
 
-Model Architecture
+### Model Architecture
 
-Architecture Parameter	Value
-Model	Qwen/Qwen2.5-3B-Instruct
-Architecture	Decoder-only Transformer
-Total parameters	Approximately 3.086 billion
-Decoder layers	36
-Hidden size	2,048
-Vocabulary size	151,936
-Baseline precision	BF16
+Qwen2.5-3B-Instruct was selected as the baseline model for the Customer Support Troubleshooting Assistant.
 
-Baseline Configuration
+| Architecture Parameter | Value |
+|---|---|
+| Model | Qwen/Qwen2.5-3B-Instruct |
+| Architecture | Decoder-only Transformer |
+| Total parameters | Approximately 3.086 billion |
+| Decoder layers | 36 |
+| Hidden size | 2,048 |
+| Vocabulary size | 151,936 |
+| Baseline precision | BF16 |
 
-Parameter	Configuration
-Decoding strategy	Greedy
-Sampling	Disabled
-Maximum new tokens	150
-System prompt	None
-Quantization	None
-Fine-tuning	None
+Baseline inference was performed locally on an Apple MacBook Air M4 with 16 GB of unified memory using PyTorch, Hugging Face Transformers and Metal Performance Shaders (MPS) acceleration.
 
-Three domain-specific prompts covering networking, Ubuntu NTFS and AWS EC2 connectivity were evaluated.
+The model was loaded in bfloat16 precision without quantization or domain-specific fine-tuning.
 
-The exact prompts are maintained in domain_prompts.json and reused throughout the assignment.
+Three domain-specific prompts covering networking, Ubuntu filesystem troubleshooting and AWS EC2 connectivity were evaluated using greedy decoding without a system prompt.
 
-Baseline inference was performed on an Apple MacBook Air M4 with 16 GB unified memory using PyTorch, Hugging Face Transformers and Apple MPS acceleration.
+### Initial Baseline Results
 
-Initial Baseline Results
+| Domain | Generated Tokens | Inference Time (s) | Tokens/Second |
+|---|---|---|---|
+| Networking | 150 | 10.0615 | 14.9084 |
+| Ubuntu NTFS | 150 | 9.6465 | 15.5496 |
+| AWS EC2 | 150 | 9.6052 | 15.6165 |
 
-Domain	Generated Tokens	Latency (s)	Throughput (tokens/s)
-Networking	150	10.0615	14.9084
-Ubuntu NTFS	150	9.6465	15.5496
-AWS EC2	150	9.6052	15.6165
-Overall	450	9.77 average	15.35
+The model generated 450 tokens across three prompts, with an average inference time of approximately 9.77 seconds per prompt and an overall generation throughput of 15.35 tokens per second.
 
-Baseline Observations
+### Baseline Observations
 
-Networking: The baseline model generated relevant troubleshooting instructions but incorrectly associated power cycling with factory resetting. Such inaccuracies are significant because factory resetting a device may result in configuration loss.
+The baseline model demonstrated general troubleshooting knowledge and the ability to generate structured technical responses. However, limitations were observed in technical precision, domain-specific diagnostic depth and response completeness.
 
-Ubuntu NTFS: The baseline response incorrectly described the ntfs-3g userspace filesystem driver as a kernel module.
+The networking response confused power cycling with factory resetting, while the Ubuntu response inaccurately described the ntfs-3g userspace filesystem driver as a kernel module.
 
-AWS EC2: The model correctly identified security groups and network access control lists as relevant connectivity troubleshooting components.
+The AWS EC2 response correctly identified security group rules and network ACLs as relevant troubleshooting areas.
 
 All three responses reached the configured 150-token generation limit. Therefore, response incompleteness cannot be attributed solely to limitations in the model’s domain knowledge.
 
-Extended Baseline Evaluation
+The baseline results and model architecture were preserved in JSON and CSV formats to support reproducibility and subsequent comparison with the domain-adapted model.
 
-An additional experiment increased the maximum generation limit from 150 to 512 tokens while retaining the same model, prompts, BF16 precision and greedy decoding strategy.
+### Extended Baseline Evaluation
 
-Domain	Generated Tokens	Latency (s)	Throughput (tokens/s)
-Networking	512	34.7038	14.7534
-Ubuntu NTFS	512	34.0110	15.0539
-AWS EC2	512	33.7456	15.1724
-Overall	1,536	34.15 average	14.99
+To investigate the effect of generation length on response completeness, baseline inference was repeated with a maximum generation limit of 512 tokens while retaining the same model, prompts, BF16 precision and greedy decoding strategy.
 
-Increasing the generation limit improved response coverage but did not consistently improve factual accuracy.
+| Domain | Generated Tokens | Inference Time (s) | Tokens/Second |
+|---|---|---|---|
+| Networking | 512 | 34.7038 | 14.7534 |
+| Ubuntu NTFS | 512 | 34.0110 | 15.0539 |
+| AWS EC2 | 512 | 33.7456 | 15.1724 |
 
-Throughput remained relatively stable, while total generation latency increased substantially.
+The extended baseline experiment generated 1,536 tokens across three prompts, with an average inference time of approximately 34.15 seconds and an overall throughput of 14.99 tokens per second.
 
-All responses reached the configured token limit in both experiments.
+Increasing the generation limit improved troubleshooting coverage while maintaining relatively consistent generation throughput. However, all three responses reached the configured token limit.
 
-These observations demonstrate that longer responses do not necessarily produce more reliable troubleshooting instructions and motivate the use of domain-specific adaptation.
+The extended responses also revealed additional technical inaccuracies. In particular, the Ubuntu troubleshooting response incorrectly recommended loading ntfs-3g as a kernel module and adding it to the system’s boot-time module configuration.
 
-Results: baseline_results/.
+These findings demonstrate that increasing generation length alone does not guarantee improved factual accuracy or domain-specific reliability, highlighting the need for domain adaptation.
 
-⸻
+Both the 150-token and 512-token baseline results were preserved separately to support controlled comparisons during fine-tuning, decoding and production optimization experiments.
 
-Part B1 — Instruction Dataset Creation
+### Verification and Audit
 
-Dataset Generation Methodology
+Corpus validation scripts, preprocessing statistics, extraction metadata, rejected chunks, near-duplicate review reports and manual corpus coverage assessments are maintained in the `verification/` directory.
 
-The cleaned corpus was transformed into a supervised instruction dataset using synthetic generation with Qwen2.5-3B-Instruct.
+These files support reproducibility, quality assurance and assignment evaluation. They are not required for routine instruction dataset generation, model fine-tuning, decoding experiments or production optimization.
 
-The same model family and tokenizer were retained throughout the assignment.
+The final cleaned corpus, baseline inference scripts, evaluation prompts and baseline results remain available in their respective directories for subsequent assignment stages.
 
-A total of 426 source chunks were selected for instruction generation.
+---
 
-Because the AWS EC2 documentation represented a substantial portion of the corpus, document-aware sampling was used to improve representation of smaller technical documents.
+## Part B1 — Instruction Dataset Creation
 
-Three instruction–response pairs were requested per selected chunk.
+The cleaned corpus was converted into a supervised fine-tuning dataset through synthetic generation with Qwen2.5-3B-Instruct, the same base model and tokenizer used throughout the assignment.
 
-The exact synthetic generation prompt is preserved in instruction_data/generation_prompt.txt.
+Instruction generation was performed on the BITS Prayogshala remote lab using an NVIDIA RTX PRO 6000 Blackwell GPU with 96 GB VRAM.
 
-Dataset Format
+The exact generation prompt is stored in `instruction_data/generation_prompt.txt`.
 
-The final dataset is stored in JSONL format.
+### Dataset Generation Methodology
 
-Each record contains:
+Because the EC2 user guide alone contributes approximately 62% of the corpus chunks, a document-aware sampling strategy was used.
 
-* instruction: A technical troubleshooting question.
-* response: An answer intended to be grounded in the corresponding source material.
+A total of 426 chunks were selected, including every usable chunk from the smaller Cisco, Microsoft and Ubuntu documents and a capped, troubleshooting-weighted sample from the three large guides.
 
-The final dataset is available in instruction_dataset.jsonl.
+Three instruction–response pairs were requested per chunk, and every generated pair was passed through rule-based quality filters.
 
-Quality Filtering
+### Quality Filtering
 
-Filter	Rule	Rejected
-Groundedness	Minimum 60% content-word overlap with source	304
-Response length	Between 12 and 300 words	78
-Meta-references	Remove references to the supplied excerpt	9
-Near-duplicate instructions	TF-IDF cosine similarity ≥ 0.85	4
-Exact duplicates	Identical normalized instructions	1
-Evaluation leakage	Similarity ≥ 0.50 to evaluation prompts	0
-Invalid JSON	Unparseable generated chunks	3 chunks
+| Filter | Rule | Rejected |
+|---|---|---|
+| Groundedness | At least 60% of the response’s content words must appear in the source chunk | 304 |
+| Response length | 12–300 words | 78 |
+| Meta-references | No references to “the excerpt” or “the text” | 9 |
+| Near-duplicates | TF-IDF cosine similarity ≥ 0.85 between instructions | 4 |
+| Exact duplicates | Identical normalized instruction | 1 |
+| Evaluation leakage | TF-IDF cosine similarity ≥ 0.50 to the three domain prompts | 0 |
+| Unparseable output | Invalid JSON | 3 chunks |
 
-Dataset Statistics
+### Dataset Statistics
 
-Metric	Value
-Selected source chunks	426
-Raw generated pairs	1,104
-Accepted pairs	708
-Rejected pairs	396
-Acceptance rate	64.1%
-Training examples	566
-Evaluation examples	142
-Training proportion	Approximately 80%
-Evaluation proportion	Approximately 20%
-Random seed	42
-Average tokens per example	128.6
-Maximum tokens per example	403
-Source document coverage	11 of 11
+| Statistic | Value |
+|---|---|
+| Selected source chunks | 426 |
+| Raw pairs generated | 1,104 |
+| Accepted pairs | 708 |
+| Rejected pairs | 396 |
+| Acceptance rate | 64.1% |
+| Training examples | 566 |
+| Evaluation examples | 142 |
+| Train/evaluation split | 80:20 |
+| Random seed | 42 |
+| Mean tokens per example with chat template | 128.6 |
+| Maximum tokens per example | 403 |
+| Source documents represented | 11 of 11 |
 
-Evaluation Topic Representation
+### Evaluation Topic Coverage
 
-Domain	Supporting Instruction Pairs
-Networking	44
-Ubuntu NTFS	12
-AWS EC2	303
+| Domain | Supporting Instruction Pairs |
+|---|---|
+| Networking | 44 |
+| Ubuntu NTFS | 12 |
+| AWS EC2 | 303 |
 
-Dataset Size Justification
+### Observations
 
-The dataset contains 708 accepted examples, providing a manageable supervised fine-tuning workload for a three-billion-parameter model.
+The groundedness filter rejected the largest number of generated instruction pairs, demonstrating the importance of quality screening during synthetic dataset generation.
 
-The average sequence length of 128.6 tokens is substantially below the configured maximum training sequence length of 512 tokens.
+Manual inspection found a mixture of strong, grounded troubleshooting procedures and weaker pairs that were short, partial or mismatched to their questions.
 
-The dataset therefore supports efficient training while preserving sufficient space for longer troubleshooting procedures.
+This represents a limitation of using a 3B instruction generator with a lexical groundedness check. Lexical overlap does not guarantee factual correctness or semantic consistency.
 
-Detailed Inference
+The dataset also demonstrates an imbalance toward AWS EC2 troubleshooting. Improved document balancing, expert validation and semantic groundedness assessment could strengthen future versions of the dataset.
 
-The groundedness filter rejected the largest number of instruction pairs, demonstrating that synthetic instruction generation can produce responses that are insufficiently supported by source documentation.
+### Supporting Files
 
-The final acceptance rate of 64.1% indicates the importance of automated quality filtering.
+* `build_instruction_dataset.py`
+* `instruction_dataset.jsonl`
+* `instruction_data/` — Training/evaluation split, statistics, raw generations, generation prompt and rejected pairs.
+* `Part_B1_Instruction_Dataset.ipynb`
+* `Part_B1_Instruction_Dataset.html`
 
-However, lexical overlap is not equivalent to factual correctness. A response may contain source terminology while presenting incorrect reasoning.
+---
 
-The distribution of evaluation-topic examples also indicates an imbalance toward AWS EC2 troubleshooting.
+## Part B2 — QLoRA Fine-Tuning
 
-Improved document balancing and expert validation could strengthen future versions of the dataset.
+Qwen2.5-3B-Instruct was loaded in 4-bit NF4 with double quantization and BF16 computation and fine-tuned using Adapter C — High Capacity.
 
-Supporting files:
+The training data uses the same prompt format as the baseline, consisting of the Qwen chat template without a system prompt.
 
-* build_instruction_dataset.py
-* instruction_dataset.jsonl
-* instruction_data/
-* Part_B1_Instruction_Dataset.ipynb
+Loss is computed only on response tokens.
 
-⸻
+### Training Configuration
 
-Part B2 — QLoRA Instruction Fine-Tuning
+| Hyperparameter | Value |
+|---|---|
+| Adapter | C — High Capacity |
+| LoRA rank | 32 |
+| LoRA alpha | 32 |
+| LoRA dropout | 0.05 |
+| Target modules | q_proj, v_proj, o_proj |
+| Trainable parameters | 12.09M |
+| Trainable parameter percentage | 0.39% of approximately 3.09B |
+| Batch size | 16 |
+| Learning rate | 2e-4 |
+| Learning rate scheduler | Cosine |
+| Warm-up steps | 5 |
+| Epochs | 3 |
+| Maximum sequence length | 512 |
+| Optimizer | Paged AdamW 8-bit |
+| Quantization | 4-bit NF4 |
+| Double quantization | Enabled |
+| Compute precision | BF16 |
+| Training duration | Approximately 44 seconds |
 
-Methodology
+### Adapter Selection Justification
 
-Quantized Low-Rank Adaptation enables efficient fine-tuning by loading the base model in a low-precision representation and training a comparatively small number of additional adapter parameters.
+Adapter C was selected to provide greater adaptation capacity for technical terminology, structured troubleshooting procedures and domain-specific response patterns while retaining the computational benefits of parameter-efficient fine-tuning.
 
-The original model weights remain frozen while low-rank matrices learn task-specific adaptations.
+Only one adapter configuration was trained, as required by the assignment. Comparative superiority over the alternative adapter configurations was not experimentally established.
 
-The implementation uses 4-bit NormalFloat quantization with BF16 computation.
+### Training Results
 
-Adapter Selection
+| Metric | Before Fine-Tuning | After Fine-Tuning | Improvement |
+|---|---|---|---|
+| Held-out evaluation loss | 2.4175 | 1.5726 | 34.95% |
+| Perplexity | 11.22 | 4.82 | 57.04% |
 
-Adapter C, the high-capacity configuration, was selected.
+### Epoch-Wise Evaluation Loss
 
-Parameter	Value
-LoRA rank	32
-LoRA alpha	32
-LoRA dropout	0.05
-Target modules	q_proj, v_proj, o_proj
-Trainable parameters	12.09 million
-Trainable parameter percentage	0.39%
+| Epoch | Evaluation Loss |
+|---|---|
+| Before training | 2.4175 |
+| Epoch 1 | 1.615 |
+| Epoch 2 | 1.580 |
+| Epoch 3 | 1.573 |
 
-Technical troubleshooting requires domain terminology, diagnostic reasoning and structured procedural responses.
+Evaluation loss decreased during every measured epoch, providing no observed evidence of overfitting within the three-epoch training run.
 
-Adapter C provides greater adaptation capacity than the lower-rank alternatives while still updating only a small proportion of the model parameters.
+The majority of the improvement occurred during the first epoch, followed by smaller improvements in subsequent epochs.
 
-Only one adapter configuration was trained. Therefore, superiority over Adapters A and B was not experimentally established.
+The reduction in evaluation loss and perplexity demonstrates improved prediction of held-out domain response tokens. However, these metrics do not independently establish improved factual correctness.
 
-Training Hyperparameters
+The trained adapter weights (approximately 48 MB) are included in [`adapters/adapter_C/`](adapters/adapter_C/).
 
-Hyperparameter	Value
-Training examples	566
-Evaluation examples	142
-Batch size	16
-Learning rate	0.0002
-Number of epochs	3
-Maximum sequence length	512
-Learning rate scheduler	Cosine
-Warm-up steps	5
-Optimizer	Paged AdamW 8-bit
-Quantization	4-bit NF4
-Double quantization	Enabled
-Compute precision	BF16
-Loss calculation	Response tokens only
-Training duration	Approximately 44 seconds
+Results: `b2_results/` — Training summary, loss log and loss curves.
 
-Training Results
+---
 
-Metric	Before Fine-Tuning	After Fine-Tuning	Improvement
-Evaluation loss	2.4175	1.5726	34.95%
-Perplexity	11.22	4.82	57.04%
+## Part B3 — Baseline vs Fine-Tuned Evaluation
 
-Epoch-Wise Evaluation Loss
+The base model and the fine-tuned model were evaluated using the same three domain prompts with the baseline settings:
 
-Epoch	Evaluation Loss
-Before training	2.4175
-Epoch 1	1.615
-Epoch 2	1.580
-Epoch 3	1.573
+* BF16 precision configuration.
+* Greedy decoding.
+* max_new_tokens=150.
+* No system prompt.
+* Same model family and tokenizer.
 
-Detailed Inference
+The baseline was rerun on the lab GPU so that inference speed figures could be compared within the same hardware environment.
 
-Evaluation loss decreased consistently across the three training epochs.
+### Comparative Results
 
-The reduction from 2.4175 to 1.5726 indicates that the adapted model became better at predicting held-out domain response tokens.
+| Metric | Baseline | Fine-Tuned (Adapter C) |
+|---|---|---|
+| Stop reason | Token limit ×3 | EOS ×3 |
+| Generated tokens — Networking | 150 | 135 |
+| Generated tokens — Ubuntu NTFS | 150 | 137 |
+| Generated tokens — AWS EC2 | 150 | 122 |
+| Natural response completion | 0/3 | 3/3 |
+| Throughput on lab GPU | Approximately 49 tok/s | Approximately 33 tok/s |
+| Manual rubric total | 47/75 | 47/75 |
 
-Perplexity decreased by approximately 57%, demonstrating improved modeling of the evaluation dataset.
+### Qualitative Observations
 
-The majority of the loss reduction occurred during the first epoch, followed by smaller improvements in subsequent epochs.
+Fine-tuning changed how the model answers more than what it knows.
 
-The observed evaluation loss did not increase during training, providing no evidence of overfitting within the three measured epochs.
+Every adapted answer became a complete, concise numbered procedure. Both factual errors identified in the baseline evaluation disappeared: power cycling described as a factory reset and ntfs-3g described as a kernel module.
 
-However, improved evaluation loss does not necessarily establish improved factual correctness. Qualitative evaluation remains essential.
+Cisco IOS terminology from the corpus also appeared in the adapted responses.
 
-Results: b2_results/.
+However, the adapter introduced new inaccuracies, including an invalid IOS interface name and an incorrect use of a command in the Ubuntu troubleshooting response. The adapted AWS EC2 response also lost breadth by omitting network ACL checks.
 
-⸻
+Consequently, the overall manual rubric score remained unchanged at 47/75.
 
-Part B3 — Baseline vs Fine-Tuned Model Evaluation
+The unmerged LoRA adapter introduced additional inference overhead, with lower measured generation throughput compared with the baseline.
 
-Evaluation Methodology
+These findings demonstrate that improved evaluation loss, response structure and natural completion do not necessarily translate into improved overall factual accuracy.
 
-The baseline and fine-tuned models were evaluated using the same three domain prompts.
+Higher-quality training pairs, stronger factual validation and a larger evaluation set would be needed to improve and measure technical coverage.
 
-The evaluation retained the same base model family, tokenizer, greedy decoding strategy, maximum generation limit of 150 tokens and user-only prompt formatting without a system prompt.
+Results: `b3_results/` — Baseline and adapter outputs in CSV and JSON formats.
 
-The baseline was rerun on the Part B lab GPU to support a meaningful throughput comparison.
+---
 
-Comparative Results
+## Part C — Inference Optimization & Production Metrics
 
-Metric	Baseline	Fine-Tuned Model
-Networking generated tokens	150	135
-Ubuntu generated tokens	150	137
-AWS EC2 generated tokens	150	122
-Natural response completion	0/3	3/3
-Throughput	Approximately 49 tokens/s	Approximately 33 tokens/s
-Manual evaluation score	47/75	47/75
+Part C is implemented in `Part_C_Inference_Optimization.ipynb` and `part_c_benchmark.py`.
 
-Qualitative Comparison
+It reuses the pinned Qwen2.5-3B-Instruct checkpoint and tokenizer, the three prompts in `domain_prompts.json`, and user-only chat formatting.
 
-Evaluation Dimension	Baseline	Fine-Tuned Model
-Response structure	General troubleshooting instructions	More concise numbered procedures
-Response termination	Reached token limit	Natural end-of-sequence completion
-Domain terminology	General terminology	Increased use of domain terminology
-Networking accuracy	Incorrect power-cycle interpretation	Corrected original error but introduced an invalid interface name
-Ubuntu accuracy	Incorrect ntfs-3g description	Corrected original error and provided mounting and verification commands, but repeated installation advice and omitted diagnostic steps
-AWS EC2 coverage	Included network ACL checks	Omitted network ACL checks
-Overall rubric score	47/75	47/75
+The experiments were conducted using a CUDA-enabled environment with an NVIDIA Tesla T4 GPU and 15 GB of available GPU memory.
 
-Detailed Inference
+The evaluation focuses on decoding strategies, speculative decoding, quantization, generation latency, inference throughput, GPU memory utilization and estimated production cost.
 
-The fine-tuned model demonstrated improvements in response organization and natural completion.
+### Experimental Configuration
 
-All three adapted responses terminated before reaching the maximum generation limit, whereas all baseline responses reached the limit.
+| Parameter | Configuration |
+|---|---|
+| Target model | Qwen/Qwen2.5-3B-Instruct |
+| Draft model | Qwen/Qwen2.5-0.5B-Instruct |
+| GPU | NVIDIA Tesla T4 |
+| Available GPU memory | 15 GB |
+| Model-loading precision | BF16 |
+| Quantization | 4-bit NF4 |
+| NF4 compute dtype | BF16 |
+| Native BF16 acceleration | Unavailable |
+| Maximum new tokens | 150 |
+| Random seed | 42 |
+| Selected decoding strategy | Greedy |
+| GPU reference hourly rate | ₹3.50 |
 
-The original factual errors concerning power cycling and ntfs-3g were corrected.
+The benchmark configures the models to load in BF16 as specified in the assignment. The measured baseline peak GPU memory utilization of 6.194 GB is consistent with the expected footprint of approximately 3.09 billion parameters represented using 16-bit weights.
 
-However, the adapted model introduced new technical inaccuracies and reduced the breadth of the AWS EC2 response.
+The Tesla T4 does not provide native BF16 acceleration. Consequently, alternative numerical execution paths may be used by the underlying libraries, potentially influencing measured inference performance.
 
-The unchanged manual evaluation score demonstrates that improved language modeling metrics and response presentation do not necessarily translate into improved overall factual accuracy.
+---
 
-The unmerged LoRA adapter also introduced additional inference overhead, reducing measured generation throughput.
+## Part C1 — Decoding Strategies and Sampling
 
-Future improvements should focus on higher-quality instruction examples, stronger factual validation and a larger evaluation dataset.
+### Methodology
 
-Results: b3_results/.
+The script generates up to 150 new tokens for each of the three Part A prompts using seven decoding configurations.
 
-⸻
+| Strategy | Configuration |
+|---|---|
+| Greedy decoding | Deterministic highest-probability token selection |
+| Beam search | 4 beams |
+| Top-K sampling | k=50 |
+| Top-P sampling | p=0.9 |
+| Temperature sampling | temperature=0.2 |
+| Temperature sampling | temperature=0.7 |
+| Temperature sampling | temperature=1.2 |
 
-Part C — Inference Optimization and Production Metrics
+Sampling uses a fixed random seed of 42.
 
-Part C evaluates the computational and qualitative trade-offs associated with different inference configurations.
+The three fixed domain prompts produce a total of 21 generation runs across the seven configurations.
 
-The same Qwen2.5-3B-Instruct base model is retained throughout the mandatory experiments.
+### Measured Throughput
 
-The experiments were conducted in a CUDA-enabled GPU environment using an NVIDIA Tesla T4 with 15 GiB of available VRAM.
+| Domain | Greedy | Beam Search | Top-K | Top-P | Temp 0.2 | Temp 0.7 | Temp 1.2 |
+|---|---|---|---|---|---|---|---|
+| Networking | 17.43 | 5.94 | 16.99 | 17.59 | 17.56 | 17.29 | 17.58 |
+| Ubuntu NTFS | 18.53 | 5.70 | 18.90 | 19.03 | 19.21 | 19.11 | 17.91 |
+| AWS EC2 | 17.09 | 5.48 | 17.71 | 17.67 | 17.57 | 17.44 | 17.13 |
 
-The implementation is available in:
+All throughput values are expressed in tokens per second.
 
-* Part_C_Inference_Optimization.ipynb
-* part_c_benchmark.py
-* part_c_prompts_10.json
+### Average Throughput Comparison
 
-Experimental Configuration
+| Decoding Strategy | Mean Throughput (tokens/s) |
+|---|---|
+| Greedy | 17.68 |
+| Beam Search | 5.71 |
+| Top-K | 17.87 |
+| Top-P | 18.10 |
+| Temperature 0.2 | 18.11 |
+| Temperature 0.7 | 17.95 |
+| Temperature 1.2 | 17.54 |
 
-Parameter	Value
-Target model	Qwen/Qwen2.5-3B-Instruct
-Draft model	Qwen/Qwen2.5-0.5B-Instruct
-GPU	NVIDIA Tesla T4
-Available VRAM	15 GiB
-Model-loading dtype	torch.bfloat16
-NF4 compute dtype	torch.bfloat16
-Native BF16 support	Unavailable
-Maximum new tokens	150
-Random seed	42
-Selected decoding strategy	Greedy
-GPU reference hourly rate	₹3.50
-Total benchmark generations	57
+The throughput values are recovered from saved benchmark outputs and are subject to rounding.
 
-Models were configured to load in BF16 as specified in the assignment.
+All 21 generated responses reached the configured 150-token generation limit, indicating that response truncation remains a potential limitation.
 
-The measured baseline peak VRAM of approximately 6.19 GB is consistent with 16-bit model weights.
+### Qualitative Observations
 
-The Tesla T4 does not provide native BF16 acceleration. BF16 computation therefore depends on alternative execution paths provided by the underlying libraries, which may influence absolute throughput.
+Greedy decoding was selected for consistency and reproducibility rather than superior factual accuracy.
 
-FP16 would be a natural alternative to evaluate for a production deployment targeting T4 hardware.
+Although temperature 0.2 and Top-P sampling achieved marginally higher throughput, greedy decoding provides deterministic token selection, which is desirable for technical customer support applications.
 
-Performance comparisons are restricted to the completed T4 experiments. Measurements from Parts A and B on different hardware are not used to calculate Part C speedups.
+Qualitative evaluation identified factual limitations across decoding strategies.
 
-⸻
+For example, greedy decoding incorrectly described ntfs-3g as a kernel module, while temperature 1.2 suggested formatting the NTFS partition. Such recommendations can have significant operational consequences and require technical validation before use.
 
-Part C1 — Decoding Strategies and Sampling
+Beam search introduced substantial computational overhead without establishing a corresponding improvement in response quality.
 
-Experimental Methodology
+### Decoding Strategy Selection and Analysis
 
-Seven decoding configurations were evaluated using the same three domain prompts.
+Greedy decoding was selected because consistent and reproducible responses are important for technical customer support. Its average throughput of 17.68 tokens per second was comparable to Top-P sampling at 18.10 and temperature 0.2 at 18.11 tokens per second. Beam search achieved only 5.71 tokens per second, introducing considerable computational overhead. However, deterministic decoding did not guarantee factual accuracy: the Ubuntu response incorrectly described ntfs-3g as a kernel module, while temperature 1.2 suggested formatting the NTFS partition. All strategies reached the 150-token generation limit. Therefore, greedy decoding provides a practical efficiency and consistency trade-off, but technical validation remains essential.
 
-Strategy	Configuration
-Greedy	Highest-probability token selection
-Beam search	4 beams
-Top-K sampling	k=50
-Top-P sampling	p=0.9
-Temperature sampling	temperature=0.2
-Temperature sampling	temperature=0.7
-Temperature sampling	temperature=1.2
+---
 
-The maximum number of generated tokens was fixed at 150.
+## Part C2 — Speculative Decoding
 
-A total of 21 generation runs were completed.
+### Methodology
 
-The experiment recorded generated responses, generated token counts, latency and tokens per second.
+Speculative decoding was evaluated using the BF16 Qwen2.5-3B-Instruct target model and the smaller Qwen2.5-0.5B-Instruct draft model.
 
-Decoding Strategy Comparison
+The draft model belongs to the same model family and was selected to reduce the computational cost of proposing candidate tokens while supporting compatible tokenization.
 
-Throughput in tokens per second:
+Standard autoregressive generation and speculative decoding were benchmarked using the same three domain-specific prompts.
 
-Prompt	Greedy	Beam (4)	Top-K	Top-P	T 0.2	T 0.7	T 1.2
-Networking	17.43	5.94	16.99	17.59	17.56	17.29	17.58
-Ubuntu NTFS	18.53	5.70	18.90	19.03	19.21	19.11	17.91
-AWS EC2	17.09	5.48	17.71	17.67	17.57	17.44	17.13
+Both target and draft models must fit in GPU memory simultaneously.
 
-Performance and Quality Comparison
+Transformers assisted generation does not support beam search in the current implementation. Therefore, greedy decoding or a compatible sampling strategy is required for speculative inference.
 
-Strategy	Average Latency (s)	Average Throughput (tokens/s)	Quality Observations
-Greedy	8.49	17.68	Deterministic; strong EC2 answer; repeats ntfs-3g kernel-module error
-Beam search (4)	26.30	5.71	Correctly treats ntfs-3g as a package; substantially slower
-Top-K (50)	8.41	17.87	Mostly correct; confused disk tooling on NTFS
-Top-P (0.9)	8.30	18.10	Mostly correct; separates power cycling from resetting
-Temperature 0.2	8.30	18.11	Similar to greedy; incorrectly associates NACLs with an ENI
-Temperature 0.7	8.38	17.94	Varied and mostly correct; recommends an early factory reset
-Temperature 1.2	8.56	17.54	Unsafe formatting recommendation and invented tools or rules
+### Benchmark Results
 
-Per-Prompt Qualitative Findings
+| Domain | Standard Latency (s) | Speculative Latency (s) | Standard Throughput (tok/s) | Speculative Throughput (tok/s) |
+|---|---|---|---|---|
+| Networking | 8.30 | 18.31 | 18.06 | 8.19 |
+| Ubuntu NTFS | 8.44 | 13.54 | 17.78 | 11.08 |
+| AWS EC2 | 8.32 | 18.76 | 18.02 | 8.00 |
+| Average | 8.35 | 16.87 | 17.96 | 9.09 |
 
-P1 — Router Troubleshooting
+### Throughput Change
 
-Greedy, temperature 0.2 and temperature 0.7 recommend a factory reset early in the troubleshooting procedure.
+| Domain | Throughput Change |
+|---|---|
+| Networking | −54.64% |
+| Ubuntu NTFS | −37.70% |
+| AWS EC2 | −55.63% |
+| Overall average | Approximately −49% |
 
-Top-K and Top-P correctly describe power cycling and distinguish it from factory resetting.
+### Response Consistency
 
-Beam search provides sensible physical connectivity and firmware checks.
+| Domain | Standard and Speculative Responses Identical |
+|---|---|
+| Networking | No |
+| Ubuntu NTFS | No |
+| AWS EC2 | No |
 
-Temperature 1.2 introduces an unsupported tool named NetClouds.
+### Detailed Observations
 
-None of the seven strategies adequately investigated the recurring 30-minute connectivity pattern, such as a potential DHCP lease-renewal issue.
+Speculative decoding did not provide the expected inference acceleration on the evaluated hardware.
 
-P2 — Ubuntu NTFS Troubleshooting
+Standard autoregressive generation achieved an average throughput of approximately 17.96 tokens per second, compared with 9.09 tokens per second for speculative decoding.
 
-Greedy and temperature 0.2 repeat the Part A error of incorrectly describing ntfs-3g as a kernel module.
+Average generation latency increased from approximately 8.35 seconds to 16.87 seconds.
 
-Beam search correctly treats ntfs-3g as a software package and recommends package verification and installation.
+A possible explanation is that the additional draft-model computation and target-model verification overhead exceeded the computational savings obtained from accepting candidate tokens.
 
-Top-P and temperature 0.7 include partition inspection using lsblk or fdisk -l.
+The relatively small target model and the absence of native BF16 acceleration on the Tesla T4 may also have influenced the measured performance.
 
-Temperature 1.2 recommends mkfs.ntfs, which would format the filesystem and could destroy existing data. This is an unsafe recommendation for recovering access to an existing partition.
+Draft-token acceptance statistics were not available, so the precise cause of the performance degradation could not be established conclusively.
 
-P3 — AWS EC2 Connectivity
+Although greedy speculative decoding is theoretically expected to reproduce standard greedy generation under equivalent numerical conditions, all three generated response pairs differed.
 
-Greedy, Top-P and temperature 0.7 cover security-group inbound rules and network ACLs.
+Differences in numerical precision, attention kernels or batched target-model verification may alter token probability rankings during generation. These are plausible explanations rather than experimentally established causes.
 
-Beam search provides detailed console instructions but does not reach network ACL checks within the 150-token budget.
+No consistent improvement in response quality was established.
 
-Temperature 0.2 incorrectly associates network ACLs with an elastic network interface, whereas network ACLs are associated with subnets.
+Based on the measured results, speculative decoding is not recommended for the evaluated model and hardware configuration.
 
-Temperature 1.2 introduces unsupported rule terminology.
+---
 
-Detailed Analysis and Strategy Selection
+## Part C3 — Quantization and Production Cost
 
-Greedy decoding is recommended for the measured workload because it provides deterministic generation and competitive throughput of 17.68 tokens per second. Its AWS EC2 response covered security-group source IPs and network ACLs within the generation budget. However, greedy decoding incorrectly described ntfs-3g as a kernel module and recommended an early router factory reset. Similar errors occurred at temperature 0.2, suggesting limitations in the base model’s knowledge. Beam search avoided the NTFS terminology error but achieved only 5.71 tokens per second. Temperature 1.2 introduced unsafe formatting advice and invented terminology. Greedy therefore provides a practical efficiency and consistency trade-off, subject to technical validation.
-
-All 21 responses reached the configured 150-token limit, so completeness was assessed within that budget.
-
-The recurrence of the NTFS error across decoding configurations suggests that changing the decoding strategy alone cannot reliably correct knowledge limitations.
-
-Part B3 demonstrated that fine-tuning can remove this particular error, although the adapted model introduced other inaccuracies.
-
-All sampling strategies achieved broadly comparable throughput to greedy decoding. Beam search was materially slower because it maintained four candidate sequences.
-
-⸻
-
-Part C2 — Speculative Decoding
-
-Methodology
-
-Autoregressive language models generate tokens sequentially, which can limit inference throughput.
-
-Speculative decoding introduces a smaller draft model that proposes candidate tokens. The larger target model verifies these candidates and accepts or corrects them.
-
-The technique aims to reduce the number of expensive sequential target-model generation operations.
-
-Model Selection
-
-Component	Configuration
-Target model	Qwen2.5-3B-Instruct
-Draft model	Qwen2.5-0.5B-Instruct
-GPU	NVIDIA Tesla T4
-Available VRAM	15 GiB
-Target precision	BF16
-Decoding strategy	Greedy
-Evaluation prompts	3
-
-Qwen2.5-0.5B-Instruct was selected because it is substantially smaller than the target model and belongs to the same model family.
-
-The draft-assisted runs completed successfully, and both models fitted in the available GPU memory simultaneously.
-
-Speculative Decoding Workflow
-
-Input Prompt
-      ↓
-Draft Model Generates Candidate Tokens
-      ↓
-Target Model Verifies Candidate Tokens
-      ↓
-Accepted Tokens Retained
-      ↓
-Rejected Tokens Corrected
-      ↓
-Generation Continues
-      ↓
-Final Response
-
-Performance Metrics
-
-Speedup = Speculative throughput / Standard throughput
-Latency reduction (%) =
-    (Standard latency - Speculative latency)
-    / Standard latency × 100
-
-Benchmark Results
-
-Prompt	Standard Latency (s)	Speculative Latency (s)	Standard Throughput (tok/s)	Speculative Throughput (tok/s)	Speedup
-Networking	8.304	18.308	18.063	8.193	0.454×
-Ubuntu NTFS	8.437	13.542	17.779	11.077	0.623×
-AWS EC2	8.323	18.759	18.023	7.996	0.444×
-Average	8.35	16.87	17.96	9.09	Approximately 0.51×
-
-Response Quality and Consistency
-
-Standard and speculative greedy responses were not identical for any of the three prompts.
-
-Prompt	Response Comparison
-Networking	Assisted generation prioritizes firmware updates and resetting, whereas plain greedy begins with hardware checks
-Ubuntu NTFS	Both responses retain the same incorrect kernel-module description of ntfs-3g
-AWS EC2	Assisted generation introduces an incorrect relationship between security groups and network ACLs; plain greedy correctly refers to the subnet
-
-Detailed Inference
-
-Mean throughput decreased from 17.96 to 9.09 tokens per second, representing approximately a 49.4% reduction.
-
-Mean latency increased from 8.35 to 16.87 seconds.
-
-Speculative decoding was slower for every evaluated prompt.
-
-With a 3B target and a 0.5B draft, drafting and verification overhead may have outweighed the savings from accepted tokens on the measured single-request workload.
-
-Draft-token acceptance statistics were not recorded, so this explanation was not directly measured.
-
-Although greedy speculative decoding is theoretically expected to reproduce the target model’s output under equivalent numerical conditions, the observed response pairs were not identical.
-
-The divergences are consistent with small numerical differences during batched target-model verification. The absence of native BF16 acceleration on the Tesla T4 may also have influenced token selection. This cause was not isolated experimentally.
-
-Given the lower throughput and absence of a consistent quality improvement, speculative decoding is not recommended for the measured single-request workload on this hardware.
-
-⸻
-
-Part C3 — 4-bit Quantization and Production Cost
-
-NF4 Quantization
+### Quantization Methodology
 
 NormalFloat 4-bit quantization represents model weights using a compact four-bit representation.
 
-NF4 is designed for weight distributions commonly encountered in neural networks.
+NF4 is designed for weight distributions commonly encountered in neural networks and provides substantial reductions in model-weight memory requirements.
 
-The quantization configuration stores quantized weights in four bits while retaining BF16 as the requested compute dtype.
+The quantization configuration retains BF16 as the requested compute dtype.
 
-Quantization Configuration
+| Parameter | Value |
+|---|---|
+| load_in_4bit | True |
+| bnb_4bit_quant_type | nf4 |
+| bnb_4bit_compute_dtype | torch.bfloat16 |
 
-Parameter	Value
-load_in_4bit	True
-bnb_4bit_quant_type	nf4
-bnb_4bit_compute_dtype	torch.bfloat16
-GPU	NVIDIA Tesla T4
+### Benchmark Configurations
 
-Benchmark Configurations
+The selected decoding strategy was benchmarked using ten fixed prompts from `part_c_prompts_10.json`, including the three Part A prompts.
 
-Configuration	Description
-BF16 baseline	Original unquantized base model
-4-bit NF4	Quantized base model
-4-bit NF4 + Speculative Decoding	Quantized target model with draft model
+Three inference configurations were evaluated:
 
-The same ten domain prompts from part_c_prompts_10.json were used across the three configurations.
+1. BF16 unquantized baseline.
+2. 4-bit NF4 quantization.
+3. 4-bit NF4 quantization combined with speculative decoding.
 
-Greedy decoding, selected in Part C1, was used for all three configurations.
+The experiment measured GPU memory utilization, generated token count, inference throughput and estimated production cost.
 
-The experiment completed 30 generations, with ten prompts evaluated for each configuration.
+### Production Cost Calculation
 
-Performance Metrics
+The assignment-specified Tesla T4 reference rate of ₹3.50 per hour was used for production cost estimation.
 
-Throughput = Generated tokens / Generation time
-VRAM reduction (%) =
-    (Baseline VRAM - Optimized VRAM)
-    / Baseline VRAM × 100
+`Throughput = Generated tokens / Generation time`
 
-Production Cost Calculation
-
-The assignment specifies a Tesla T4 reference hourly rate of ₹3.50.
-
-Cost per 1 million tokens =
-    (1,000,000 / Throughput)
-    × (Hourly rate / 3,600)
+`Cost per million tokens = (1,000,000 / Throughput) × (Hourly GPU rate / 3,600)`
 
 For the Tesla T4:
 
-Cost per 1 million tokens = 972.22 / Throughput
+`Cost per million tokens = 972.2222 / Throughput`
 
-The final cost estimates use the T4 reference rate of ₹3.50 per hour.
+The calculated costs represent estimated GPU generation costs under the assignment’s reference pricing assumptions.
 
-The initial benchmark cost calculation used the A100 reference rate of ₹12 per hour. These estimates were subsequently corrected to the applicable T4 rate without changing the measured throughput.
+They do not represent actual cloud billing and exclude infrastructure, networking, idle capacity and operational overhead.
 
-The resulting costs represent estimated generation costs under the assignment’s GPU pricing assumptions. They exclude additional infrastructure, networking, idle capacity and operational expenses.
+### Production Benchmark Results
 
-Production Benchmark Results
+| Configuration | Peak VRAM (GB) | Throughput (tokens/s) | Cost per 1M Tokens (INR) |
+|---|---|---|---|
+| BF16 baseline | 6.194 | 18.465 | 52.652 |
+| 4-bit NF4 | 2.255 | 13.574 | 71.624 |
+| NF4 + Speculative Decoding | 3.293 | 9.729 | 99.932 |
 
-Configuration	Peak VRAM (GB)	Throughput (tokens/s)	Cost per 1M Tokens (₹)
-BF16 baseline	6.194	18.465	52.652
-4-bit NF4	2.255	13.574	71.624
-4-bit NF4 + Speculative	3.293	9.729	99.932
+### Comparison Against BF16 Baseline
 
-Generation Time Comparison
+| Metric | 4-bit NF4 | NF4 + Speculative |
+|---|---|---|
+| Peak VRAM reduction | 63.59% | 46.84% |
+| Throughput reduction | 26.49% | 47.31% |
+| Estimated production cost increase | 36.03% | 89.80% |
 
-Configuration	Generated Tokens	Total Generation Time (s)
-BF16 baseline	1,500	81.234
-4-bit NF4	1,500	110.505
-4-bit NF4 + Speculative	1,500	154.180
+### Detailed Observations
 
-Comparison Against BF16 Baseline
+Standalone NF4 quantization reduced peak GPU memory utilization from 6.194 GB to 2.255 GB, representing a memory saving of approximately 63.59%.
 
-Metric	4-bit NF4	NF4 + Speculative
-Peak VRAM reduction	63.59%	46.84%
-Throughput reduction	26.49%	47.31%
-Estimated generation cost increase	36.03%	89.80%
+However, the improvement in memory efficiency did not translate into faster inference.
 
-Detailed Inference
+Throughput decreased from 18.465 to 13.574 tokens per second, while the estimated cost per million tokens increased from ₹52.652 to ₹71.624.
 
-Standalone NF4 reduced peak GPU memory utilization by approximately 63.59%, decreasing from 6.194 GB to 2.255 GB.
+Combining NF4 quantization with speculative decoding further reduced throughput to 9.729 tokens per second and increased peak GPU memory consumption to 3.293 GB compared with standalone NF4.
 
-However, throughput decreased by 26.49%, and estimated generation cost increased by 36.03%.
+The resulting estimated production cost was ₹99.932 per million tokens.
 
-NF4 combined with speculative decoding reduced memory utilization by 46.84% relative to the baseline, but throughput decreased by 47.31% and estimated generation cost increased by 89.80%.
+These results demonstrate that quantization primarily provides memory-efficiency benefits and does not necessarily improve inference throughput or reduce operational cost.
 
-On this relatively small model and single-request workload, weight dequantization and draft-token verification overhead are plausible contributors to the observed performance degradation. These overheads were not measured separately.
+Quantization and dequantization overhead, additional draft-model computation and hardware-specific numerical execution paths may have contributed to the observed performance differences.
 
-The results demonstrate that reduced model memory requirements do not necessarily translate into higher inference throughput or lower generation costs.
+The results should not be generalized to GPUs with native BF16 acceleration without additional controlled benchmarking.
 
-Production Deployment Recommendation
+### Production Deployment Recommendation
 
-The unquantized BF16 baseline with greedy decoding is recommended for the measured workload because it achieved the highest throughput of 18.465 tokens per second and the lowest estimated cost of ₹52.652 per million tokens.
+The unquantized BF16 baseline is recommended for the evaluated single-request workload because it achieved the highest measured throughput of 18.465 tokens per second and the lowest estimated generation cost of ₹52.652 per million tokens.
 
-Standalone NF4 quantization is an alternative when GPU memory is constrained, requiring only 2.255 GB of peak GPU memory.
+Standalone NF4 quantization is a suitable alternative for memory-constrained deployments where reduced GPU memory utilization is more important than maximum single-request throughput.
 
-Speculative decoding is not recommended for the evaluated hardware and model configuration because it reduced throughput, increased latency and provided no consistent response-quality improvement.
+Speculative decoding is not recommended for the evaluated model and hardware configuration because it increased generation latency and estimated production cost.
 
-The recommendation is specific to the measured single-request workload. Concurrent serving, larger models and GPUs with native BF16 acceleration may produce different optimization trade-offs.
+For a production deployment targeting the Tesla T4, FP16 would be a natural alternative to evaluate because the GPU does not provide native BF16 acceleration.
 
-For production deployment on T4 hardware, FP16 should be evaluated separately because native BF16 acceleration is unavailable.
+A separate controlled BF16-versus-FP16 benchmark would be required to establish the corresponding performance and quality differences.
 
-⸻
+### Result Provenance
 
-Part C Result Provenance
+The checked-in files under `part_c_results/recovered/` were reconstructed from saved notebook and runtime outputs because the original runtime result files were unavailable.
 
-The checked-in benchmark evidence is available under part_c_results/recovered/.
+The recovered evidence includes:
 
-These files were reconstructed from saved notebook and runtime outputs because the original runtime result files were unavailable.
+* C1 generated responses and rounded throughput measurements. Original per-run latency records were not recovered.
+* C2 paired responses and performance measurements.
+* C3 aggregate memory, throughput and production cost comparisons.
+* One recovered C3 response sample whose original prompt association is unknown.
 
-Experiment	Available Evidence
-C1	Recovered generated responses and rounded throughput measurements
-C2	Paired standard and speculative responses with performance measurements
-C3	Aggregate GPU memory, throughput and cost comparison
-C3 response sample	One recovered response with unknown prompt association
+The recovered C3 sample should not be treated as a complete per-prompt quantization result.
 
-The original C1 per-run latency records, complete C3 per-prompt results and original runtime metadata were not fully recovered.
+The recovered results are maintained separately to distinguish reconstructed experimental evidence from original raw benchmark outputs.
 
-The recovered evidence is maintained separately to distinguish reconstructed results from original raw benchmark outputs.
+Recovered files are available under:
 
+```
 part_c_results/
 └── recovered/
-    └── part_c_recovery/
-        ├── README.md
-        ├── decoding_recovered.csv
-        ├── decoding_recovered.jsonl
-        ├── speculative_recovered.csv
-        ├── speculative_recovered.jsonl
-        ├── cost_summary_recovered.csv
-        ├── cost_summary_recovered.jsonl
-        └── quantization_unmapped_sample.json
+    ├── README.md
+    ├── decoding_recovered.csv
+    ├── decoding_recovered.jsonl
+    ├── speculative_recovered.csv
+    ├── speculative_recovered.jsonl
+    ├── cost_summary_recovered.csv
+    ├── cost_summary_recovered.jsonl
+    └── quantization_unmapped_sample.json
+```
 
-The detailed experimental analysis is documented in Sections 10–12 of Report.pdf.
+A fresh execution of the benchmark script generates complete result files:
 
-Running Part C
-
-Use a CUDA-enabled GPU environment with sufficient CPU RAM, GPU memory and disk storage.
-
-Install the compatible dependencies listed in requirements.txt.
-
-The notebook provides the experimental configuration, benchmark execution and result comparison sections.
-
-Alternatively, execute the benchmark script directly from the repository root.
-
-C1 — Decoding Strategies
-
-python3 part_c_benchmark.py \
-    --stage decoding \
-    --hourly-rate 3.5 \
-    --allow-download
-
-C2 — Speculative Decoding
-
-python3 part_c_benchmark.py \
-    --stage speculative \
-    --best-strategy greedy \
-    --hourly-rate 3.5 \
-    --allow-download
-
-C3 — Quantization and Production Cost
-
-python3 part_c_benchmark.py \
-    --stage quantization \
-    --best-strategy greedy \
-    --hourly-rate 3.5 \
-    --allow-download
-
-The --allow-download option permits downloading the target or draft checkpoint when it is not already cached.
-
-The hourly rate should be selected according to the GPU used for the experiment.
-
-A fresh execution generates the following benchmark artifacts:
-
+```
 part_c_results/
 ├── decoding_results.jsonl
 ├── decoding_results.csv
@@ -931,190 +727,227 @@ part_c_results/
 ├── cost_summary.csv
 ├── cost_summary.md
 └── run_metadata.json
+```
+
+### Running Part C
+
+Use a CUDA-enabled GPU environment with sufficient CPU RAM, GPU memory and disk storage.
+
+The notebook contains environment configuration, benchmark execution and result comparison sections.
+
+Alternatively, execute the benchmark script directly from the repository root.
+
+The --allow-download option permits downloading the target or draft model checkpoint if it is not already cached.
+
+### C1 — Decoding Strategies
+
+```bash
+python3 part_c_benchmark.py \
+    --stage decoding \
+    --hourly-rate 3.5 \
+    --allow-download
+```
+
+Review the generated responses and select a suitable decoding strategy before executing the remaining experiments.
+
+### C2 — Speculative Decoding
+
+```bash
+python3 part_c_benchmark.py \
+    --stage speculative \
+    --best-strategy greedy \
+    --hourly-rate 3.5 \
+    --allow-download
+```
+
+### C3 — Quantization and Production Cost
+
+```bash
+python3 part_c_benchmark.py \
+    --stage quantization \
+    --best-strategy greedy \
+    --hourly-rate 3.5 \
+    --allow-download
+```
+
+The hourly rate of ₹3.50 corresponds to the assignment’s Tesla T4 reference pricing. For other GPU configurations, use the applicable assignment-specified hourly rate.
+
+Execute C1 first and select the decoding strategy based on measured performance and qualitative response analysis before proceeding with C2 and C3.
 
 Export the executed notebook with visible outputs using:
 
+```bash
 jupyter nbconvert --to html Part_C_Inference_Optimization.ipynb
+```
 
-⸻
+---
 
-Experimental Environment
+## Experimental Environment
 
-Different computational environments were used across the assignment stages.
+Different hardware environments were used across the assignment stages.
 
-Component	Part A	Part B	Part C
-Hardware	Apple M4	NVIDIA RTX PRO 6000 Blackwell	NVIDIA Tesla T4
-Available memory	16 GB unified memory	96 GB VRAM	15 GiB VRAM
-Acceleration	Apple MPS	CUDA	CUDA
-Base model	Qwen2.5-3B-Instruct	Qwen2.5-3B-Instruct	Qwen2.5-3B-Instruct
-Precision	BF16	NF4 with BF16 computation	BF16 / NF4 with BF16 compute
+| Component | Part A | Parts B1–B3 | Part C |
+|---|---|---|---|
+| Hardware | Apple MacBook Air M4 | NVIDIA RTX PRO 6000 Blackwell | NVIDIA Tesla T4 |
+| Available memory | 16 GB unified memory | 96 GB VRAM | 15 GB VRAM |
+| Acceleration | Apple MPS | NVIDIA CUDA | NVIDIA CUDA |
+| Model | Qwen2.5-3B-Instruct | Qwen2.5-3B-Instruct | Qwen2.5-3B-Instruct |
+| Precision configuration | BF16 | NF4 with BF16 compute | BF16 and NF4 |
 
 Parts B1–B3 were executed in the BITS Prayogshala remote lab using Kubeflow.
 
-Part C benchmarks were executed in a CUDA-enabled GPU environment.
+Part C inference optimization experiments used a CUDA-enabled environment with an NVIDIA Tesla T4 GPU.
 
-Part C Software Environment
+### Software Configuration
 
-Component	Version
-Python	Not recorded in the final report
-PyTorch	2.14.1+cu130
-Transformers	5.26.0 — installation pin
-Accelerate	Not recorded
-BitsAndBytes	0.50.2 — installation pin
-PEFT	Not used in mandatory Part C experiments
-Hugging Face Hub	2.8.0 — installation log
-NVIDIA Driver	580.82.07
-Driver-reported CUDA compatibility	13.0
-GPU reference hourly rate	₹3.50
+| Component | Parts B1–B3 | Part C |
+|---|---|---|
+| PyTorch | 2.15.0 | 2.14.1+cu130 |
+| CUDA | 13.2 | 13.0 |
+| Transformers | 5.26.0 | 5.26.0 |
+| PEFT | 0.22.0 | Not independently recorded |
+| BitsAndBytes | 0.50.2 | 0.50.2 |
+| Native BF16 support | Available | Unavailable |
 
-The final Part C benchmark uses dtype=torch.bfloat16 and use_kernels=False.
+The Part C software versions reflect the recorded environment and dependency configuration available in the project documentation.
 
-The Tesla T4 does not provide native BF16 acceleration. This hardware limitation must be considered when interpreting the measured throughput.
+The Part C benchmark retains BF16 model-loading settings and uses use_kernels=False.
 
-Performance comparisons across different hardware environments are not used to establish Part C optimization speedups.
+The absence of native BF16 acceleration on the Tesla T4 is documented as a hardware limitation when interpreting measured inference performance.
 
-⸻
+Performance measurements obtained from different hardware environments should not be directly compared to establish optimization speedups.
 
-Technical Challenges and Resolutions
+See `requirements.txt` for dependency configuration.
 
-Several practical engineering challenges were encountered during implementation and earlier GPU execution attempts.
+---
 
-Challenge	Root Cause	Resolution
-Missing PyTorch	Required package unavailable in base environment	Installed CUDA-compatible PyTorch
-Missing Transformers	Incomplete dependency installation	Installed compatible Transformers version
-Dependency conflicts	Incompatible Hugging Face and platform dependencies	Created isolated Python environments during earlier attempts
-Incorrect notebook kernel	Notebook used a different Python interpreter	Verified and configured the appropriate interpreter
-Insufficient disk space	Model downloads targeted limited home storage	Redirected model cache to storage with sufficient capacity
-Unsupported dtype argument	Older Transformers API	Used torch_dtype in the earlier Transformers 4.51.3 environment
-Unsupported use_kernels argument	Older Transformers API	Removed the unsupported parameter in the earlier environment
-Deprecated cache configuration	Legacy Transformers cache variables	Configured Hugging Face cache environment variables
-Limited container RAM	Approximately 1.2 GiB container memory limit	Investigated resource allocation and revised execution configuration
-GPU scheduling restrictions	Namespace quota and accelerator availability	Used an available CUDA-enabled execution environment
-Limited session duration	Remote execution session expiration	Stage-wise execution and preservation of available results
-Missing original benchmark artifacts	Runtime files were not retained	Reconstructed available evidence from saved notebook outputs
-Incorrect initial GPU hourly rate	A100 pricing applied to T4 measurements	Recalculated costs using ₹3.50/hour
+## Technical Challenges and Resolutions
 
-The earlier A100 execution attempts used Transformers 4.51.3 and required compatibility changes.
+Several infrastructure and software compatibility challenges were encountered during the assignment.
 
-The final T4 benchmark used the newer Transformers 5.26.0 configuration with the original dtype and use_kernels=False arguments.
+| Challenge | Resolution |
+|---|---|
+| GPU resource scheduling restrictions | Revised resource allocation and selected an available CUDA-enabled execution environment |
+| Limited container CPU RAM | Identified container memory limits using Kubernetes cgroup statistics |
+| Insufficient persistent disk space | Redirected model downloads and package caches to storage with sufficient capacity |
+| Python dependency conflicts | Used compatible package configurations and isolated environments during earlier execution attempts |
+| Temporary environment resets | Recreated dependencies and retained assignment artifacts separately |
+| Incorrect Jupyter kernel selection | Verified the active Python interpreter and execution environment |
+| Transformers API compatibility | Aligned model-loading parameters with the installed Transformers version |
+| BitsAndBytes CUDA compatibility | Selected compatible quantization dependencies and verified GPU quantization functionality |
+| Missing original runtime outputs | Recovered available experimental evidence from saved notebook outputs |
+| GPU-specific production pricing | Recalculated estimated costs using the Tesla T4 reference rate of ₹3.50/hour |
 
-These challenges highlight the importance of resource monitoring, dependency compatibility, environment reproducibility and persistent benchmark artifact storage.
+These challenges highlight the importance of environment reproducibility, resource monitoring, dependency compatibility and persistent benchmark artifact storage when developing production-oriented LLM applications.
 
-⸻
+---
 
-Limitations
+## Limitations
 
-* The corpus is restricted to eleven technical documents.
-* Networking and Ubuntu troubleshooting have fewer supporting instruction examples than AWS EC2.
-* Synthetic instruction generation can introduce inaccurate or incomplete responses.
+* The domain corpus is restricted to eleven technical documents.
+* Instruction dataset coverage is imbalanced toward AWS EC2 troubleshooting.
 * Lexical groundedness filtering does not guarantee factual correctness.
-* Only three prompts were used for baseline and adapter evaluation.
-* Only one LoRA adapter configuration was trained.
-* The manual evaluation score did not improve after fine-tuning.
-* Different hardware environments were used across assignment stages.
+* Synthetic instruction generation can introduce inaccurate or incomplete responses.
+* Only three prompts were used for baseline and fine-tuned model evaluation.
+* Only one QLoRA adapter configuration was trained.
+* The manual evaluation score remained unchanged after fine-tuning.
 * All C1 responses reached the configured 150-token generation limit.
 * The Tesla T4 does not provide native BF16 acceleration.
-* Draft-token acceptance statistics were not recorded.
-* Original raw Part C runtime outputs were not fully retained.
-* Production cost estimates exclude infrastructure and operational overhead.
-* Production benchmarks represent a single-request workload rather than concurrent enterprise serving.
+* Draft-token acceptance statistics were unavailable for speculative decoding.
+* Original raw Part C runtime outputs were not fully retained; recovered evidence is documented separately.
+* Complete per-prompt C3 outputs and original execution metadata are unavailable.
+* Production cost estimates exclude additional infrastructure and operational overhead.
+* Performance results are specific to the evaluated models, prompts, numerical configuration and hardware.
 
-Future Enhancements
+---
 
-* Expansion of the technical documentation corpus.
-* Improved balancing across troubleshooting domains.
-* Expert-reviewed instruction datasets.
-* Semantic and factual groundedness validation.
-* Larger evaluation datasets.
-* Comparison of multiple LoRA adapter configurations.
-* Retrieval-Augmented Generation for current technical documentation.
-* Automated command and configuration validation.
-* Continuous monitoring of production latency and throughput.
-* Evaluation of merged adapters.
-* Combined QLoRA, NF4 quantization and speculative decoding.
-* Controlled BF16-versus-FP16 benchmarking on T4 hardware.
-* Benchmarking on GPUs with native BF16 acceleration.
-* Draft-token acceptance measurement.
-* Concurrent and batched inference benchmarking.
-* Incremental persistence of benchmark outputs.
-* Safety checks for potentially destructive troubleshooting commands.
+## Future Enhancements
 
-⸻
+Potential improvements include:
 
-Conclusion
+* Expanding the technical documentation corpus.
+* Improving dataset balance across troubleshooting domains.
+* Introducing expert-reviewed instruction datasets.
+* Implementing semantic and factual groundedness validation.
+* Evaluating larger and more diverse prompt sets.
+* Comparing multiple QLoRA adapter configurations.
+* Evaluating merged LoRA adapters.
+* Integrating Retrieval-Augmented Generation for current technical documentation.
+* Validating generated commands and configuration recommendations.
+* Comparing BF16 and FP16 inference on T4 hardware.
+* Repeating production benchmarks on GPUs with native BF16 acceleration.
+* Recording draft-token acceptance statistics.
+* Evaluating concurrent and batched inference workloads.
+* Combining QLoRA adaptation with NF4 quantization and speculative decoding.
+* Persisting benchmark results incrementally to improve reproducibility.
+
+---
+
+## Conclusion
 
 This assignment demonstrates an end-to-end approach to developing a domain-specific troubleshooting assistant using a pretrained large language model.
 
-A technical corpus containing eleven official documentation sources was successfully constructed and validated. The preprocessing pipeline retained 3,607 useful technical chunks.
+A technical corpus containing eleven official documentation sources was constructed and validated. The preprocessing pipeline retained 3,607 technical chunks with a retention rate of 98.39%.
 
 A supervised instruction dataset containing 708 accepted instruction–response pairs was generated and used to fine-tune Qwen2.5-3B-Instruct through QLoRA.
 
 The high-capacity adapter updated approximately 0.39% of the model parameters while achieving a 34.95% reduction in evaluation loss and a 57.04% reduction in perplexity.
 
-Qualitative evaluation demonstrated improved response structure, domain terminology and natural response completion. Nevertheless, the unchanged manual evaluation score highlights the continuing importance of factual validation and training-data quality.
+Fine-tuning improved response structure, domain terminology and natural response completion. However, the unchanged manual evaluation score demonstrates that improved language modeling metrics do not necessarily guarantee improved factual accuracy.
 
-Part C completed all 57 benchmark generations on Tesla T4 hardware.
+The production optimization experiments established that greedy decoding provides a practical balance between deterministic generation and inference efficiency.
 
-Greedy decoding was selected for consistency and competitive throughput. Speculative decoding reduced throughput across all three evaluation prompts.
+Speculative decoding did not improve throughput on the evaluated Tesla T4 hardware. Standalone NF4 quantization achieved a substantial GPU memory reduction of approximately 63.59%, but introduced a throughput and estimated production cost trade-off.
 
-The unquantized baseline achieved 18.465 tokens per second at an estimated cost of ₹52.652 per million tokens.
+The unquantized BF16 baseline achieved the highest measured throughput of 18.465 tokens per second and the lowest estimated generation cost of ₹52.652 per million tokens.
 
-NF4 reduced peak memory utilization by 63.59% but increased estimated generation cost to ₹71.624 per million tokens. NF4 combined with speculative decoding increased the estimated cost to ₹99.932 per million tokens.
+Standalone NF4 remains a suitable alternative for memory-constrained deployment scenarios.
 
-The BF16 baseline with greedy decoding is recommended for the measured workload. Standalone NF4 is an alternative when GPU memory is the primary deployment constraint.
+Overall, the experimental findings demonstrate that effective enterprise LLM deployment requires balancing domain adaptation, factual reliability, generation consistency, computational efficiency, hardware compatibility and production economics rather than optimizing any single metric in isolation.
 
-Overall, the completed experiments demonstrate that parameter-efficient fine-tuning can improve domain response characteristics without updating the entire model.
+---
 
-Reliable enterprise deployment additionally requires rigorous factual evaluation, controlled inference benchmarking, hardware-aware optimization and evidence-based production decisions.
+## Repository Structure
 
-⸻
+| Path | Contents |
+|---|---|
+| `Reference_Docs/` | Source technical PDFs |
+| `domain_corpus/` | Original extracted text files generated by `pdf_to_txt.py` |
+| `cleaned_corpus/` | Cleaned corpus generated by `clean_corpus.py`, including `cleaned_chunks.json` |
+| `notebooks/` | Part A notebook and HTML export |
+| `baseline_results/` | Baseline outputs and architecture reports for 150-token and 512-token experiments |
+| `verification/` | Corpus validation, statistics, extraction metadata and coverage reports |
+| `instruction_dataset.jsonl` | Final instruction–response dataset |
+| `instruction_data/` | Training/evaluation split, generation prompt and supporting dataset files |
+| `build_instruction_dataset.py` | Synthetic instruction dataset generation implementation |
+| `b2_results/` | QLoRA training results and loss curves |
+| `b3_results/` | Baseline and fine-tuned model evaluation outputs |
+| `Part_B1_Instruction_Dataset.ipynb` | Executed Part B1 notebook |
+| `Part_B1_Instruction_Dataset.html` | Part B1 HTML export |
+| `Part_B2_B3_QLoRA_FineTuning.ipynb` | Executed Part B2/B3 notebook |
+| `Part_B2_B3_QLoRA_FineTuning.html` | Part B2/B3 HTML export |
+| `part_c_benchmark.py` | Part C benchmark implementation |
+| `part_c_prompts_10.json` | Fixed ten-prompt production benchmark dataset |
+| `Part_C_Inference_Optimization.ipynb` | Part C benchmark notebook |
+| `Part_C_Inference_Optimization.html` | Part C HTML export |
+| `adapters/adapter_C/` | Trained QLoRA Adapter C weights |
+| `part_c_results/recovered/` | Recovered Part C experimental evidence |
+| `domain_prompts.json` | Three fixed domain evaluation prompts |
+| Report.docx | Assignment report |
+| `requirements.txt` | Python dependency configuration |
+| `README.md` | Project documentation |
 
-Repository Structure
+## References
 
-Path	Contents
-Reference_Docs/	Source technical PDFs
-domain_corpus/	Original extracted text files
-cleaned_corpus/	Cleaned TXT files and cleaned_chunks.json
-pdf_to_txt.py	PDF text extraction implementation
-clean_corpus.py	Corpus preprocessing and cleaning implementation
-notebooks/	Part A notebook and HTML export
-baseline_inference.py	Baseline inference implementation
-baseline_results/	Baseline responses, architecture reports and evaluation results
-verification/	Corpus validation, statistics, rejected chunks and coverage reports
-domain_prompts.json	Three fixed domain evaluation prompts
-build_instruction_dataset.py	Synthetic instruction generation implementation
-instruction_dataset.jsonl	Final instruction–response dataset
-instruction_data/	Training/evaluation split, generation prompt and supporting dataset files
-Part_B1_Instruction_Dataset.ipynb	Part B1 executed notebook
-Part_B1_Instruction_Dataset.html	Part B1 HTML export
-Part_B2_B3_QLoRA_FineTuning.ipynb	Part B2/B3 executed notebook
-Part_B2_B3_QLoRA_FineTuning.html	Part B2/B3 HTML export
-b2_results/	QLoRA training summary, evaluation loss and training curves
-b3_results/	Baseline and fine-tuned model evaluation outputs
-part_c_benchmark.py	Part C benchmark implementation
-part_c_prompts_10.json	Ten fixed production benchmark prompts
-Part_C_Inference_Optimization.ipynb	Part C benchmark notebook
-part_c_results/recovered/	Recovered Part C experimental evidence
-Report.pdf	Complete assignment report
-Report.docx	Editable assignment report
-requirements.txt	Python dependency configuration
-README.md	Project documentation
-
-References
-
-1. BITS Pilani — Assignment 1B: Domain LLM Adaptation & Production Optimization.
+1. BITS Pilani — Assignment 1: Domain LLM Adaptation & Production Optimization.
 2. Qwen2.5-3B-Instruct.
 3. Qwen2.5-0.5B-Instruct.
-4. Cisco Technical Support Documentation.
-5. Ubuntu Server Documentation.
-6. Amazon Web Services Documentation.
-7. Microsoft Learn.
-8. Hugging Face Transformers.
-9. Hugging Face PEFT.
-10. BitsAndBytes Documentation.
-11. Dettmers et al. — QLoRA: Efficient Finetuning of Quantized LLMs.
-12. Leviathan et al. — Fast Inference from Transformers via Speculative Decoding.
-
-Assignment Report
-
-The complete experimental methodology, performance comparisons, qualitative observations, technical challenges, limitations and deployment recommendations are available in Report.pdf.
+4. QLoRA: Efficient Finetuning of Quantized LLMs.
+5. Fast Inference from Transformers via Speculative Decoding.
+6. Hugging Face Transformers.
+7. Hugging Face PEFT.
+8. BitsAndBytes Documentation.
+9. Cisco Technical Support Documentation.
+10. Ubuntu Server Documentation.
+11. AWS Documentation.
+12. Microsoft Learn.

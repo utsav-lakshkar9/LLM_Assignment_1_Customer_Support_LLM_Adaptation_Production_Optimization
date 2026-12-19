@@ -13,7 +13,7 @@ Completing this pipeline — from domain PDFs to a fine-tuned, quantized, produc
 | B1 | Instruction dataset creation | 2 | Complete | [Part B1](Part_B1_Instruction_Dataset.ipynb) ([HTML](Part_B1_Instruction_Dataset.html)) |
 | B2 | QLoRA fine-tuning (Adapter C) | 2 | Complete | [Part B2/B3](Part_B2_B3_QLoRA_FineTuning.ipynb) ([HTML](Part_B2_B3_QLoRA_FineTuning.html)) |
 | B3 | Baseline vs adapter evaluation | 1 | Complete | [Part B2/B3](Part_B2_B3_QLoRA_FineTuning.ipynb) |
-| C | Inference optimization & production metrics | 8 | Implemented; CUDA benchmarks pending | [Part C](Part_C_Inference_Optimization.ipynb) |
+| C | Inference optimization & production metrics | 8 | Benchmarked on Colab T4 | [Part C](Part_C_Inference_Optimization.ipynb) |
 
 ## Corpus Creation using PDFs
 
@@ -203,31 +203,35 @@ Results: [`b3_results/`](b3_results/) (baseline and adapter outputs in CSV and J
 
 ## Part C — Inference Optimization & Production Metrics
 
-Part C is implemented in [`Part_C_Inference_Optimization.ipynb`](Part_C_Inference_Optimization.ipynb) and [`part_c_benchmark.py`](part_c_benchmark.py). The benchmark reuses the pinned Qwen2.5-3B-Instruct checkpoint and tokenizer, the three prompts in `domain_prompts.json`, and user-only chat formatting. Run it on the CUDA lab GPU; the local Mac/MPS environment cannot run the bitsandbytes or CUDA memory benchmarks.
+Part C is implemented in [`Part_C_Inference_Optimization.ipynb`](Part_C_Inference_Optimization.ipynb) and [`part_c_benchmark.py`](part_c_benchmark.py). It reuses the pinned Qwen2.5-3B-Instruct checkpoint and tokenizer, the three prompts in `domain_prompts.json`, and user-only chat formatting. The notebook bootstraps the repository in Google Colab and runs on a CUDA GPU; the local Mac/MPS environment cannot run bitsandbytes or CUDA memory benchmarks.
 
 ### C1: Decoding strategies
 
-The script generates up to 150 new tokens for each of the three Part A prompts using greedy decoding, 4-beam search, top-k (`k=50`), top-p (`p=0.9`), and temperature sampling at `0.2`, `0.7`, and `1.2`. Sampling uses seed 42. Full generated responses, generation latency, output tokens/second, and strategy settings are saved to `part_c_results/decoding_results.jsonl` and `part_c_results/decoding_results.csv`.
+The script generates up to 150 new tokens for each of the three Part A prompts using greedy decoding, 4-beam search, top-k (`k=50`), top-p (`p=0.9`), and temperature sampling at `0.2`, `0.7`, and `1.2`. Sampling uses seed 42. C1's measured mean throughput was 17.68 tok/s for greedy, 5.71 for beam search, 17.87 for top-k, 18.10 for top-p, 18.11 for temperature 0.2, 17.95 for temperature 0.7, and 17.54 for temperature 1.2. All responses reached the 150-token limit. Greedy was selected for reproducibility, not because it was more accurate: it incorrectly described `ntfs-3g` as a kernel module, while temperature 1.2 suggested formatting the NTFS partition. Review the qualitative analysis before using any output operationally.
 
 ### C2: Speculative decoding
 
-The BF16 3B target is benchmarked with and without the smaller `Qwen/Qwen2.5-0.5B-Instruct` draft model on the same three prompts. Results include both response texts, throughput and latency changes, and exact response equality in `part_c_results/speculative_results.jsonl` and `.csv`. Both models must fit on the GPU simultaneously. Transformers assisted generation does not support beam search here, so select a greedy or sampling strategy for C2/C3.
+The BF16 3B target is benchmarked with and without the smaller `Qwen/Qwen2.5-0.5B-Instruct` draft model on the same three prompts. On the Colab T4, speculative throughput changed by −54.64%, −37.70%, and −55.63% for prompts 1–3; latency increased from 8.30 to 18.31 s, 8.44 to 13.54 s, and 8.32 to 18.76 s. All three response pairs differed, with no consistent quality improvement. Both models must fit on the GPU simultaneously. Transformers assisted generation does not support beam search here, so select a greedy or sampling strategy for C2/C3.
 
 ### C3: Quantization and cost
 
-The selected decoding strategy is benchmarked on ten fixed prompts from [`part_c_prompts_10.json`](part_c_prompts_10.json), including the three Part A prompts, with BF16, 4-bit NF4, and NF4 plus speculative decoding. The script records peak allocated CUDA VRAM and aggregate generated-token throughput, then calculates INR per million generated tokens using the assignment formula. Per-prompt responses are saved in `part_c_results/quantization_results.jsonl` and `.csv`; the configuration comparison is saved in `cost_summary.csv` and `cost_summary.md`.
+The selected decoding strategy is benchmarked on ten fixed prompts from [`part_c_prompts_10.json`](part_c_prompts_10.json), including the three Part A prompts, with BF16, 4-bit NF4, and NF4 plus speculative decoding. On the Colab T4, BF16 measured 6.194 GB peak VRAM and 18.465 tok/s; NF4 measured 2.255 GB and 13.574 tok/s; NF4 plus speculative decoding measured 3.293 GB and 9.729 tok/s.
 
-The default hourly rate is ₹12/hour (the assignment's A100 reference rate). Since the lab GPU is an RTX PRO 6000 and the assignment supplies only T4/A100 rates, this is explicitly an assumed reference rate rather than actual RTX PRO billing. Pass `--hourly-rate 3.5` to use the T4 reference rate instead. Hardware and software versions, model revision, prompt files, and selected strategy are recorded in `part_c_results/run_metadata.json`.
+The final cost table uses the assignment's T4 reference rate of ₹3.50/hour: BF16 ₹52.652, NF4 ₹71.624, and NF4 plus speculative decoding ₹99.932 per million tokens. NF4 reduced peak VRAM by about 63.6% versus BF16 but was slower and more expensive at the assumed rate. BF16 is recommended for this measured setup when its 6.194 GB peak fits; speculative decoding did not improve this T4 workload. These are hardware-specific results, not actual Colab billing. The T4 did not have native BF16 support, so its BF16 performance should not be generalized to GPUs with native BF16 acceleration.
+
+### Result provenance
+
+The checked-in files under [`part_c_results/recovered/`](part_c_results/recovered/README.md) were reconstructed from notebook/Colab outputs because the original runtime result files were unavailable. C1 recovered responses and rounded throughput, but not per-run latency. C2 has paired responses and metrics. C3 has the aggregate comparison table and one response sample whose prompt association is unknown; do not treat that sample as a complete per-prompt C3 result. A fresh run of the script writes full results to `part_c_results/decoding_results.*`, `speculative_results.*`, and `quantization_results.*`, plus `cost_summary.csv`, `cost_summary.md`, and `run_metadata.json`.
 
 ### Running Part C
 
-Run from the repository root in the CUDA lab environment. `--allow-download` permits downloading the target or draft checkpoint if it is not cached:
+In Colab, select a GPU runtime before running the notebook; its setup cells clone the repository and install the benchmark dependencies. Alternatively, run from the repository root in a CUDA environment. `--allow-download` permits downloading the target or draft checkpoint if it is not cached. Pass the T4 rate explicitly to match the recorded cost table:
 
 ```bash
 python3 part_c_benchmark.py --stage decoding --allow-download
 # Review the decoding outputs, then choose the best supported strategy.
-python3 part_c_benchmark.py --stage speculative --best-strategy greedy --hourly-rate 12 --allow-download
-python3 part_c_benchmark.py --stage quantization --best-strategy greedy --hourly-rate 12 --allow-download
+python3 part_c_benchmark.py --stage speculative --best-strategy greedy --hourly-rate 3.5 --allow-download
+python3 part_c_benchmark.py --stage quantization --best-strategy greedy --hourly-rate 3.5 --allow-download
 ```
 
 In the notebook, run C1 first, update `BEST_STRATEGY` based on the generated outputs, and then run C2 and C3. Complete the quality and deployment analyses from the measured results; do not infer results from unexecuted code. Export the notebook after running it so the HTML includes the benchmark outputs:
@@ -238,7 +242,7 @@ jupyter nbconvert --to html Part_C_Inference_Optimization.ipynb
 
 ## Lab Environment
 
-Parts B1–B3 were run on the BITS Prayogshala remote lab (Kubeflow, NVIDIA RTX PRO 6000 Blackwell, 96 GB) with PyTorch 2.15.0 (CUDA 13.2), Transformers 5.26.0, PEFT 0.22.0 and bitsandbytes 0.50.2, installed in a virtual environment on the persistent data volume. Part C uses the same CUDA environment and loads models with `use_kernels=False` because the lab image has no C compiler for Hugging Face Hub (Triton) kernels. See [`requirements.txt`](requirements.txt).
+Parts B1–B3 were run on the BITS Prayogshala remote lab (Kubeflow, NVIDIA RTX PRO 6000 Blackwell, 96 GB) with PyTorch 2.15.0 (CUDA 13.2), Transformers 5.26.0, PEFT 0.22.0 and bitsandbytes 0.50.2, installed in a virtual environment on the persistent data volume. Part C was run separately in Google Colab on a 15 GB NVIDIA Tesla T4 using PyTorch 2.14.1+cu130, CUDA 13.0, Transformers 5.26.0, and bitsandbytes 0.50.2. Native BF16 support was unavailable on that T4. The benchmark loads models with `use_kernels=False`. See [`requirements.txt`](requirements.txt).
 
 ## Repository Structure
 
@@ -253,5 +257,6 @@ Parts B1–B3 were run on the BITS Prayogshala remote lab (Kubeflow, NVIDIA RTX 
 | `instruction_dataset.jsonl`, `instruction_data/` | Part B1 dataset and supporting files |
 | `b2_results/`, `b3_results/` | Part B2 training results and Part B3 evaluation outputs |
 | `part_c_benchmark.py`, `part_c_prompts_10.json` | Part C benchmark runner and fixed ten-prompt set |
-| `Part_C_Inference_Optimization.ipynb`, `part_c_results/` | Part C notebook and generated decoding, speculative, quantization, and cost results |
+| `Part_C_Inference_Optimization.ipynb`, `part_c_results/` | Part C notebook, recovered benchmark outputs, and fresh-run result location |
+| `Report.docx` | Assignment report |
 | `Part_B1_*.ipynb/.html`, `Part_B2_B3_*.ipynb/.html` | Part B notebooks and HTML exports |

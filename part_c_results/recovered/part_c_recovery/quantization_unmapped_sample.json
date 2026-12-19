@@ -1,0 +1,4 @@
+{
+  "response": "To diagnose why an EC2 instance has no public connectivity, you should verify the following components:\n\n1. **Public IP Address**:\n   - Ensure that the instance is assigned a public IP address. You can check this by logging into the instance and running `curl ifconfig.me` or `curl https://api.ipify.org`. If it returns the correct public IP address, then the instance is correctly configured to have a public IP.\n   - Verify that the instance type supports public IP addresses (e.g., t2.micro and above). If your instance type does not support public IPs, you will need to use a different instance type or a NAT instance.\n\n2. **Route Table**:\n   - Confirm that the route table associated with the",
+  "note": "Single response sample; row association not established. Do not treat as complete quantization results."
+}

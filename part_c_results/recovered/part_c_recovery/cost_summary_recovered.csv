@@ -1,0 +1,4 @@
+configuration,peak_vram_gb,throughput_tokens_per_second,hourly_rate_inr,cost_per_1m_tokens_inr
+bfloat16,6.194,18.465,3.5,52.652
+4-bit NF4,2.255,13.574,3.5,71.624
+4-bit NF4 + speculative,3.293,9.729,3.5,99.932

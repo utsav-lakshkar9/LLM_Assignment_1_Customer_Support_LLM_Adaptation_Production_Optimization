@@ -21,6 +21,8 @@ The pipeline covers domain-specific corpus preparation, baseline model evaluatio
 
 Completing this pipeline — from domain PDFs to a fine-tuned, quantized and production-benchmarked domain LLM — provides hands-on experience with the adaptation and serving workflows used by AI engineering teams building real-world LLM products.
 
+**Final report:** [Group160_Assignment1B_Report.pdf](Group160_Assignment1B_Report.pdf)
+
 ## Progress Overview
 
 | Part | Component | Marks | Status | Notebook |
@@ -933,7 +935,7 @@ Overall, the experimental findings demonstrate that effective enterprise LLM dep
 | `adapters/adapter_C/` | Trained QLoRA Adapter C weights |
 | `part_c_results/recovered/` | Recovered Part C experimental evidence |
 | `domain_prompts.json` | Three fixed domain evaluation prompts |
-| Report.docx | Assignment report |
+| [`Group160_Assignment1B_Report.pdf`](Group160_Assignment1B_Report.pdf) | Final assignment report |
 | `requirements.txt` | Python dependency configuration |
 | `README.md` | Project documentation |
 
